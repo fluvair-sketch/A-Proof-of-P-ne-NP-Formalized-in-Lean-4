@@ -1,0 +1,102 @@
+\sect[ink]{Quantifier transfer from observation to solution}
+
+The two persistence laws of the preceding chapter were meant to supply independent directions. Yet \eqref{eq:loom-squeeze} sandwiches progress along either one between successive stages of the other. Return to a minimal choice. Two live parents both answer yes to the question of existence. If one forces zero and the other forces one, already there is no common next move.
+
+\section{Moving the quantifier again, from observation to solution}\label{sec:loom-third}
+
+Now that delayed verification and the survival of a distinction can force each other, asking again for a distinction at a common report would bring us back to the same question. Change the object of the question to an action. Given its observation, which bit can the program write next?
+
+Take live parent queries that still require a move. Let \(A(q)\subseteq\{0,1\}\) consist of the next bits admitting a legal continuation. With a fixed pre-action report \(\sigma\), the existence of a legal move for each query gives only
+\[
+                  \forall q\ \exists b\in A(q).
+\]
+Producing the next bit from the report requires
+\begin{equation}\label{eq:loom-action}
+ \exists f\ \forall q,\quad f(\sigma(q))\in A(q)
+ \quad\Longleftrightarrow\quad
+ \forall c\in\operatorname{im}\sigma,\quad
+       \bigcap_{\sigma(q)=c} A(q)\ne\varnothing .
+\end{equation}
+In one direction take \(f(c)\). In the other choose one bit from each nonempty intersection. A table on a finite report can be fixed in advance. For a binary move the intersection is empty exactly when one query forces zero and another forces one. The parents themselves are both solvable. Their truth column is one on both rows, so their difference reads zero on that column. Append the same trial bit one to each parent and the readings become zero and one.
+
+This is why the third relation cannot be absorbed into the other two. Time and difficulty ask when an actual answer is verified. Observation and freedom ask which records may replace one another at a fixed report. Observation and solution put all representatives of a report under one universal quantifier and require the action to be chosen once before them. If every parent allows either bit, the constant zero rule works however many replacements are possible. Opposite forced moves make any action chosen solely from that report wrong somewhere.
+
+Return to the order of suppression and translation. First fix the intermediate board available to the program. Then use a common printing rule to present the two continuations. Recompute the public observations on the new questions. If the intermediate board already carries the desired bit in an easily located field, the report can separate the two forced directions. This is the first point to check in the next construction.
+
+\section{Two yes instances that cannot share their first move}
+Let $F_c$ require only $X_0=c$, with the literal repeated three times. Start both queries with the empty prefix. A report giving length and extendibility of the parent agrees on both queries, yet $A(F_0)=\{0\}$ and $A(F_1)=\{1\}$. One more test, the sign of the first literal, suffices to separate them. How can opposite forced moves found under a restricted report survive access to the entire public input?
+
+Specify sharing in the input. Given $F,p$, let $S=\{b:pb\text{ extends to a witness}\}$. Each row $a_i$ of a request list $A$ contains two bits. Write $R(b,a_i)$ if $b\in S$ occurs in the row. A flag $d$ selects one of the following requirements. Both require $S\ne\varnothing$.
+\begin{equation}\label{eq:requests}
+ d=0:\quad \forall i\ \exists b_i\ R(b_i,a_i),
+ \qquad d=1:\quad \exists b\ \forall i\ R(b,a_i).
+\end{equation}
+
+Suppress the source to a middle board $M$ containing the two indicators of $S$, the entire list and the flag. Print a question with direction set $S$ to the left and clauses to the right. On the right, express $R(t,a_i)$ by a membership restriction and $(t=a_{i0})\vee(t=a_{i1})$, repeating the latter literal once. The independent mode has a separate left variable. The shared mode uses just one variable throughout. Either print can be made first.
+\[
+ (F,p,A,d)\longmapsto M=(S,A,d),\qquad
+       \mathrm{Left}(M)\longleftarrow M\longrightarrow\mathrm{Right}(M).
+\]
+This is the round trip read as $\NProb\to\Prob\to\NProb'$. Both reverse weavings originate at the middle board. P may reread that whole board, print either side again and read the prints. The original formula has been suppressed. For example, take two new formulas requiring $X_0=c,X_2=1$ with prefix $c$. Both leave $X_1$ free. Identical requests and flags give bitwise identical boards, although the two formulas have disjoint witness sets. Even unlimited time cannot reconstruct from this board an original witness valid for both.
+
+Take $S=\{0,1\}$ and use each address once. Once the left solution fixes $b$, place $(b,t,t)$ at the three terminals of the K15 join. It has a unique filling exactly when $b=t$. Thus
+\[
+\begin{array}{c|cccc}
+ a&00&01&10&11\\ \hline
+ \{t:R(t,a)\}&\{0\}&\{0,1\}&\{0,1\}&\{1\}\\
+ b=0&1&1&1&0\\
+ b=1&0&1&1&1
+\end{array}
+\]
+Read row by row, each side has four available addresses. Carry one left solution through the second leg and only three remain. The missing address is $(1-b,1-b)$. On the whole board there are $2\cdot1\cdot2\cdot2\cdot1=8$ independent assignments and no shared assignment. Changing sides on the second leg moves the missing address. Avoiding it separately on each row puts the existential quantifier back inside the universal one.
+
+There is a cost even before the requests are answered. If requests may be chosen after the board is made, the singleton lists $00$ and $11$ recover $S$. Testing nonemptiness at the empty prefix already decides SAT. Conversely, a SAT decider recovers $S$ by fixing each bit in turn. Exact suppression may have performed the very task we intended to give the program.
+
+\subsection{A cost discovered on the return trip}
+The issue returned in Chapter~\ref{sec:17} when we asked how one action could pay for two tasks. We give the resulting correction here so that both translations can be checked together. First locate the cell that discloses the answer. Then require the printers to recover the designated query from the middle board alone.
+
+\sub{Where the old board gave away the answer}
+The old board \(H_z\) forces the first bit to be zero. A zero second bit always extends, and a one extends precisely when \(z\in\SAT\). Thus the common request \bits{01} carries the SAT bit. A complete labelled table of triple supports, allowing repeated addresses, already reveals that request at
+\[
+      ((1,1),(0,0),(0,0)).
+\]
+With the old polarity convention, the field lies at zero-based index \(4a+7\) of the true column, where \(a\) is the public arity. Zero encodes reachability. Reading the field is in P. Producing its truth bit for all \(z\) is in \(\FP\) exactly when \(\eqP\). The same equivalence holds for generating the entire old board. Ignoring board production would turn a cheap lookup into a spurious saving.
+
+\sub{A fourth control}
+Apply a fixed reduction to obtain data clauses with three literals. Introduce controls \(a_0,\ldots,a_3\) and two further bits \(a_4,a_5\). Require \(a_2\Rightarrow(\neg a_4\land\neg a_5)\). For each clause \(\ell_0\lor\ell_1\lor\ell_2\), give it four private auxiliaries and impose
+\begin{align*}
+ a_0\land a_1 &\Rightarrow u_0,&u_0\land a_2&\Rightarrow u_1,&u_1\land a_3&\Rightarrow u_2,\\
+ u_2 &\Rightarrow \ell_0\lor u_3,& u_3&\Rightarrow\ell_1\lor\ell_2 .
+\end{align*}
+These implications are three-literal clauses, repeating a literal when necessary. If any control is zero, choose the least forced values along the chain and put \(u_2=u_3=0\). All four controls together force the original clause. This gives the first assertion below.
+
+\begin{theorem}[Four controls and a public printer]\label{thm:four}
+A family of satisfiable inputs admits a complete intermediate board \(B(z)\) with the following properties. Every consistent prescription on at most three of the four controls extends. Setting all four to one extends exactly when \(z\in\SAT\). Both \(B\) and two board-only printers \(P_\rho\) are in \(\FP\). For \(u,v\in\{0,1\}\), let \(\lambda(u,v)=111vu0\). Then
+\begin{equation}\label{eq:six}
+ \Live(P_\rho(B(z)),\lambda(u,v))
+ \ \Longleftrightarrow\ u=0\ \land\ (v=0\ \lor\ z\in\SAT).
+\end{equation}
+\end{theorem}
+
+The bound on board construction is stronger than the control calculation. It must handle triples involving data and auxiliary bits as well. Take any supported triple. Lower an unpinned control to zero if necessary. This only weakens antecedents. Retain the first six positions and at most three marked clause blocks. Each block requires five local positions and at most three referenced data positions, a total of at most \(6+3\cdot8=30\) retained positions. In the remaining clauses reset the first two auxiliaries to \(a_0a_1\) and \(a_0a_1a_2\), and the other two to zero. Consequently an extension differs in at most thirty positions from one of four fixed backgrounds. Enumerate changes within this constant radius and use the real verifier. This gives a polynomial-time support test. The converse follows from a single verification. The cover is special to this construction and cannot be used to enumerate extensions of the all-ones prescription. Position 4 excludes \(u=1\), position 5 is fixed to zero in the request, and a final tautological clause ensures room for six bits. The reverse printer receives only the intermediate board.
+
+\sub{Agreement in just one place}
+\includefig{seam}
+Both batches begin with \bits{111100} and end with \bits{111110}. Their middle requests are \bits{111010} and \bits{111000}. The printer direction, the anchor table and the order of the three nonzero indices are fixed in advance. Let \(A(z),B'(z)\) be the first responses of the two protection strategies. By \eqref{eq:six} and the first-affirmative rule,
+\[
+ B'(z)=1\ \Longrightarrow\ z\in\SAT\ \Longrightarrow\ A(z)=1 .
+\]
+
+\begin{theorem}[A shared first request]\label{thm:seam}
+Each batch admits a fixed protection strategy valid on all source words. Two legal strategies agreeing on the first request for every source word exist if and only if \(\eqP\).
+\end{theorem}
+\begin{proof}
+On the left accept only the first item. On the right accept only the middle item. The left has no obligation when nothing is live, and the right always has a fallback. If the two first answers agree, the SAT bit trapped between them is their common value. Construction, printing and fixed-level evaluation take polynomial time, putting SAT in P. Conversely, under collapse take the same correct extension reader for both batches.
+\end{proof}
+
+With the specified comparison template and the original supply, reprinting also preserves the Boolean answers along the old request prefixes, the eight-position panels and the arithmetic replay history. The template is independent of the source word. Building the entire row layout is a separate cost. Equality of answer sequences identifies neither internal machine configurations nor final signatures of different encodings.
+
+\section{Where the three directions first meet on one request}\label{sec:at-request}
+Consider the common first request \bits{111100}. The initial translation sends the source formula to a satisfiable family. Suppression retains ternary support. To impose four simultaneous ones on the return, the printer must reconstruct the request from this intermediate board alone. Equation \eqref{eq:six} establishes the truth value for both printing directions. Only now do we ask how the two batches can respond. Were we to determine the truth of the source formula in advance and then choose the printout, the cost of the first step would be hidden in the last bit.
+
+The two reverse weaves from the problem and the solution side now meet. One axis asks whether the request can still be missed as observations grow. Another asks which representatives remain available for the old response. The third requires a single action on the shared first request. Projected separately, these yield three feasibility questions. Bringing them back to one record yields the cubic question of the next chapter.

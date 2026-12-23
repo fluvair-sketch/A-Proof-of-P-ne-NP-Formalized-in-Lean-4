@@ -1,0 +1,427 @@
+{
+  "variables": "x1 x2 y1 y2 a b l h t",
+  "clauses": [
+    [
+      -1,
+      -2,
+      7
+    ],
+    [
+      1,
+      -7,
+      -7
+    ],
+    [
+      2,
+      -7,
+      -7
+    ],
+    [
+      -3,
+      -4,
+      8
+    ],
+    [
+      3,
+      -8,
+      -8
+    ],
+    [
+      4,
+      -8,
+      -8
+    ],
+    [
+      -5,
+      -8,
+      9
+    ],
+    [
+      5,
+      -9,
+      -9
+    ],
+    [
+      8,
+      -9,
+      -9
+    ],
+    [
+      6,
+      7,
+      9
+    ],
+    [
+      6,
+      -7,
+      -9
+    ]
+  ],
+  "assignments": 512,
+  "solutions": 42,
+  "addresses": 32,
+  "forward": [
+    {
+      "x": "00",
+      "y": "01",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "000111000",
+      "selected": "000111000"
+    },
+    {
+      "x": "00",
+      "y": "11",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "001111011",
+      "selected": "001110011"
+    },
+    {
+      "x": "01",
+      "y": "00",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "010011000",
+      "selected": "010011000"
+    },
+    {
+      "x": "01",
+      "y": "10",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "011011000",
+      "selected": "011011000"
+    }
+  ],
+  "all": [
+    {
+      "x": "00",
+      "y": "00",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "000001000",
+      "selected": "000001000"
+    },
+    {
+      "x": "00",
+      "y": "00",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "000011000",
+      "selected": "000011000"
+    },
+    {
+      "x": "00",
+      "y": "01",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "000101000",
+      "selected": "000101000"
+    },
+    {
+      "x": "00",
+      "y": "01",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "000111000",
+      "selected": "000111000"
+    },
+    {
+      "x": "00",
+      "y": "10",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "001001000",
+      "selected": "001001000"
+    },
+    {
+      "x": "00",
+      "y": "10",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "001011000",
+      "selected": "001011000"
+    },
+    {
+      "x": "00",
+      "y": "11",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "001101010",
+      "selected": "001101010"
+    },
+    {
+      "x": "00",
+      "y": "11",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "001111011",
+      "selected": "001110011"
+    },
+    {
+      "x": "01",
+      "y": "00",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "010001000",
+      "selected": "010001000"
+    },
+    {
+      "x": "01",
+      "y": "00",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "010011000",
+      "selected": "010011000"
+    },
+    {
+      "x": "01",
+      "y": "01",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "010101000",
+      "selected": "010101000"
+    },
+    {
+      "x": "01",
+      "y": "01",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "010111000",
+      "selected": "010111000"
+    },
+    {
+      "x": "01",
+      "y": "10",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "011001000",
+      "selected": "011001000"
+    },
+    {
+      "x": "01",
+      "y": "10",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "011011000",
+      "selected": "011011000"
+    },
+    {
+      "x": "01",
+      "y": "11",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "011101010",
+      "selected": "011101010"
+    },
+    {
+      "x": "01",
+      "y": "11",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "011111011",
+      "selected": "011110011"
+    },
+    {
+      "x": "10",
+      "y": "00",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "100001000",
+      "selected": "100001000"
+    },
+    {
+      "x": "10",
+      "y": "00",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "100011000",
+      "selected": "100011000"
+    },
+    {
+      "x": "10",
+      "y": "01",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "100101000",
+      "selected": "100101000"
+    },
+    {
+      "x": "10",
+      "y": "01",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "100111000",
+      "selected": "100111000"
+    },
+    {
+      "x": "10",
+      "y": "10",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "101001000",
+      "selected": "101001000"
+    },
+    {
+      "x": "10",
+      "y": "10",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "101011000",
+      "selected": "101011000"
+    },
+    {
+      "x": "10",
+      "y": "11",
+      "mask": 0,
+      "original_reject": 0,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "101101010",
+      "selected": "101101010"
+    },
+    {
+      "x": "10",
+      "y": "11",
+      "mask": 1,
+      "original_reject": 0,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "101111011",
+      "selected": "101110011"
+    },
+    {
+      "x": "11",
+      "y": "00",
+      "mask": 0,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "110001100",
+      "selected": "110000100"
+    },
+    {
+      "x": "11",
+      "y": "00",
+      "mask": 1,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "110011100",
+      "selected": "110010100"
+    },
+    {
+      "x": "11",
+      "y": "01",
+      "mask": 0,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "110101100",
+      "selected": "110100100"
+    },
+    {
+      "x": "11",
+      "y": "01",
+      "mask": 1,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "110111100",
+      "selected": "110110100"
+    },
+    {
+      "x": "11",
+      "y": "10",
+      "mask": 0,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "111001100",
+      "selected": "111000100"
+    },
+    {
+      "x": "11",
+      "y": "10",
+      "mask": 1,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "111011100",
+      "selected": "111010100"
+    },
+    {
+      "x": "11",
+      "y": "11",
+      "mask": 0,
+      "original_reject": 1,
+      "target": 1,
+      "reverse_reject": 0,
+      "backup": "111101110",
+      "selected": "111100110"
+    },
+    {
+      "x": "11",
+      "y": "11",
+      "mask": 1,
+      "original_reject": 1,
+      "target": 0,
+      "reverse_reject": 1,
+      "backup": "111111111",
+      "selected": "111111111"
+    }
+  ]
+}

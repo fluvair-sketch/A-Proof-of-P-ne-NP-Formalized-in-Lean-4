@@ -1,0 +1,5 @@
+Clause equivalence: 8 inputs; five-row gadget: 64 principal assignments.
+Direct short-word comparisons: 43648
+Nine points: 422 bits, 1 level-two type, free optimum 1, typed optimum 3.
+Error histogram: {1: 96, 3: 320, 5: 96}
+All finite checks passed.

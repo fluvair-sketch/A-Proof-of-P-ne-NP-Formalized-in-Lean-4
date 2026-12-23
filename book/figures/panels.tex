@@ -1,0 +1,63 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={font=\sffamily\fontsize{9.4}{11.6}\selectfont,text=ink,inner sep=0pt},
+  bpone/.style={fill=sea,draw=sea,line width=.45pt},
+  bpnew/.style={fill=barrier,draw=barrier,line width=.5pt}]
+% Eight vertices in binary order. Each marginal is a count over the same matrix.
+\path[use as bounding box] (0,-.10) rectangle (15.05,6.39);
+\foreach \bpbase/\bpnum/\bpname in {0/0/{S=\varnothing},5.25/1/{S=\{i_*\}},10.5/8/{S=[M]}}{
+ \begin{scope}[shift={(\bpbase,0)}]
+ \node[font=\sffamily\fontsize{11}{12}\selectfont] at (2.25,6.08) {\(\bpname\)};
+ \begin{scope}[shift={(.33,5.55)},x=.437cm,y=-.437cm]
+ \ifnum\bpnum=1
+   \fill[barrier!8] (0,0) rectangle (8,1);
+   \fill[barrier!8] (0,1) rectangle (1,8);
+ \fi
+ \draw[line width=.52pt,draw=wire] (0,0) rectangle (8,8);
+ \foreach \i in {0,...,7}{
+   \foreach \j in {0,...,7}{
+     \ifnum\i=\j
+       \ifnum\i<\bpnum
+         \path[bpnew] (\j+.5,\i+.17)--(\j+.83,\i+.5)--(\j+.5,\i+.83)--(\j+.17,\i+.5)--cycle;
+         \fill[white] (\j+.5,\i+.5) circle[radius=.64pt];
+       \else
+         \draw[soft,line width=.64pt,fill=white] (\j+.5,\i+.5) circle[radius=2.3pt];
+       \fi
+     \else
+       \path[bpone] (\j+.5,\i+.5) circle[radius=2.15pt];
+     \fi
+   }
+   \ifnum\i<\bpnum
+     \node[font=\sffamily\bfseries\small,text=barrier] at (8.74,\i+.5) {8};
+     \node[font=\sffamily\bfseries\small,text=barrier] at (\i+.5,8.68) {8};
+   \else
+     \node[text=soft] at (8.74,\i+.5) {7};
+     \node[text=soft] at (\i+.5,8.68) {7};
+   \fi
+ }
+ \node[text=soft] at (8.74,8.68) {\(\Sigma\)};
+ \end{scope}
+ \draw[wire,line width=.58pt] (.33,1.47)--(4.32,1.47);
+ \ifnum\bpnum=0
+   \node[text=sea] at (2.31,1.09){\(\bi{\text{列和为奇数}}{\text{Odd column sums}}\enspace 8/8\)};
+ \else
+   \ifnum\bpnum=1
+     \node at (2.31,1.09){\(\bi{\text{列和为奇数}}{\text{Odd column sums}}\enspace 7/8\)};
+   \else
+     \node at (2.31,1.09){\(\bi{\text{列和为奇数}}{\text{Odd column sums}}\enspace 0/8\)};
+   \fi
+ \fi
+ \end{scope}
+}
+% Sparse key uses the same three glyphs as the cells, including in monochrome.
+\draw[soft,fill=white,line width=.64pt] (.8,.29) circle[radius=2.3pt];
+\node[anchor=west] at (1.08,.29){\bi{原值为零}{Original zero}};
+\path[bpone] (5.12,.29) circle[radius=2.15pt];
+\node[anchor=west] at (5.4,.29){\bi{原值为一}{Original one}};
+\path[bpnew] (9.56,.435)--(9.705,.29)--(9.56,.145)--(9.415,.29)--cycle;
+\fill[white] (9.56,.29) circle[radius=.64pt];
+\node[anchor=west] at (9.84,.29){\bi{对角翻转 \(0\to1\)}{Diagonal flip \(0\to1\)}};
+\end{tikzpicture}
+\figcap{panels}{\bi{八检表 \(K_S\) 的行和与列和。行、列均按 \(000,\ldots,111\) 排列，右侧和下方分别列出各行和各列中一的个数。放开 \(i_*=e(000)\) 使首行、首列的和同时变为偶数。放开全部行时，八次翻转的总数虽为偶数，八列却无一通过奇偶检验。}{Row and column sums of \(K_S\). Both axes run from \(000\) to \(111\). The right and lower margins count ones by row and by column. Releasing \(i_*=e(000)\) makes the first row and column even. Releasing every row gives an even number of flips, yet all eight columns fail the odd-parity test.}}
+\end{figure}

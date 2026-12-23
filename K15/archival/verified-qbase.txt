@@ -1,0 +1,6 @@
+Unpinned reverse board counts (00,01,10,11): 0,6,6,4. Positive board: 3 witnesses.
+Two fixed directions, 1024 gate identities; compiled truth-table rows: 32768
+Illustrative switch: 100000 101010 ; matched 16 two-state transition tables at 17 horizons.
+PASS: finite controls only. A full public reader can recover the activation bit.
+Original board: 201 clauses; both 10366-bit words. All 64 completions checked.
+Live/dead = 1/0. Level 2: 1026 equal. Selected ternary: 36 equal. Extra splitter: 2/0.

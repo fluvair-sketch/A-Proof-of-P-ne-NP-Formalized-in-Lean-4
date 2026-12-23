@@ -1,0 +1,66 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ every node/.style={font=\sffamily\fontsize{9.7}{11.5}\selectfont,text=ink,inner sep=1pt},
+ batNote/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=soft},
+ batRef/.style={draw=sea,line width=1.27pt},
+ batThree/.style={draw=defense,line width=1.18pt,dash pattern=on 3.65pt off 2.05pt},
+ batFour/.style={draw=amber,line width=1.2pt,dash pattern=on 4pt off 1.8pt on .7pt off 1.8pt},
+ batCell/.pic={
+  \draw[draw=soft,fill=white,line width=.65pt,rounded corners=1pt] (0,0) rectangle (1.03,.43);
+  \fill[soft] (1.03,.116) rectangle (1.11,.314);
+  \fill[#1] (.055,.052) rectangle ({.055+.92*\charge},.378);
+  \draw[ink!76,line width=.54pt] (.515,-.023)--(.515,.46);}]
+% Each path is plotted at the discrete samples. Shared samples are drawn once.
+\begin{scope}[shift={(1.42,2.24)},x=1.87cm,y=.167cm]
+ \fill[wire!15] (-.14,-7.15) rectangle (2.27,26.2);
+ \foreach \pn in {-5,0,5,10,15,20,25}{
+   \pgfmathtruncatemacro{\pct}{50+\pn}
+   \draw[wire!64,line width=.51pt] (-.14,\pn)--({ifthenelse(\pn>7,2.53,6.05)},\pn);
+   \node[batNote,anchor=east] at (-.19,\pn){\pct\%};}
+ \foreach \n in {0,...,6}{
+   \node[batNote] at (\n,-9.4){\n};
+   \draw[wire!86,line width=.55pt] (\n,-7.15)--(\n,-7.91);}
+ \draw[soft,line width=.58pt] (-.14,-7.15)--(6.05,-7.15);
+ \draw[barrier,line width=.72pt,dash pattern=on 1.8pt off 2.3pt] (-.14,0)--(6.18,0);
+ \node[anchor=west,text=barrier] at (6.26,.04){\(\theta\)};
+ \draw[batRef] (0,25)--(1,12.5)--(2,6.25)--(3,3.125)--(4,1.5625)--(5,.78125)--(6,.390625);
+ \draw[batThree] (2,6.25)--(3,-3.125)--(4,-4.6875)--(5,-5.46875)--(6,-5.859375);
+ \draw[batFour] (3,3.125)--(4,-1.5625)--(5,-2.34375)--(6,-2.734375);
+ \foreach \x/\y in {0/25,1/12.5,2/6.25,3/3.125,4/1.5625,5/.78125,6/.390625}
+    \draw[sea,fill=white,line width=1.07pt] (\x,\y) circle[radius=2.16pt];
+ \foreach \x/\y in {3/-3.125,4/-4.6875,5/-5.46875,6/-5.859375}
+    \fill[defense] (\x,\y) ++(-2.28pt,-2.28pt) rectangle ++(4.56pt,4.56pt);
+ \foreach \x/\y in {4/-1.5625,5/-2.34375,6/-2.734375}
+    \fill[amber] (\x,\y) ++(0,3.1pt)--++(3.1pt,-3.1pt)--++(-3.1pt,-3.1pt)--++(-3.1pt,3.1pt)--cycle;
+ \draw[sea,line width=.65pt] (6.07,.39)--(6.25,3.13)--(6.4,3.13);
+ \node[anchor=west,text=sea] at (6.41,3.13){\(\tau=\infty\)};
+ \draw[amber,line width=.65pt] (6.07,-2.73)--(6.41,-2.73);
+ \node[anchor=west,text=amber] at (6.41,-2.73){\(\tau=4\)};
+ \draw[defense,line width=.65pt] (6.07,-5.86)--(6.41,-5.86);
+ \node[anchor=west,text=defense] at (6.41,-5.86){\(\tau=3\)};
+ \node[batNote,anchor=south west] at (.08,25.14){\bi{共同历史 \(H_3\)}{Shared history \(H_3\)}};
+ \node[anchor=south,text=soft] at (2.24,7.42){\(56.25\%\)};
+ \node[batNote,anchor=east] at (7.08,-9.41){\bi{轮次 \(t\)}{Round \(t\)}};
+\end{scope}
+% Capacity values at the first split, at t=3.
+\begin{scope}[shift={(6.58,4.07)}]
+ \fill[white] (-.04,-.1) rectangle (7.97,2.84);
+ \node[anchor=west,font=\sffamily\bfseries\fontsize{10.1}{12}\selectfont] at (.02,2.47){\bi{相同历史下的两种可能读数}{Two possible readings after the same history}};
+ \draw[wire,line width=.6pt] (.04,2.07)--(7.85,2.07);
+ \node[batNote,anchor=west] at (.03,1.73){\bi{轮次}{Round}};
+ \node[batNote,text=sea] at (3.77,1.73){\bi{参照值}{Reference}};
+ \node[batNote,text=defense] at (6.52,1.73){\bi{当轮备选}{Current rival}};
+ \foreach \t/\yy/\good/\bad/\co in {3/1.02/53.125/46.875/defense,4/.26/51.5625/48.4375/amber}{
+  \node[anchor=west] at (.10,\yy){\(t=\t\)};
+  \pgfmathsetmacro{\charge}{\good/100}
+  \pic at (2.00,\yy-.21){batCell=sea};
+  \node[anchor=west,text=sea] at (3.28,\yy){\(\good\%\)};
+  \pgfmathsetmacro{\charge}{\bad/100}
+  \pic at (5.07,\yy-.21){batCell=\co};
+  \node[anchor=west,text=\co] at (6.34,\yy){\(\bad\%\)};}
+ \draw[wire,line width=.6pt] (.04,-.18)--(7.85,-.18);
+\end{scope}
+\end{tikzpicture}
+\figcap{battery}{\bi{安全线为 \(50\%\)。浅色区域内的三条轨迹完全重合。第 3 轮结束，若读数为 \(53.125\%\)，就排除了 \(\tau=3\)。但 \(\tau=4\) 仍与参照轨迹拥有相同的全部旧读数，直到下一次测量才分开。}{The threshold is \(50\%\). All three paths coincide in the shaded region. A reading of \(53.125\%\) at the end of round 3 rules out \(\tau=3\). The path with \(\tau=4\) still agrees with the reference on every recorded value until the next measurement.}}
+\end{figure}

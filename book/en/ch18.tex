@@ -1,0 +1,492 @@
+\sect[ink]{The unfinished argument}
+
+We first forgot the witness to move a universal question about programs onto finite objects that could be checked together. To put those objects into an arithmetic contraction we had to recover the connections between witnesses. Content and relation first met where two operations could no longer be interchanged freely. Following that distinction has brought us to a question about one action.
+
+\section{An operation that already did two jobs}
+In Section \ref{d:sec:together}, $t$ came from a product already needed by the retained task. It preceded the outer computation in both gate graphs. On the four corners the two defects were
+\[
+ E=u(1+t),\qquad G=(1+u)t,\qquad EG=0,\qquad E+G=u+t .
+\]
+If both defects could be one, a vanishing XOR would not eliminate them. Here $EG=0$. One substitution $u=t$ therefore enforced closure and the gate condition together. The number of independent choices decreased. The remaining hundred-product task still received every original parameter. That is what made a wire-by-wire comparison of the residual graphs meaningful.
+
+Read the argument backwards. A final check can tell us which bit should have been chosen at the beginning. Feeding this bit back would make a single final check double as an initial branch choice. Equality of the values leaves a question of time. How could a value first known at the end appear before the first gate? This was the question behind the one-gate difference. From a single wire it grew into a pair of records with one observation, and from two records into an entire fibre carrying the previous history.
+
+\section{Returning to the twisted corner}
+Fix the actual handover of Chapter \ref{sec:16}. One step back releases the last failing row $i_*$ first. Write $P$ for its coordinate projection and $B$ for broadcast on just that row. The two nominal targets become
+\[
+                     P-B,\qquad I-P+B .
+\]
+On the first bill alone a new direction seems to appear. Bring back the second bill and the same $B$ can be removed on both sides. It records the change and cancels the opposite broadcast in settlement. What remains is $P$ and $I-P$. The direction acquired by one bill is precisely the direction relinquished by the other.
+
+This is close to the four-corner substitution $u=t$ in one decisive respect. Choosing a convenient time, representative or broadcast separately on the two tables would not identify one action. There is also a decisive difference. On the square, the paid wire existed before the two uses met. On the cube, we identified the last row by looking back at the completed return. To obtain a refund of the first kind from the second construction, we have to identify an operation already required before the later responses were known that also prepared the next round.
+
+\section{Turning the bag inside out and revisiting the third right angle}
+Put the two squares of Section~\ref{sec:angle-history} back on that row. Looking back locates the loss but cannot supply the record available at that instant. Fix the entire public history $h$ at the instant of choice and ask whether the marked edges can still be crossed independently. The two answers concern different quantities.
+
+If the right angle disappears, identify the record that can no longer be spliced. It might only disagree with an earlier reply. If it recovers a live ticket of the original problem and the original gate actually refuses it, the ticket costs one extra change on each leg. Including the unit deficit gives $C_d\ge3$. If the right angle survives, each crossed reading should have a realization along the original history. If both faces must decode the marks after merging, the eight-row, four-pair computation gives $98>96$.
+
+Theorem~\ref{thm:dual-exit} reduces the common demand to preserving zero once. The equality decomposition locates $i,j,v$ before the gate is chosen. A paid reading is zero. If it must receive the empty mask's reply, $F_{ij}(v)=1-d_{ii}$ forces refusal by the original gate. This gives an explicit path from price back to a ticket. When the two replies were read separately before merging, masks $120$ and $129$ show how an earlier distinction remains usable even after their paid readings agree.
+
+\section{Three conditional outcomes of the return argument}\label{sec:closing-three}
+
+Allow one read after the question has been named. The blind side now has
+a good answer. Write $a$ for the first physical position released. Knowing
+$x_a$, wait for the question about $i$, read $x_i$ and return $x_i+x_a$.
+When all live diagonal tickets in Section~\ref{sec:real-ticket} pass,
+this is precisely $F_{ia}(x)$. Give this bit to the construction of
+Chapter~\ref{sec:14}. How many checks still to be named can it answer at once?
+
+\subsection{Choosing an encoding after receiving a group of questions}
+
+Fix a self-description packet $p$, with $N=|p|$. For the facts in
+\eqref{eq:coast-horn}, prescribe a set $S$ of pairs whose two ends must
+be admitted or excluded together. Let $K(S)$ be the least set obtained
+from the initial facts by preservation and these two-way substitutions.
+Call $S$ safe if some set of facts meets all the conditions, disregarding
+its description length for now. The closure argument in
+Proposition~\ref{prop:coast-dual} gives the equivalent condition
+$K(S)\cap F=\varnothing$, where $F$ is the set of forbidden facts.
+
+Let $e$ be a list of legal Boolean formulas labelling each fact by their
+output string. Write $R_e$ for all pairs with equal labels and $L_e$ for
+the number of labels reached in $K(R_e)$. Count the full closure even
+when it meets a forbidden fact. For a finite menu $\mathcal M$ put
+\[
+ R_{\mathcal M}=\bigcup_{e\in\mathcal M}R_e,\qquad
+ B_{\mathcal M}=\sum_{e\in\mathcal M}(6L_e+1).
+\]
+
+\begin{lemma}[One common set of questions]\label{lem:closing-menu}
+The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item For each $T\subseteq R_{\mathcal M}$ with $|T|\le B_{\mathcal M}$,
+one can choose $e\in\mathcal M$ such that $T\cap R_e$ is safe.
+\item Some $e\in\mathcal M$ has all of $R_e$ safe.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $e$. Write $l(S)$ for the number of labels in $K(S)$. Among
+$S\subseteq R_e$ satisfying $|S|\le6l(S)$, maximize $l(S)$. The empty
+set is eligible. Expand the labels occurring in $K(S)$ by admitting every
+fact carrying one of them. Suppose a preservation rule applied to this
+expansion produces a new label. For each premise choose a representative
+in $K(S)$ with its label and add the pair linking this representative
+to the premise. A native preservation check uses at most $\binom42=6$
+premises. At most six new pairs reach at least one new label, so the
+sixfold bound still holds, contradicting maximality. All initial facts
+are already present. The expansion is therefore closed and respects all
+equal-label substitutions, so it contains $K(R_e)$.
+
+If $R_e$ is unsafe, take a forbidden fact in its closure. One more pair
+links a reached representative directly to this fact, giving an unsafe
+subset of at most $6L_e+1$ pairs. If every $e$ fails, take the union
+$T$ of one such set for each $e$. Whichever $e$ is chosen after seeing
+$T$, its entire obstruction lies in $T\cap R_e$. Conversely, fix one
+successful $e$. Removing equality requirements preserves safety.
+\end{proof}
+
+Charge only the dictionary finally retained. Suppose facts have width
+$I$ and the $d_e$ formulas of $e$ have total size $s_e$. List the reached
+labels or their complement, whichever is shorter, negating the result if
+necessary. A conservative quotation including the wiring is
+\[
+ \begin{aligned}
+ k_e&=\min(L_e,2^{d_e}-L_e),&
+ g_e&=2+(s_e+2d_e+2)k_e,\\
+ \lambda_e&=g_e+1+g_e[2(I+g_e)+5].
+ \end{aligned}
+\]
+For each entry compute the label, compare the prescribed bits and fold
+the result into the lookup. Parent indices are below $I+g_e$, giving
+the displayed length bound by \eqref{eq:coast-fee}. Call $e$ affordable
+if $\lambda_e\le N^3$. For a successful entry the full closure is a
+union of label classes. The dictionary thus implements this closure on
+every fact and gives a short code for \eqref{eq:shore} under the original
+verifier. Write $\mathcal H(p)$ for the existence of an affordable menu
+satisfying part (i) of Lemma~\ref{lem:closing-menu}. Fix the menu before
+$T$. The auxiliary set of facts may vary with $T$. We have proved
+$\mathcal H(p)\Rightarrow p\in Q$.%
+\footnote{Lean names below omit the common prefix \code{FinalWeave}.
+See \code{ShoreGuard.small_groups}, \code{Three.adapt} and \code{Three.to_code}.}
+
+\subsection{Fixing the first position released}
+
+Let $M=2^E$, $E\ge3$, $q\ge4E$. Fix an accurate quotation of price $P$
+with the two readings $A,B$ modulo two. Retain the original board
+construction, a sound gate $d$ and a short code $c$. Feed
+$R_{\rm bad}(\langle p,c\rangle)$ into the intermediate board, using
+distinct addresses for distinct positions. For $i\ne a$, let $S_{ia}$
+denote a positive first reply under suppression followed by translation
+and a negative one in the opposite order. The original crossing test
+and the failure reduction give
+\begin{equation}\label{eq:closing-switch}
+ S_{ia}\quad\Longleftrightarrow\quad
+ \exists r\in Y_p,\ \neg D(p,c,r).
+\end{equation}
+Thus opening several off-diagonal positions first tells us of the
+failure of the same code.
+
+Fix any summary $\eta:\F^M\to\{0,1\}^b$ with $2(b+2)<M$. The summary
+must be settled before $i$ is named. Consider a pair of even masks with
+\begin{equation}\label{eq:closing-match}
+ \eta(x)=\eta(y),\quad x_a=y_a,\quad x_i\ne y_i,\quad
+ Ax=Ay\ \text{or}\ Bx=By .
+\end{equation}
+
+\begin{theorem}[Three exits with a handover hypothesis]\label{thm:closing-three}
+Suppose that whenever \eqref{eq:closing-match} holds, $S_{ia}$ is open
+and $F_{ia}(x-y)=1$, this test yields $\mathcal H(p)$. Then
+\[
+ \bigl(\exists i,\ C_d(\Phi(i,i))\ge3\bigr)
+       \quad\lor\quad P>qM\quad\lor\quad p\in Q .
+\]
+\end{theorem}
+\begin{proof}
+Suppose the first two alternatives fail.
+Lemma~\ref{lem:cross-price} gives $P=qM$, and the row spaces of $A,B$
+form a direct sum of dimension at most $M$. If no pair satisfies
+\eqref{eq:closing-match}, then on the $2^{M-1}$ even masks each of
+$(Ax,\eta(x),x_a)$ and $(Bx,\eta(x),x_a)$ is injective.
+Counting on each side and adding gives
+\[
+ 2(M-1)\le \rk A+\rk B+2(b+1)\le M+2(b+1),
+\]
+contradicting the bound on the summary. Take such a pair. We have
+$i\ne a$, and \eqref{eq:truth-mask} gives $F_{ia}(x-y)=1-d_{ii}=1$.
+If the switch is closed, \eqref{eq:closing-switch} says that $c$ passes
+every row. If open, the handover hypothesis and
+Lemma~\ref{lem:closing-menu} compile a code passing every row.
+\end{proof}
+
+Figure~\ref{fig:closing-loop} puts the three exits and the return path on
+one diagram. Suppose a short code passes the first $k$ rows and fails
+a new row of the terminal minimal obstruction. While a further row is
+still free, choose its archived code to repair the failure. At the last
+row any repair retaining the previous checks would solve the entire
+obstruction. We show below where this loop stops and why all four gate
+prices can still equal one.
+\includefig{closing-loop}
+
+In \code{Loop.three} this hypothesis is named \code{handoff}. For the
+advance row labels of Theorem~\ref{thm:dual-exit}, shorter than $E$
+bits, the corresponding conditional result is \code{Three.Test.three_ways}.
+The labels group individual positions in advance, whereas $\eta$ can
+record information about the entire mask. The difficulty is common to
+both. On a qualifying self-description packet $p\notin Q$, the proof
+of the lemma produces a group of questions defeating any given affordable
+menu. To use the third exit we need to identify a computation of the
+original program that can answer even this group.
+
+\section{Submitting a replacement before choosing the lost row}\label{sec:closing-turn}
+
+Return to a supply $s$ obtained under the hypothesis $\eqP$. Under this
+condition we fix the uniform programs first, then choose a qualifying
+self-description packet and its actual archive at arbitrarily large
+scales. Write $P_p(v)=\{r\in Y_p:D(p,v,r)\}$. A single call to a
+function $G\in\FP$ takes each short code $v$ to a short code $c=G(p,v)$
+with
+\[
+ P_p(v)\subseteq P_p(c),\qquad
+ \nexists u\in C_p,\ P_p(c)\subsetneq P_p(u),\qquad G(p,c)=c .
+\]
+One row witnesses failure of inclusion. A strict improvement can be
+specified by another short code and a newly passed row, together with
+the inclusion test. The quantifier depth is fixed and all words have
+polynomial length bounds. Under the hypothesis, decide these predicates
+one level at a time and use prefix search for a maximal extension.
+Finiteness guarantees existence. Return an already maximal input
+unchanged, giving the last equality. This constructs an option available
+under the hypothesis. The original decision machine need never call $G$.
+
+\begin{proposition}[A question deferred until submission]\label{prop:closing-turn}
+Let $c$ be maximal. For each new short code $v$ and
+$r\in P_p(v)\setminus P_p(c)$ one can choose a short code $e$ and
+$j\in P_p(c)\setminus P_p(v)$ such that $K=P_p(c)\cap P_p(e)$ contains
+$P_p(c)\cap P_p(v)$ and
+\[
+ K\cup\{r\}\subseteq P_p(e),\qquad K\cup\{j\}\subseteq P_p(c),
+ \qquad \nexists u\in C_p,\ K\cup\{r,j\}\subseteq P_p(u).
+\]
+\end{proposition}
+\begin{proof}
+Among codes passing $r$ and retaining the initial common part, choose
+$e$ making $K$ maximal by inclusion. We may apply $G$ once more to $e$,
+since $K$ can grow no further. Maximality of $c$ gives a row
+$j\in P_p(c)\setminus P_p(e)$. If $v$ passed $j$, it would already lie
+in $K$. A code passing $K,r,j$ would recover $j$ while retaining $r$,
+contrary to the choice of $e$. Take a minimal obstruction inside
+$K\cup\{r,j\}$. It contains both $r,j$, since otherwise one of $c,e$
+would pass the entire obstruction.
+\end{proof}
+
+One can ask for a different retention guarantee. To keep \emph{every}
+success of $v$, take $e'=G(p,v)$. Some old row $j$ is still lost.
+By maximality, $P_p(e')\cup\{j\}$ contains a minimal obstruction on
+which $e'$ misses only $j$. The old code $c$ misses at least one newly
+gained row there. Its losses need not consist of the prescribed $r$
+alone. Both arguments use only existence of the minimal obstruction.
+
+\subsection{Keeping one quotation through the change of code}
+
+Take for $c$ the maximal extension of the last answer in this archive.
+Fix the set $U$ at the instant when the original clock has released half
+the positions, with $a\in U$. The physical clock selects $a$ earlier
+than the last row of the archive. Every short code fails, so every application
+of $R_{\rm bad}$ takes the affirmative branch. With layout, released set
+and choice of final bit fixed, the numerical signature replay is the
+same. The words read on the machine's tape may still differ.
+
+Fix any accurate quotation for this replay within budget. Before seeing
+$v$, we can choose one side and one set of positions for \emph{all} row
+names. Put $L=w(p)$. At the chosen large scales,
+\[
+                  2(M+1)^L<2^{M/2-3}.
+\]
+Here $N=J2^u$ and $E=3u$, with $J$ fixed in advance. By
+\code{AfterScale.room} it suffices to take $u\ge100J$.
+At least one side has rank at most $M/2$. In its kernel set total parity,
+the bit at $a$ and parity on $U$ to zero. At least $2^{M/2-3}$ masks
+remain. Split them at weight $M/2$, with ties on the lighter side.
+Keep the larger class and complement every bit throughout that class
+if it is the heavier one. Since $M$ is even, the resulting masks are
+even, and each of the readings is constant across the class.
+
+On some $L$ positions this family displays every $L$-bit word. Indeed,
+if a family of $M$-bit words misses a pattern on every $L$ positions,
+its size is at most $\sum_{j<L}\binom Mj$. Split at the last bit and
+delete that bit. The union of the two resulting families still satisfies
+the restriction on $L$ positions. Their intersection satisfies it on
+$L-1$ positions, since otherwise restoring the final bit would realize
+every pattern. Induction from the empty family and dimension zero gives
+the bound by Pascal's identity. This is at most $(M+1)^L$, too small
+for our class.
+
+Choose a mask $\mu(r)$ for each row name $r$, writing it literally on
+these positions. Once Proposition~\ref{prop:closing-turn} supplies
+$r,j$, take a bit where they differ and write $i$ for its position.
+Then $i\ne a$, and at low gate price
+\[
+ F_{ia}(\mu(r))-F_{ia}(\mu(j))=\mu(r)_i-\mu(j)_i=1 .
+\]
+The original gate test is thus available with the quotation chosen first
+and the loss chosen later. Given a code retaining $K$, ask for $r$ if
+it fails $r$, and for $j$ otherwise. This always exposes an error.
+Given the row first, answer $r$ with $e$ and $j$ with $c$. Each answer
+succeeds. Putting the two rules together gives precisely
+$c\to r\to e\to j\to c$.%
+\footnote{See \code{Loop.upgrade}, \code{After.turn}, \code{After.closure},
+\code{After.encode} and \code{After.actual}. For a handover required at
+just one actual substitution in this order of choice see \code{After.three}.}
+
+In the very construction of \code{After.actual}, the gate obtained from
+the supply is cheap everywhere, this quotation is within budget and
+the self-description packet is negative. All three alternatives fail,
+yet the substitution and the counterquestion still go through.
+Choosing a suitable old code for the new question leaves a step to the
+common response required by Theorem~\ref{thm:closing-three}.
+
+\section{The row where the return breaks}\label{sec:closing-last}
+
+Now keep every old row on the list. In order of entry write the terminal
+minimal obstruction as $T=\{r_0,\ldots,r_{h-1}\}$. The rows are distinct
+and the $i$th archived code misses just $r_i$ in $T$. Any code with
+this property passes the first $k$ rows exactly when $k\le i$, since
+$r_i$ first occurs at $k=i+1$. Take the code $e$ of an early physical
+slot with row number $i<h-1$. The maximal extension $c$ of the final
+code retains the first $h-1$ rows and must still miss $r_{h-1}$ by
+infeasibility of $T$. Thus
+\[
+ \begin{array}{c|ccc}
+ k&0\le k\le i&i<k<h&k=h\\ \hline
+ \text{codes still eligible}&c,e&c&\varnothing
+ \end{array}
+\]
+At $i+1$ this particular return has broken. At $h$ even an arbitrary
+replacement fails, and the archive update leaves the word unchanged
+thereafter. The two-cycle above describes repeated calls to two rules.
+If a full configuration recurred on one deterministic halting run, we
+could delete the intervening segment and halt earlier, contradicting
+determinism. No such recurrence has been obtained here.
+
+\subsection{One bit for each of the last two rows}
+
+Take $1\le t\le h-2$ and let $A_t$ list the first $t$ checks recorded.
+Append two entries controlled by $x=(x_1,x_2)$. The first selects $r_t$
+or $r_0$, the second $r_{t+1}$ or $r_0$. One selects the new row, zero
+repeats the old one. Write $b_t(x)$ for the packed word. All four have
+length $2N+4+(w(p)+2)(t+2)$. Use a separate uniform reduction
+$R_{\rm list}$ to $\Three$ asking whether \emph{one} code of length at
+most $N^3$ passes the entire list. Guessing a code and checking each row
+gives this reduction. The earlier $R_{\rm bad}$ fixed a code and looked
+for a faulty row. Equal lengths are used only before reduction.
+
+Let $f_t(x)$ be the rejection bit for the original gate's zero ticket
+on $R_{\rm list}(b_t(x))$. Throughout, one denotes rejection.
+\begin{proposition}[The final change of parity]\label{prop:closing-window}
+If the gate is sound and its price is below three on each of the four
+instances, then
+\[
+   f_t(x)=x_1x_2\,\br{t+2=h},\qquad
+   \bigoplus_{x\in\F^2} f_t(x)=\br{t+2=h}.
+\]
+Under soundness alone, if the terminal XOR is zero, at least one of
+the first three satisfiable instances has gate price at least three.
+\end{proposition}
+\begin{proof}
+If $t+2<h$, the archived code missing only $r_{t+2}$ passes all four
+lists. If $t+2=h$, whenever an entry is off take the code missing only
+that row. Turning both on completes $T$, which has no common code.
+The zero ticket is live on satisfiable instances and must be rejected on
+unsatisfiable ones by soundness. Low price excludes an extra rejection,
+giving $0,0,0,1$ in order $00,01,10,11$ at the final pair, all at price
+one. Without the price bound the last entry is still one. An even total
+therefore requires rejection of a live ticket among the first three.
+\end{proof}
+
+At low price on all four instances, two tape reads can also be located
+on one halting run computing the composite rejection bit. Compare $11$
+at the final pair to $01$ and $10$ separately. Both changes alter the
+output, and the input differences lie in disjoint row blocks. If the run
+on $11$ read no differing bit in one block, induction on the steps would
+give the same control path and answer after changing that block.
+Thus this run reads a differing bit in each block at distinct steps.
+Those two reads leave the gate prices above unchanged.%
+\footnote{See \code{Parity.expires}, \code{Parity.endpoint}, \code{Parity.table},
+\code{Parity.even_gap}, \code{Parity.actual_reads} and \code{Parity.actual}.}
+
+\section{Testing self-reading on live tickets}\label{sec:closing-reverse}
+
+The final entry supplies odd parity precisely on the unsatisfiable
+instance. Can the parity be moved onto satisfiable questions where a
+rejection would cost the original gate more? Fix the last pair, write
+$f=f_{h-2}$ and return to Chapter~\ref{sec:5}. In \eqref{d:eq:target}
+fix the base at $\beta(x)=x_1x_2$. We keep the two symbols because
+when testing for an extra rejection we cannot yet assume $f=\beta$.
+
+For a program $C$ with $m$ product slots take $a=\alpha_C$. Here $a$
+is the output coefficient mask. We have finished using the physical
+reference position. Take four forward addresses $u_i=(x_i,y_i,a)$
+as follows. The original forward ticket asks only about $x_i$. We
+exchange the words when testing the ordinary output.
+\begin{equation}\label{eq:closing-addresses}
+ \begin{array}{c|cccc}
+ i&0&1&2&3\\ \hline
+ x_i&00&00&01&01\\
+ y_i&01&11&00&10
+ \end{array}
+ \qquad O_C(y_i,x_i,a)=f(y_i).
+\end{equation}
+The four equations on the right are assumptions on the program.
+All four forward questions are satisfiable.
+
+\begin{theorem}[One live ticket, two self-reading targets]\label{thm:closing-live}
+Under \eqref{eq:closing-addresses}, if $f=\beta$, exactly one of the two
+pairs with equal forward words has opposite targets. Assuming only a
+sound original gate, if we also require at the four addresses that
+\begin{equation}\label{eq:closing-transfer}
+                     T_C(u_i)=1\quad\Longrightarrow\quad f(x_i)=1 ,
+\end{equation}
+then a live zero ticket is rejected and the price on its instance is
+at least three.
+\end{theorem}
+\begin{proof}
+Use $O_C=\ell_C+\alpha_C\cdot g_C$ to eliminate the product trace at
+the exchanged address, obtaining
+\[
+ T_C(u_i)=\beta(x_i)+f(y_i)-\ell_C(y_i,x_i,a).
+\]
+All four $\beta(x_i)$ vanish. The exchanged addresses sum to zero in
+each coordinate and the constant occurs four times, so the affine terms
+cancel. If $f=\beta$, exactly one $f(y_i)$ is one. The target XOR is
+one, so exactly one of the two within-pair XORs is one. For the second
+claim suppose no live zero ticket is rejected. Feasibility at the last
+pair and soundness give $f=\beta$. The target one just obtained would
+require rejection of a live ticket by \eqref{eq:closing-transfer},
+a contradiction. The gate price formula gives the bound.
+\end{proof}
+
+\subsection{What the left query on the reverse board answers}
+
+Use the reverse compilation of Chapter~\ref{sec:5}. For an ordered
+computation $C$, fix one reverse board $X$ and write $\pi_u$ for the
+$4+m$ bit prefix of address $u$. The right child $\pi_u1$ always has a
+reserve witness. The left child $\pi_u0$ has a witness exactly when
+$T_C(u)=1$. Write $\operatorname{pick}_X(\pi)$ for the full witness
+selected by a correct prefix reader preferring zero. Use $R_{\rm pre}$
+to reduce prefix extendibility to $\Three$. Let $d_{\rm L}(u)$ be the
+gate's zero-ticket rejection bit on
+$R_{\rm pre}(\langle X,\pi_u0\rangle)$. For a sound gate of low price
+on these queries,
+\begin{equation}\label{eq:closing-pick}
+ \begin{aligned}
+ T_C(u)=1
+ &\ \Longleftrightarrow\ \Live(X,\pi_u0)
+ \ \Longleftrightarrow\ d_{\rm L}(u)=0\\
+ &\ \Longleftrightarrow\
+ \operatorname{pick}_X(\pi_u)\ne\operatorname{pick}_X(\pi_u1).
+ \end{aligned}
+\end{equation}
+If the left child is live, the parent selects it. The witnesses already
+differ at the next bit and the right witness still passes verification.
+Otherwise the parent continues on the right and selects the same witness.
+Thus \eqref{eq:closing-transfer} would additionally require the parent to
+retain that particular right witness whenever the original ticket passes.
+
+Take one product $g_C(x,y,a)=x_1x_2$, $\alpha_C=1$ and $\ell_C=0$.
+The ordinary output is correct and the target is $x_1x_2+y_1y_2$.
+In the order of \eqref{eq:closing-addresses}, with the same gate at
+minimum price on both sets of queries, we obtain
+\[
+ \begin{array}{cc|ccc|c}
+ x&y&T_C(u)&d_{\rm L}(u)&f(x)&\text{parent chooses}\\ \hline
+ 00&01&0&1&0&\text{right}\\
+ 00&11&1&0&0&\text{left}\\
+ 01&00&0&1&0&\text{right}\\
+ 01&10&0&1&0&\text{right}
+ \end{array}
+\]
+The first two rows have identical original questions down to the last
+bit. They also share the reverse board. The address supplied to that
+board changes. In the second row the reader obeys target one, admits
+the left query and changes the selected witness. The original ticket
+still passes.
+
+\subsection{Wiring the entire input back in}
+
+The discrepancy can be tested on the complete fixed-length function.
+Let $n=|b_{h-2}(00)|$ and take any network computing the composite
+rejection function on all $n$-bit words. Feed constants to the shared
+part of the four inputs. At a bit of variable row $j$ with placeholder
+value $z$ and actual value $r$, feed $z+(z+r)x_j$. This wiring is affine,
+so we retain every actual product of the network in its original order.
+The resulting program gives $f(y_i)$ on the exchanged addresses and
+the calculation in Theorem~\ref{thm:closing-live} applies unchanged.
+
+There are two quantifier ranges here. At fixed length first minimize
+the product count $m$ for the ideal rejection function. There are only
+finitely many programs with this slot count, addresses and reverse
+queries to check. Include them and all original questions of this length
+in one finite extension of a sound gate. The gate is now fixed and the
+function at this length is unchanged. Every minimum network chosen
+afterwards still has $m$ slots and is covered by the test. The extension
+may depend on the length. Given a global supply $s$, one can instead
+use the same correct reader and the same globally cheap gate to obtain
+the split for every correct network of the actual terminal slice, even
+without minimality.%
+\footnote{See \code{Parity.same_live_question}, \code{Parity.positive_gap},
+\code{Reverse.switch_iff}, \code{Reverse.minimum_case} and
+\code{Reverse.global_network}.}
+
+Finally require \eqref{eq:closing-transfer} at every qualifying terminal
+test of every supply. Given a supply we obtain the discrepancy at its
+own terminal test. The universal statement would therefore rule out
+every supply. Conversely, under $\sepP$, Lemma~\ref{d:lem:supply}
+and the equivalence of reading and decision exclude supplies, so the
+universal statement holds vacuously. This is the equivalence in
+\code{Reverse.strength}. It supplies no proof of the handover from
+the original program. The question $\Rone$ remains open.
+
+\section{One action}
+Chapter~\ref{sec:1} combined a list of programs into one submission because every candidate could be checked against the original question. Return to that question here as well. Fixing a candidate, a representative and a time separately gives one corner on each of three faces. Turn the bag inside out, start with the record actually held by the program and ask whether a single action using it produces the three corners. The order of choice has changed.
+
+Gate elimination gave a prototype. An action already required in the original graph completed a second task along the same paid wire. The refund we seek must be identifiable in that way. At the very step where the program crosses the defence, which old reply remains answerable to the original verifier, and which next move must use it along that same wire? Preservation of content takes us back to the first question. Preservation of relations allows us to ask the second. What remains is to locate the instant when one answer serves both.

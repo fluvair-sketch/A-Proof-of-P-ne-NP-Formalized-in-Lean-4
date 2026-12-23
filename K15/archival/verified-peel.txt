@@ -1,0 +1,7 @@
+W(p) = (D(p[0:63]), J(p[63:75])): exact ANFs OK; 93 + 7 ANDs
+Solver: 164 ANDs; all 253 words of B3 and every r verified
+B* fixed pair e_1, e_1+e_62: first raw leg u; solved u=0
+  Deleted 1 + 63 ANDs; all 100 ordered leg pairs and 64 W outputs match
+B* affine pairs: u=t=p_63 p_64; 29 varying shifts, 30 varying pivot replacements
+  Deleted 1 + 63 ANDs; all 100 ordered leg pairs and 64 W outputs match
+PASS: 164 -> 100, literal deletion on two legal sections

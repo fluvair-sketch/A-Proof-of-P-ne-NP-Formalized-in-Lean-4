@@ -1,0 +1,246 @@
+\sect[ink]{Quantifier transfer and the preservation of content}
+\label{d:ch:projection}
+
+We began by asking whether a question about all programs could be expressed as an intersection in one space. Fix a verifier. If every program fails somewhere, can two programs be made to fail on the same instance? Adding a third may spoil that instance. We can afford to choose a new instance after enlarging the menu, provided we keep it fixed for the entire test. That is where the quantifiers can move.
+
+Our intended endpoint was an arithmetic tensor. Contraction sums out an intermediate index, but the incident wires must refer to the same value before that sum is taken. If simultaneous failure could be made a diagonal condition, we could leave two independent ends free and try to charge for replay by rank. A question arose even before the accounting. We could transfer the truth of an existential statement. Would the witness that made it true still be available on both wires?
+
+Two examiners have each stamped a submission as satisfactory. Hearing two affirmative reports leaves open whether the stamps fell on the same sheet.
+
+\sub{Preserving an answer}
+Let \(X\) be the instance space, \(W\) the candidate space and \(R,S\subseteq X\times W\) the two tests. Write \(\pi(x,w)=x\). Asking separately whether each stamp occurs retains precisely the following information.
+\begin{equation}\label{eq:forget}
+ x\in\pi(R)\cap\pi(S)\quad\Longleftrightarrow\quad(\exists w\,R(x,w))\land(\exists w'\,S(x,w')).
+\end{equation}
+Suppose \(R\) accepts just the submissions ending in zero and \(S\) just those ending in one. Both questions can be answered affirmatively, yet no submission earns both stamps. We shall say that a transfer \emph{preserves content} if the particular statement being transferred keeps its truth value. Here we retain both answers in full and still lose a relation between the witnesses.
+
+\includefig{prefix}
+
+Languages here are sets of finite binary words. We write \(\FP\) for the functions on words computable in deterministic polynomial time. We use the standard Turing machine model, with binary pairing and the usual time and space measures. We distinguish the satisfiability language \(\SAT\) from the language \(\Three\) of satisfiable instances with exactly three literals per clause. Reductions accept arbitrary source words. A malformed word is outside the relevant language. For the completeness results see \cite{cook,karp}.
+
+For binary words \(x,p\) put
+\[
+ \Live(x,p)\ \Longleftrightarrow\
+ \exists w\ [\,\operatorname{Witness}_{\Three}(x,w)\ \land\ p\preceq w\,],
+\]
+where \(\preceq\) is the prefix order. Let \(L_{\rm pre}=\{\langle x,p\rangle:\Live(x,p)\}\). A verifier checks both the formula and the prefix against the full \(w\). At the empty prefix \(\epsilon\), the map \(x\mapsto\langle x,\epsilon\rangle\) reduces \(\Three\) to \(L_{\rm pre}\). Thus \(L_{\rm pre}\) is NP-complete. This reduction, like the printers below, is total on binary words.
+
+\sub{A legitimate change of quantifiers}
+Let \(\mathcal C\) contain the empty set and be closed under finite Boolean operations. Regard a finite \(F\subseteq\mathcal C\) as a questionnaire. Write \(x\equiv_F y\) if \(x\) and \(y\) give identical answers to every question in \(F\).
+
+\begin{theorem}[Finite tests]\label{thm:finite}
+For \(L\subseteq X\), the following assertions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item \(L\notin\mathcal C\).
+\item For every finite \(F\subseteq\mathcal C\) there are \(x\in L,\ y\notin L\) with \(x\equiv_F y\).
+\item Two ultrafilters \(\mathcal U,\mathcal V\) on \(X\) agree on every member of \(\mathcal C\), while \(L\in\mathcal U\) and \(L^c\in\mathcal V\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If a finite questionnaire excludes every opposite pair, each nonempty cell has a fixed answer. Write each positive cell as an intersection of tests and complements and take their finite union. This puts \(L\) in \(\mathcal C\). Conversely, if \(L\in\mathcal C\), the single question \(L\) suffices. For (ii) to (iii), take an ultrafilter containing every tail of the directed set of finite questionnaires. Choose an opposite pair for each questionnaire and push this ultrafilter forward along the two coordinate maps. Any fixed test occurs on a tail, so the two images agree on it. For the converse, intersect the required sign set with the finitely many prescribed answers on each side. Each intersection belongs to its ultrafilter and hence is nonempty.
+\end{proof}
+
+Set \(\mathcal C=\Prob\). We have converted the absence of a decider into a demand for a pair for every finite set of tests. The pair can depend on that set. If we fixed two distinct finite words first, the test for equality to the first word would immediately distinguish them. Ultrafilters let us express the simultaneous limit without committing this error.
+
+\section{The target and the order of quantifiers}\label{d:sec:opening}
+
+Our objective is to prove
+
+\[
+ \mathsf{P}\ne\mathsf{NP}.
+\]
+
+We argue by contradiction. Assume that $\mathsf{P}=\mathsf{NP}$ in the ordinary uniform Turing machine model. Then there is one deterministic polynomial-time algorithm which, given any satisfiable 3-CNF formula, returns a satisfying assignment. The same implication holds for every fixed polynomial-time verifier with polynomially bounded witnesses. The algorithm may depend on the verifier, but not on the individual instance. We will use this consequence of the assumption rather than impose a bound on the number of gates of the algorithm.
+
+The negation of the search conclusion for 3-SAT is the target in its first useful form. Let $F$ range over formulas and $f$ over total polynomial-time candidate generators. We seek
+
+\begin{equation}\label{d:eq:goal}
+ \forall f\ \exists F:\quad (\exists w\ F(w)=1)\ \land\ F(f(F))=0.
+\end{equation}
+
+The formula may depend on the program. The verification rule may not. Nor may we win by making one distinguished solution inaccessible while another solution is easy to produce. To refute the program we must exclude its output from the entire accepted set.
+
+Even starting from \eqref{d:eq:goal}, we might get a different counterexample for every program. How could we put them together? An approach to gluing in the study of $S^6$ suggested three successive questions. First, could we construct the ambient spaces before asking which points can be realized? We fix all the public tests, embed instances and witnessed instances in two spaces, and connect them by projection. Second, what makes the local records agree on overlaps? If each finite menu of programs has one common input on which they fail, the finite intersection property gives a single limiting input. Together these two steps transfer the universal quantifier over programs to a single fibre.
+
+The third question concerns the return. Once an interior has been constructed, can it survive the passage back to the original problem? What \eqref{d:eq:goal} requires is a nonempty relatively open subset of a fibre missed by the sections of all polynomial-time programs. Each new test can split a region that already had interior. A relation that survives the split, even before its content is known, might carry the difficulty across. This motivates the turn to relations in Chapter~\ref{d:ch:transfer}. These three questions guide the argument. All our claims below are proved on finite words and their observation spaces.
+
+\subsection{What may vary and what must be shared}
+
+Testing both conditions in one act of verification takes their intersection before projecting. Comparison with \eqref{eq:forget} gives the precise relation
+
+\begin{equation}\label{d:eq:order}
+ \pi(R\cap S)\subseteq\pi(R)\cap\pi(S).
+\end{equation}
+
+On the left there is one witness. On the right each test may receive its own. Figure \ref{fig:prefix} exhibits strict inclusion. We may change the instance when the menu changes. Within a test, overlapping readings must come from a single submitted record. The verifier imposes no order in which the program has to compute its parts.
+
+Return to the proposed tensor. Can we wire the tests for every admissible submission before knowing which prefix will extend? In Chapter~\ref{d:ch:cauchy} three tests on one table extract a nonzero direction. The whole submission may determine the direction, which must then be fixed across all addresses. Under the equality assumption this leads to a converse question. If a selector always succeeds, can one fixed level preserve a live index simultaneously in all 63 nonzero directions on every solvable batch?
+
+\section{Inputs, candidates, and selectors}\label{d:sec:conventions}
+
+Fix a nonempty domain $U$ of finite binary inputs with polynomial-time syntax. A candidate at $x$ is a binary word of prescribed length $m(x)$, polynomially bounded in $|x|$ and computable in polynomial time. Write $V$ for the domain of these pairs. We use self-delimiting encodings whose lengths and decoding times are polynomially related to the component lengths. Shorter, variable-length certificates can be put in this form by including a length field and checking padding. There is always at least one candidate, although there need not be an accepted one.
+
+A verifier is a fixed polynomial-time predicate $R$ on $V$. Put $L_R=\{x:\exists w\ R(x,w)\}$. A selector is a total deterministic polynomial-time function $f$ returning a candidate at each input. A malformed output is replaced by the all-zero candidate. We write $\mathrm{FP}$ for this length-normalized class where the candidate convention is understood. The selector solves $R$ if $R(x,f(x))$ holds on all of $L_R$. Outside $L_R$ nothing is required beyond totality and the output format.
+
+For the canonical example, $U$ consists of explicitly encoded 3-CNF formulas with variables numbered consecutively, and $m(F)=|F|$. The initial variable bits are used to evaluate the formula and the rest are ignored. Write $\mathrm{SatPair}$ for the resulting verification relation. Repetition of literals is allowed, and the encoding has room for all variable bits. These conventions preserve the usual NP-completeness of 3-SAT \cite{cook,karp}. We use two elementary consequences. A total selector for this relation decides satisfiability by verification. Conversely, a decision procedure for satisfiability yields a selector by fixing variables one at a time and testing whether the current prefix extends.
+
+\section{One question to carry through the proof}\label{d:sec:K-one}
+
+\textbf{Fix the program before the instance.} Throughout the running argument let $\Pi$ be any total polynomially clocked attempt on the packet format below. Its only input will be the public weights and target. Before any example we fix two concrete programs for comparison. The first takes weights in decreasing order, breaking ties by smaller index, and includes a weight whenever it fits the remaining target. The second first tries the first, then, if necessary, recovers the incidence rows and tries at most the first $n$ solutions of their binary parity equations. Use reduced elimination in vertex order, assigning successive binary integers to the free coordinates in increasing order, low bit first. Return the first verified word, or the initial greedy word if none succeeds. Both programs have polynomial clocks, with a default on malformed input. No witness or proof address enters either call.
+
+We can construct a positive witness ourselves and thereby certify solvability. Whether a given program misses every solution depends on what it actually submits. Cases III and IV in Chapter~\ref{d:ch:assembly} will treat these two directions separately. Since $\mathsf P\subseteq\mathsf{NP}$, success at a deterministic verification task alone cannot distinguish the two classes. Our running example K15 is an instance of an NP-complete language of Cauchy sums. Here K15 names the board and has no connection with a complete graph. Positions and rows are numbered from zero.
+
+\begin{definition}[Cauchy exact cover]\label{d:def:K-packet}
+For $n$ indexed rows let $p_0,\ldots,p_{n-1}$ be the first $n$ primes starting at five. Write $D=\prod_i p_i$. A legal packet consists only of an ordered vector of $n$ positive binary integers and a target, of the form
+\begin{equation}\label{d:eq:K-packet}
+ a_j=\sum_{i:j\in e_i}D/p_i,\qquad b=\sum_iD/p_i.
+\end{equation}
+Here the $e_i$ are triples of distinct vertices in $\{0,\ldots,n-1\}$. Require each vertex to occur three times, connected incidence and at most one common vertex between any two rows. Reject malformed packets. The problem is to decide whether there exists $x\in\{0,1\}^n$ such that $\sum_j a_jx_j=b$.
+\end{definition}
+
+This is one row of a rational Cauchy transform, evaluated at zero with poles $-p_i$, with all denominators cleared. It is not a reduction modulo two. If $c_i(x)=\sum_{j\in e_i}x_j$, put $g(x)=\sum_j a_jx_j-b$. The integer equation recovers every local discrepancy:
+\begin{equation}\label{d:eq:K-syndrome}
+ g(x)(D/p_i)^{-1}\equiv c_i(x)-1\pmod {p_i}.
+\end{equation}
+The inverse is in the residue field of $p_i$. All other terms vanish there. The four possible integers $-1,0,1,2$ remain distinct. Hence the global equation holds if and only if every triple has exactly one marked vertex. Apply the same formula to $a_j$ without subtracting the target to recover incidence bit $(i,j)$. Recompute \eqref{d:eq:K-packet} as well as the incidence checks when testing syntax. A candidate is an ordinary marking; neither the incidence list nor the marked set is an extra witness field.
+
+All numbers have polynomial bit length. For an elementary size bound let $m=(n+3)^2$. The exponent of a prime $p$ in $\binom{2m}{m}$ is a sum of floor differences, each at most one, so its entire prime-power contribution is at most $2m$. Since $\binom{2m}{m}\ge 4^m/(2m+1)$, the number of primes through $2m$ is at least $(2m-\log_2(2m+1))/\log_2(2m)$. This exceeds $n+2$ for all sufficiently large $n$. A sieve therefore suffices, with finite small cases handled directly. In particular $D$ uses $O(n\log(n+2))$ bits. The size of the integer, as opposed to its bit length, is not the input length.
+
+\subsection{The public instance before the answer}
+
+The public target is $276919233790759039719$. The ordered weights, in decimal for display, are
+\begin{equation}\label{d:eq:K-weights}
+\begin{array}{rrr}
+139004752586906281699&107593377059911446319&76579373213617164605\\
+50520500655449110195&44362203218244851555&72446698989550336165\\
+42440754454035797475&22086957595110503095&24912862019786956215\\
+22587246764275278085&52045467634549495015&41148436942045427995\\
+21545168567939071055&84071473882870823349&29412427787984576335
+\end{array}
+\end{equation}
+Read across each line. Here $D=320460058359035439845$. Modular decoding gives the following fifteen triples, also read across the lines:
+\begin{equation}\label{d:eq:K-rows}
+\begin{array}{ccccc}
+(0,1,13)&(0,2,5)&(0,3,10)&(1,4,6)&(1,5,11)\\
+(2,10,11)&(2,13,14)&(3,4,8)&(3,6,9)&(4,12,14)\\
+(5,7,8)&(6,7,12)&(7,9,14)&(8,10,13)&(9,11,12).
+\end{array}
+\end{equation}
+Run the two fixed programs on the public integers alone. Their actual returns and their scores minus the target are
+\begin{equation}\label{d:eq:K-calls}
+ \begin{array}{c|c|r}
+ \text{attempt}&\text{return}&\text{integer gap}\\ \hline
+ \text{greedy}&110000000000001&-908676355956735366\\
+ \text{repair}&100000101001001&0
+ \end{array}
+\end{equation}
+The first call takes positions $0,1,14$. Name its return $y_G$. The second call succeeds at $\{0,6,8,11,14\}$. Its word $x^*=100000101001001$ can now also serve as the positive witness. Of the $\binom{15}5=3003$ five-subsets only this one passes. The same source therefore defeats one fixed attempt but not the other. A constructed true word by itself would not have made this distinction.
+
+For a separate one-bit control use $x^-=110000101001001$. This is not the return of either program. It differs from $x^*$ just at vertex 1, so its excess is exactly $a_1$. Equation~\eqref{d:eq:K-syndrome} locates the excess in rows $0,3,4$. The signed gap used later in Case IV is not the raw integer gap in \eqref{d:eq:K-calls}.
+
+The following chapters keep these public data fixed. The same board supplies the copying device in the hardness reduction, the two opposite prefixes in the reverse test and the source of the final three checks. They are not three unrelated satisfiable examples. Other examples serve as controls for particular lemmas, not substitutes for this source. Section~\ref{d:sec:K-hard} proves NP-completeness for the growing family, not for a single finite string.
+
+\section{The space of polynomial-time observations}\label{d:sec:stone}
+
+List all deterministic Boolean programs with explicit polynomial clocks on $U$ as $T_1,T_2,\ldots$. The list may contain repetitions. An individual test can read the entire input or rerun another fixed program. No common polynomial bounds the running times of the list. Set
+
+\[
+ e_U(x)=(T_1(x),T_2(x),\ldots),\qquad X=\overline{e_U(U)}\subseteq\{0,1\}^{\mathbb N}.
+\]
+
+Construct $Y$ in the same way on $V$. Both spaces are compact, metrizable and zero-dimensional. We identify finite inputs and finite pairs with their images and call them standard points. Each is isolated: equality to one specified word is a polynomial-time test. Injectivity follows from the same observation.
+
+This construction realizes the Stone space of the Boolean algebra of polynomial-time predicates, with predicates identified when their standard truth sets agree \cite{stone}. We recall the relevant facts because the distinction between an arbitrary closed set and a single verifiable condition will matter.
+
+\begin{lemma}[Clopen sets and pullbacks]\label{d:lem:stone}
+The clopen subsets of $X$ are exactly the closures $[B]$ of polynomial-time truth sets $B\subseteq U$. The analogous statement holds on $Y$. A polynomial-time map between the underlying domains extends uniquely to a continuous map of the corresponding spaces.
+\end{lemma}
+\begin{proof}
+A coordinate condition is clopen and the standard points in it are dense in it. Conversely, cover a clopen set by basic cylinders contained in the set. Compactness gives a finite subcover. A finite Boolean combination of fixed tests is again a polynomial-time test. For the extension assertion, compose each target test with the map. The resulting coordinates are continuous on the source compactification. Their joint image lies in the target closure by density. Continuity and density also imply uniqueness.
+\end{proof}
+
+In particular $\pi$ extends continuously from $V$ to $Y$, with range $X$. Its image contains the dense set of standard inputs and is compact. The same compactness argument shows that $\pi$ is closed. Since $[R]$ is the closure of the accepted standard pairs, we have
+
+\begin{equation}\label{d:eq:closure}
+ \pi([R])=\overline{L_R}.
+\end{equation}
+
+Here and below closures are in the space indicated by the objects. In particular a standard input is in this image precisely when it has an actual witness. No limiting certificate is added above an unsolvable finite input.
+
+For an arbitrary language $L\subseteq U$ define its common boundary by
+
+\[
+ \Gamma(L)=\overline{L}\cap\overline{U\setminus L}.
+\]
+
+The two closed sets cover $X$. They are disjoint exactly when they form a clopen partition. By Lemma~\ref{d:lem:stone}, this happens exactly when $L$ is polynomial-time decidable. The qualification ``common'' refers to taking the closures of the two sets of standard points separately.
+
+\section{Openness and the supply of witnesses}\label{d:sec:open}
+
+For $\xi\in X$ let $Y_\xi=\pi^{-1}(\xi)$. A selector $f$ gives a continuous section $s_f$ by extending $x\mapsto(x,f(x))$. The projection of this section is the identity by density. Define
+
+\[
+ D_\xi=\{s_f(\xi): f\in\mathrm{FP}\},\qquad Z_\xi=Y_\xi\setminus D_\xi.
+\]
+
+The graph of $f$ is a polynomial-time relation, and its closure is $s_f(X)$ by compactness. Thus its intersection with a fibre is a relatively clopen singleton. In particular $D_\xi$ is relatively open, although it need not exhaust the fibre.
+
+\begin{theorem}[Projection criterion]\label{d:thm:projection}
+For the canonical formula and candidate domains the following statements are equivalent: $\mathsf P=\mathsf{NP}$; the projection $\pi$ is open; the single image $\pi([\mathrm{SatPair}])$ is open; and $D_\xi$ is dense in $Y_\xi$ for every $\xi\in X$.
+\end{theorem}
+\begin{proof}
+Suppose $\mathsf P=\mathsf{NP}$. Every verifier has a polynomial-time decidable existence language. By \eqref{d:eq:closure}, the image of each clopen set is clopen. Every open set is a union of clopen sets, so $\pi$ is open. If just the indicated satisfiability image is open, it is also closed. Its standard trace is 3-SAT. This proves the first three equivalences.
+
+Still assuming equality of the classes, fix a verifier $R$. Whether a given prefix extends to an accepted witness is in $\mathsf{NP}$, so a single selector can solve $R$ by successive prefix tests. Its success set is clopen after extension and contains $\overline{L_R}$. Hence the section meets $[R]\cap Y_\xi$ whenever this set is nonempty. These sets form a basis in each fibre, which proves density.
+
+Conversely, density puts a selector point in $[\mathrm{SatPair}]$ over every point of its projected image. The extended success sets of all selectors are therefore an open cover of that compact image. Finitely many suffice. Run those programs and check their outputs. This decides 3-SAT in polynomial time, since the list is fixed independently of the input.
+\end{proof}
+
+The theorem says that separation is equivalent to the existence of a fibre in which $Z_\xi$ has nonempty relative interior. In fact, a common boundary point for satisfiability has a stronger property. The entire nonempty set $[\mathrm{SatPair}]\cap Y_\xi$ avoids $D_\xi$. Otherwise the success set of one selector would be a clopen neighborhood of $\xi$ disjoint from the closure of the unsatisfiable inputs. The assertion is about limits of standard inputs; no individual finite formula can witness it.
+
+\section{One verifier and finitely many opponents}\label{d:sec:finite}
+
+The next statement applies to any fixed verifier, not just satisfiability. It is the point at which one can replace a common limiting input by many finite inputs. The verifier stays the same throughout.
+
+\begin{theorem}[Finite exclusion]\label{d:thm:finite}
+Fix $R$ and put $E_f=\{x:R(x,f(x))\}$. The following three conditions are equivalent: (i) no selector solves $R$; (ii) for every finite family of selectors there is a single $x\in L_R$ on which all members fail; (iii) for some $\xi\in X$,
+\[
+ \varnothing\ne [R]\cap Y_\xi\subseteq Z_\xi.
+\]
+\end{theorem}
+\begin{proof}
+If a finite family always contains a successful selector on solvable inputs, run the family, verify each output and take the first success. This gives one selector. Suppose now that every finite family fails somewhere. The sets $\overline{L_R}\setminus[E_f]$ are closed and have the finite intersection property. Choose a point of their intersection. Its fibre contains an accepted point by \eqref{d:eq:closure}; it contains no accepted selector point because $s_f^{-1}([R])=[E_f]$.
+
+Finally, a selector that solves $R$ has $[E_f]=\overline{L_R}$. This precludes such a fibre. Equivalently, a finite list of failures at the limiting point defines a clopen neighborhood, which must contain a standard member of $L_R$.
+\end{proof}
+
+A finite family may depend on the stage of a construction. The counterexample to that family may depend on every member of the family. The witnesses for different stages do not have to agree. Within one stage, however, the same solvable input must defeat the whole family. Giving each selector a different failed input and then taking a limit would omit this step.
+
+\section{A continuous record of successful selection}\label{d:sec:mass}
+
+A scalar version of the distinction will be useful when discussing kernels. Enumerate selectors as $f_1,f_2,\ldots$ and let
+
+\begin{equation}\label{d:eq:successmass}
+ m_R(\xi)=\sum_{j\ge1}2^{-j}\mathbf{1}_{[E_{f_j}]}(\xi),\qquad U_R=\{\xi:m_R(\xi)>0\}.
+\end{equation}
+
+The series converges uniformly. Its value is a continuous function of the input point, not a running time. On standard inputs, $U_R$ has trace $L_R$: one can hardwire a witness for any fixed successful input. On a general fibre, membership in $U_R$ means that some fixed program supplies an accepted point there. In particular
+
+\[
+ \overline{U_R}=\pi([R]),\qquad \partial U_R=\pi([R])\setminus U_R.
+\]
+
+The second identity uses openness of $U_R$. The common boundary $\Gamma(L_R)$ is contained in this last difference. We prove only this inclusion. Strict inclusion for a general verifier is not asserted.
+
+\begin{corollary}[Uniform positive mass]\label{d:cor:mass}
+For nonempty $L_R$, a selector solves $R$ if and only if $\inf_{x\in L_R}m_R(x)>0$.
+\end{corollary}
+\begin{proof}
+A solver contributes its own fixed positive weight. Conversely, if the infimum is $\eta>0$, choose $J$ with $2^{-J}<\eta$. The first $J$ programs must include a success at every solvable input, since the whole tail weighs at most $2^{-J}$. Apply Theorem~\ref{d:thm:finite}.
+\end{proof}
+
+Changing to any fixed positive summable weights changes the numerical scale but not the criterion. A fixed truncation requires only finitely many programs. A test for positivity of the infinite sum has not been supplied. This is the distinction between recording the quantifier and eliminating it computationally.
+
+\subsection{The assumption carried forward}
+
+Under $\mathsf P=\mathsf{NP}$ every fixed verifier with nonempty existence domain has the positive lower bound of Corollary~\ref{d:cor:mass}. The bound may depend on the verifier, so the data that vary with length must be encoded within one rule. Choosing a different verifier at each length would let the observation level in the next chapter vary too, losing the uniformity we have just obtained.

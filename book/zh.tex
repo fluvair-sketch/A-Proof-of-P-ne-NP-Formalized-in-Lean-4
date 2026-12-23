@@ -1,0 +1,52 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,oneside,openany]{report}
+\newif\ifzh \zhtrue
+\def\PaperTitle{Toward a Proof of P ≠ NP in Lean 4}
+\input{style}
+\begin{document}
+\pagenumbering{roman}
+\pdfbookmark[0]{\PaperTitle}{start}
+\cover
+\noindent
+求解器换掉一份先前选中的见证，能否迫使验证器拒绝一张真票？本文从 3-SAT 的前缀搜索出发，考察乘法复杂度和算术分解中的这一问题。对每次检验分别选答案，与先交出同一份见证再接受全部检验，所需的条件不同。正交编织把这两种选取顺序放在同一张题板上比较。
+
+在一张含 252 个字的题板上，两种实现分别使用 163 和 164 个乘积门。对固定的共同历史，联合费用下界刻画两组实付线性方向的重叠。取到等号时，两侧读数可以自由交叉。利用这一性质，可以先固定分解，再选出检验位置。
+
+第十八章把反设回环接到三条有条件的出口。原门误拒一张活票，联合费用严格超过基准，或者一份合价短码通过全部原始检查。第三项需要从局部读数取得共同应答的额外条件。归档最后两行给出的拒绝表从 \(0000\) 变为 \(0001\)。我们证明，最后这一拒绝可以完全正确，被淘汰的备用见证也可以由另一份合法见证替代。反向询问的目标位能否迫使原门拒绝真票仍待证明。Lean~4 形式化给出了这项要求的逻辑强度。本文没有解决 \(\mathsf P\) 与 \(\mathsf{NP}\) 的分离问题。
+
+\keyline{计算复杂性，量词转译，正交编织，观察纤维，乘法复杂度，算术张量}
+
+\clearpage
+\begingroup
+\pagestyle{front}
+\linespread{1.085}\small\setlength{\parskip}{0pt}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents\clearpage
+\endgroup
+\pagenumbering{arabic}
+\input{zh/ch01}
+\input{zh/ch02}
+\input{zh/ch03}
+\input{zh/ch04}
+\input{zh/ch05}
+\input{zh/ch06}
+\input{zh/ch07}
+\input{zh/ch08}
+\input{zh/ch09}
+\input{zh/ch10}
+\input{zh/ch11}
+\input{zh/ch12}
+\input{zh/ch13}
+\input{zh/ch14}
+\input{zh/ch15}
+\input{zh/ch16}
+\input{zh/ch17}
+\input{zh/ch18}
+\input{zh/ch19}
+\input{zh/ch20}
+\appendix
+\runninghue{ink}
+\input{zh/origins}
+\input{zh/comparisons}
+\input{references}
+\end{document}

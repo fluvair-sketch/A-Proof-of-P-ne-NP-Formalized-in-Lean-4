@@ -1,0 +1,59 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ every node/.style={text=ink,font=\sffamily\fontsize{10}{12}\selectfont,align=center,inner sep=0pt},
+ stage/.style={draw=wire,line width=.65pt,fill=white,rounded corners=3pt,minimum height=.86cm},
+ route/.style={-Stealth,draw=ink!85,line width=.8pt,rounded corners=3pt},
+ goal/.style={stage,draw=sea!75,fill=mist,minimum height=1.32cm},
+ leg/.style={-Stealth,draw=sea,line width=1pt,rounded corners=3pt},
+ ret/.style={-Stealth,draw=self,line width=1.25pt,rounded corners=5pt},
+ stop/.style={draw=barrier,line width=1.15pt},
+ looptext/.style={font=\sffamily\fontsize{8.8}{10.5}\selectfont,fill=white,inner sep=2.3pt}]
+\path[use as bounding box] (0,0) rectangle (15.25,10.22);
+\node[stage,fill=ink,text=white,draw=ink,minimum width=6.75cm,minimum height=1.02cm] (twist) at (7.40,9.64)
+  {\bfseries\bi{反设遭遇立方扭转}{The solver faces a cube twist}};
+\node[goal,minimum width=3.75cm] (hole) at (3.55,7.74)
+  {\bfseries\bi{门缺}{Live ticket refused}\\[3pt]$C_d\ge 3$};
+\node[stage,minimum width=4.35cm] (alt) at (9.93,7.74)
+  {\bi{允许替代}{Substitution allowed}};
+\draw[leg] (twist.south) -- (7.40,8.72) -| (hole.north);
+\draw[route] (7.40,8.72) -| (alt.north);
+\fill[ink] (7.40,8.72) circle[radius=1.55pt];
+\node[stage,fill=self!6,draw=self!75,minimum width=5.58cm] (reuse) at (9.93,6.17)
+  {\bfseries\bi{正设尝试复用替代编码}{Attempt to reuse the code}};
+\draw[route] (alt.south) -- (reuse.north);
+\node[stage,minimum width=3.75cm] (fail) at (3.55,4.62)
+  {\bfseries\bi{合并失败}{Merge fails}};
+\node[stage,minimum width=4.35cm] (ok) at (10.77,4.62)
+  {\bfseries\bi{合并成功}{Merge succeeds}};
+\draw[route] (reuse.south) -- (9.93,5.37) -| (fail.north);
+\draw[route] (9.93,5.37) -| (ok.north);
+\fill[ink] (9.93,5.37) circle[radius=1.55pt];
+\node[goal,minimum width=3.60cm] (shore) at (8.58,2.62)
+  {\bfseries\bi{海岸线压缩}{Short certificate}\\[3pt]$\lvert c\rvert\le N^3$};
+\node[goal,minimum width=3.78cm] (extra) at (13.12,2.62)
+  {\bfseries\bi{算术超额}{Excess cost}\\[3pt]$P>qM$\,?};
+\draw[leg] (ok.south) -- (10.77,3.70) -| (shore.north);
+\draw[leg] (10.77,3.70) -| (extra.north);
+\fill[sea] (10.77,3.70) circle[radius=1.55pt];
+\node[stage,draw=self!75,fill=self!5,minimum width=4.05cm] (old) at (3.55,3.16)
+  {\bi{保住已记的 $k$ 行}{Keep all $k$ earlier checks}};
+\draw[route] (fail.south) -- (old.north);
+\draw[ret] (old.west) -- (.36,3.16) |- (twist.west);
+\node[looptext,text=self] at (2.36,9.63) {$k+1<h$};
+\node[looptext,text=self,rotate=90] at (.36,6.14)
+  {\bfseries\bi{尚有余行，换码再试}{Room remains. Change the code and retry.}};
+\draw[stop] (old.south) -- (3.55,1.75);
+\node[looptext,text=barrier] at (3.55,2.23) {$k+1=h$};
+\draw[stop,line width=2pt] (3.28,1.75) -- (3.82,1.75);
+\draw[draw=barrier!65,fill=barrier!5,rounded corners=3pt,line width=.7pt] (.34,.08) rectangle (6.52,1.56);
+\node[text=barrier] at (3.43,1.14) {\bfseries\bi{到达末行，回环停止}{Final row. The loop stops.}};
+\node[font=\sffamily\fontsize{9.1}{11}\selectfont] at (3.43,.55)
+  {\bi{没有合价短码同时通过全部旧行和末行}{No short code passes all $h$ checks.}};
+\draw[draw=wire,fill=ink!3,rounded corners=3pt,line width=.6pt] (6.80,.08) rectangle (15.02,1.56);
+\node at (10.91,1.14) {\bfseries\bi{末两行的拒绝表}{Refusal table for the last two rows}\quad $0001$};
+\node[font=\sffamily\fontsize{9.1}{11}\selectfont] at (10.91,.55)
+  {\bi{只有联合请求无解，四格门价仍可均为 $1$}{Only the joint request fails. All four prices can still be $1$.}};
+\end{tikzpicture}
+\figcap{closing-loop}{\bi{反设回环与三赢的拼装。终局极小障碍有 $h$ 行。蓝色回边只适用于核内新错行且此前 $k$ 行仍通过的情形。红色横杠标出严格推进的终点。三条绿色出口均须满足各自的前提。}{The return loop and its three conditional exits. The minimal obstruction has $h$ rows. The blue path requires a new failed row in this set and retention of the first $k$ checks. The red bar marks the end of strict progress. Each green exit has its own hypotheses.}}
+\end{figure}

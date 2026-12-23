@@ -1,0 +1,303 @@
+\sect[ink]{Preserving internal relations without knowing the content}
+\label{d:ch:transfer}
+
+The preceding chapter separated two orders of quantification. If no program succeeds on all solvable inputs, then for each prescribed finite menu there is one solvable input on which all its members fail. Consider the proof by contraposition. To combine finitely many submissions into one choice we only had to know which ones passed verification. Those bits alone cannot tell us which readings shared a witness.
+
+An arithmetic contraction needs just such an internal relation. What happens if we first construct a region with interior in the witness space and then carry it back to the original verification relation? Two questions are intertwined. The internal wiring of a record can be specified before we evaluate the verifier. To evade all selectors, however, the construction must retain a region with topological interior inside one fibre. Can the wiring keep that region from disappearing under refinement?
+
+For a first example, complement every bit of every candidate. Equality of candidates survives, although acceptance may change. We now start from relations. First we ask what is gained by creating many candidates. Then we seek a relation that can be carried through successive refinements.
+
+\section{A large set with no interior}\label{d:sec:pitfall}
+
+To contradict the equality assumption it is enough, by Theorem~\ref{d:thm:finite}, to complete the following task for one fixed verifier: find a nonempty open part of a fibre missed by every polynomial-time section. There are two ways to underestimate this task. One can construct many points outside the sections without constructing an open set. Or one can find an open set at each finite stage without preserving any open set through the stages. Both failures occur for ordinary encodings.
+
+\begin{example}[A small enumerable pool]\label{d:ex:pool}
+Use $n$-bit candidates on an input of length $n\ge1$ and restrict attention to words supported on their first $\lfloor\log_2 n\rfloor$ positions. The rest are zero. On every nonstandard input fibre, this clopen pool supports a probability measure giving the selector points mass zero, yet the selector points are dense in the pool.
+\end{example}
+\begin{proof}
+Take standard inputs $x_j\to\xi$ with $\xi$ nonstandard. Their lengths tend to infinity since bounded lengths give a finite closed set. At $x_j$, put the uniform probability measure on the pool of supported pairs. Pass to a weakly convergent subsequence on the compact metrizable space $Y$. Its limit is supported on the clopen pool, and the projection of the limiting measure is the point mass at $\xi$. Each fixed program graph is clopen and has probability at most the reciprocal of the pool size on the sequence. The limit gives it mass zero. There are countably many such graphs.
+
+For density, take any verifier $R$ whose clopen set meets the pool on $Y_\xi$. The program that enumerates the pool, tries $R$ and takes the first success runs in polynomial time. Its success domain contains exactly the standard inputs for which the intersection is inhabited, if success is checked against both requirements. By \eqref{d:eq:closure}, its section meets that intersection over $\xi$. These intersections form a relative basis.
+\end{proof}
+
+The topological obstruction is therefore stronger than a measure-one set of missed candidates. In particular, adding a freely chosen tag to a witness may produce many new points without making selection harder.
+
+\section{What survives refinement?}\label{d:sec:clocks}
+
+Fix an effective enumeration of ordinary deterministic programs that contains every polynomial-time selector. For inputs of length $n$, let $U_k(x)$ consist of the length-correct outputs of the first $n$ programs halted within $(n+2)^k$ steps of their own machines. Use an enumeration in order of code length with a polynomial-time universal simulation for each finite clock. For every fixed $k$ this list is polynomial-time enumerable. We may restrict to $n\ge1$ and candidates of length $n$ in this section.
+
+Write $A_k(\xi)=Y_\xi\cap[w\in U_k(x)]$ and $C_k(\xi)=Y_\xi\setminus A_k(\xi)$. At a nonstandard base point,
+
+\begin{equation}\label{d:eq:sandwich}
+ D_\xi\subseteq \bigcup_{k\ge1}A_k(\xi)\subseteq\overline{D_\xi}^{\,Y_\xi}.
+\end{equation}
+
+Indeed, a fixed selector eventually occurs among the first $n$ programs and finishes within some fixed clock. Conversely, any relatively open neighborhood meeting $A_k(\xi)$ contains a clopen test meeting that set. A selector can enumerate $U_k$ and choose the first candidate passing the test. Exactly as in Example~\ref{d:ex:pool}, the corresponding section meets the neighborhood. Taking complements and interiors in \eqref{d:eq:sandwich} gives
+
+\[
+ \operatorname{int}_{Y_\xi} Z_\xi=
+ \operatorname{int}_{Y_\xi}\bigcap_{k\ge1}C_k(\xi).
+\]
+
+Each $C_k(\xi)$ separately contains a selector point: enumerate $U_k$ and take the first missing word among $n+1$ fixed distinct candidates. The resulting program may use a larger clock. Thus one cannot settle the intersection by exhibiting a different easy survivor at every stage. Even in the Cantor space, the nested cylinders requiring the first $k$ bits to vanish have nonempty interior at every stage and a singleton intersection.
+
+\section{A sufficient condition against drift}\label{d:sec:drift}
+
+We give a criterion under which the surviving open set need not be specified in advance. It is useful to separate the criterion from the question of whether a particular deletion process satisfies it. The argument uses only the basic dimension theory of irreducible affine varieties \cite{hartshorne}.
+
+Let $Z$ be a nonempty topological space with coordinates $x_1,x_2,\ldots$ taking values in an algebraically closed field $K$. Assume that every finite-coordinate polynomial zero test is clopen on $Z$ and that every finite prefix of the coordinate image is Zariski dense in its affine space. No finite alphabet is assumed here. At stage $j$ let $B_j\subseteq Z$ be the set removed, and let $V_j\subseteq K^{d_j}$ be a nonempty irreducible closed set, where $d_j$ increases strictly to infinity. Write $p_i$ for projection to the first $i$ coordinates, applied also to coordinate strings from $Z$. Require
+
+\begin{equation}\label{d:eq:carry}
+ p_{d_j}(B_j)\subseteq V_j,\qquad
+ V_j\subseteq\overline{p_{d_j}(V_{j+1})}^{\,\mathrm{Zar}}.
+\end{equation}
+
+The second condition concerns whole varieties. Interpolating only the finitely many points examined so far would not suffice. Define
+
+\[
+ r_j(i)=\dim\overline{p_i(V_j)}^{\,\mathrm{Zar}},\quad r_j(0)=0,\quad
+ e_j(i)=r_j(i)-r_j(i-1).
+\]
+
+An increment is zero or one: adjoining one coordinate increases transcendence degree by at most one. With $w_i=i^{-2}$, put
+
+\[
+ \begin{aligned}
+ D_j&=\sum_{i\le d_j}w_i(1-e_j(i)),\\
+ c_j&=\sum_{i\le d_j}w_i(e_{j+1}(i)-e_j(i)),\\
+ b_j&=\sum_{d_j<i\le d_{j+1}}w_i(1-e_{j+1}(i)).
+ \end{aligned}
+\]
+
+The weights attach to the coordinates, not to the time at which a relation is discovered. Thus $c_j$ records the release of old restrictions and $b_j$ the new deficit. Individual increments can move in either direction.
+
+\begin{theorem}[Retention of an unspecified open set]\label{d:thm:retention}
+Assume \eqref{d:eq:carry}, $D_1>0$, and $c_j\le b_j+\varepsilon_jD_j$ for $0\le\varepsilon_j<1$ with $\prod_j(1-\varepsilon_j)>0$. There is a nonzero polynomial $P$ in finitely many coordinates such that
+\[
+ \varnothing\ne\{z\in Z:P(z)\ne0\}\subseteq Z\setminus\bigcup_j B_j.
+\]
+In particular, the surviving set has nonempty interior in the original topology of $Z$.
+\end{theorem}
+\begin{proof}
+By \eqref{d:eq:carry}, $a_i=r_{j+1}(i)-r_j(i)\ge0$ on the old coordinates. Summation by parts gives
+\[
+ c_j=w_{d_j}a_{d_j}+\sum_{i<d_j}(w_i-w_{i+1})a_i\ge0.
+\]
+The definitions give the exact balance $D_{j+1}=D_j-c_j+b_j$. Consequently every $D_j$ is at least $\eta=D_1\prod_s(1-\varepsilon_s)>0$.
+
+Choose $L$ so that $\sum_{i>L}w_i<\eta$. Once $d_j\ge L$, the first $L$ increments cannot all be one. The closures of the projections of the $V_j$ on these $L$ coordinates form an increasing chain of irreducible proper closed subsets of $K^L$. A strict inclusion increases dimension, so the chain stabilizes. A nonzero polynomial vanishing on the stable set annihilates all the corresponding deletions, including those from earlier members of the chain. Each of the finitely many stages with $d_j<L$ also has a proper $V_j$, since $D_j>0$. Multiply by one nonzero vanishing polynomial for each. The product is nonzero and its nonvanishing set is clopen and nonempty by the hypotheses on $Z$.
+\end{proof}
+
+\begin{example}[A relation that moves to infinity]\label{d:ex:drift}
+Take all finitely supported sequences over an infinite algebraically closed field and the topology generated by finite polynomial zero tests and their complements. Remove $B_j=\{x:x_j=0\}$ at stage $j$. The varieties $V_j=\{x_j=0\}\subset K^j$ satisfy \eqref{d:eq:carry}, and every finite set of stages leaves a nonempty open set. Every finitely supported sequence is eventually removed. Here $D_j=j^{-2}$: the unweighted codimension remains one, but the missing direction is never retained in a fixed prefix.
+\end{example}
+
+\begin{corollary}[Passage to a compact space]\label{d:cor:lift}
+Let $Z$ in Theorem~\ref{d:thm:retention} be dense in a compact space $X_0$. Suppose its polynomial zero tests extend to clopen tests on $X_0$. If the actual deletions $A_j$ in $X_0$ satisfy $A_j\subseteq\overline{B_j}^{\,X_0}$, the complement of their union contains a nonempty clopen subset of $X_0$.
+\end{corollary}
+\begin{proof}
+The extended zero set of the polynomial supplied by the theorem is closed and contains each $B_j$, hence each $A_j$. Its complement already meets $Z$.
+\end{proof}
+
+For example, take the finitely supported sequences in Example~\ref{d:ex:drift} and compactify by the truth values of all finite polynomial zero tests. The tests extend by construction. To see a case in which the criterion applies, set $d_j=j+1$ and take the two equations $x_1=x_{j+1}=0$ for $V_j$. Each stage releases the old last coordinate, but retains the first. Here $D_j=1+(j+1)^{-2}$ and one may take $1-\varepsilon_j=D_{j+1}/D_j$. The cylinder $x_1\ne0$ survives even the closures of the corresponding deletions.
+
+It is essential to distinguish the two spaces. If $Z$ were itself compact and all $x_i$ took values in the same field $K$ used for the tests, the clopen cover $x_1=a$ for $a\in K$ would have a finite subcover, contradicting density in the affine line. In particular one cannot substitute the compact fibre in \eqref{d:eq:sandwich} directly for $Z$. To apply the corollary there one would need a suitable dense domain, extensions of its tests, and coverage of the actual deletions. The finite transfer below makes no such assumptions.
+
+\section{A finite observation principle}\label{d:sec:finite-observation}
+
+An observation at level $k$ assigns a label $C_k(x,j)$ to each position $j$ of a candidate for $x$. We require three properties. At fixed $k$, the range lies in a fixed finite alphabet and the label is computable in polynomial time. Each successive partition refines its predecessor. Finally, every fixed polynomial-time bit test on valid pairs $(x,j)$ is a function of some $C_k$, with the same decoding function on all inputs. We call the last property absorption. Taking the first $k$ clocked bit tests gives one such family.
+
+A candidate is constant on types if equal labels at two positions of the same input give equal candidate bits. The type assignment used to produce the bits may depend on the input. It need not be part of the report.
+
+\begin{proposition}[Selection from finite types]\label{d:prop:types}
+A fixed relation $R$ has a polynomial-time selector on all solvable inputs if and only if there is a fixed $k$ such that every solvable input has at least one accepted candidate constant on the types of $C_k$.
+\end{proposition}
+\begin{proof}
+The $j$th output bit of a selector is a fixed polynomial-time test of $(x,j)$, so absorption proves necessity. Conversely, let the alphabet at the given level have size $h$. Enumerate all $2^h$ assignments of bits to labels, build each whole candidate and check $R$. Return the first successful one, or the default word if none passes. Both $h$ and the exponent used to compute this level are fixed. The enumeration need not be polynomial when $k$ is part of the input.
+\end{proof}
+
+Thus one may let each input choose its own table of answers to the observed types. Uniformity is recovered by checking the finitely many tables. For satisfiability, the contrapositive asks for one solvable input at each fixed level on which every such table fails. This formulation permits an entirely different counterexample at the next level.
+
+\section{An explicit family of observations}\label{d:sec:triangle-types}
+
+An implementation without a program enumeration will let us place a finite obstruction on actual coordinates. Encode an input and a marked position as one binary word of length $N$. For $1\le d\le k$, put $R=(N+2)^d$. Use each state set $\{1,\ldots,m\}$ for $1\le m\le k$, every binary operation on that set, and every choice of five initial states for the symbols zero, one, left blank, origin and right blank. The bottom row has positions $-R,\ldots,R$. Put the origin at zero and the word in positions $1,\ldots,N$, filling the rest by the appropriate blanks. Replace each adjacent ordered pair by its product, simultaneously shortening the row by one. After $2R$ steps record the single remaining state. Let $\sigma_k$ consist of these answers for all the choices. No associativity is assumed.
+
+\begin{lemma}[Absorption by triangular evaluation]\label{d:lem:triangle}
+The family $\sigma_k$ is a sequence of finite observations with absorption.
+\end{lemma}
+\begin{proof}
+At fixed $k$ there are finitely many operations and initializations. Rolling two rows costs $O_k((N+2)^{2k})$ time, and the choices for earlier levels are retained. For absorption, implement a fixed polynomial-time bit test by a one-tape machine. Have it return to the origin, write its decision there and enter a stationary state. This changes the polynomial clock by at most a polynomial factor.
+
+Encode tape symbols, the head and its state, and the distinguished left boundary in a finite cell alphabet $Q$. One step is a radius-one rule $F:Q^3\to Q$ on a valid configuration; assign arbitrary values to invalid triples. Use the disjoint union of $Q$ and $Q^2$ and the partial multiplication rules
+\[
+ a*b=(a,b),\qquad (a,b)*(b,c)=F(a,b,c)\quad(a,b,c\in Q).
+\]
+Extend the operation arbitrarily. Every two triangular steps now implement one machine step on the shrinking interval. The center at time $R$ depends only on the original interval. Choose $d$ large enough for the stationary decision to have been reached on every input, and a fixed $k$ large enough for $d$ and the alphabet. The corresponding component recovers the bit.
+\end{proof}
+
+\section{Signed triples and a one-row gap}\label{d:sec:gap}
+
+We give a concrete transfer to finite optimization. A board $H$ lists points $(r,u)$ with $r\in\mathbb F_{2^s}$ and $u\in\mathbb F_{2^s}^8$. Each listed row consists of three different points with different first coordinates and with the same pairwise dot product $c$. Its sign bit is the constant coefficient of $c$ in the chosen polynomial basis. A row is satisfied when the XOR of the three point labels is its sign bit. Rows are not repeated. The board specifies the field and ordered points explicitly, with $2^s$ at most the square of the number of points. For definiteness use the first irreducible monic polynomial in binary coefficient order. Trial division is polynomial in this explicit board size. Only zero and the first unit vector are used below.
+
+Let $e(H)$ be the minimum number of failed rows, and $t_k(H)$ the minimum when the labels are constant on $\sigma_k(H,j)$. Use a self-delimiting public encoding, listing points and triples in fixed order with a fixed-width final point index. No chosen labels are included. Any disjoint collection of opposite-sign pairs of rows with identical multisets of point types forces one failure per pair. This is a sufficient lower bound on $t_k$, not its definition.
+
+\begin{theorem}[A fixed board compiler]\label{d:thm:compiler}
+There is a polynomial-time map from 3-CNF formulas $F$ to boards $H_F$ and integers $c_F$ such that
+\[
+ e(H_F)=c_F+\mathbf{1}_{\{F\text{ is unsatisfiable}\}},\qquad
+ e(H_F)\le t_k(H_F)\le c_F+1.
+\]
+Every labeling with $c_F$ errors yields a satisfying assignment in polynomial time. Consequently
+\begin{equation}\label{d:eq:gap}
+ \mathsf P\ne\mathsf{NP}\quad\Longleftrightarrow\quad
+ \forall k\ \exists F:\ t_k(H_F)>e(H_F).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Introduce a switch $b$ and a Boolean circuit for $\neg b\lor F(w)$. Enforce the output and all gate equivalences by clauses of length at most three. Delete tautologies and repeated literals. Replace a two-literal clause by its two extensions using opposite signs of a fresh variable, and a unit clause by the four extensions using two fresh variables. Use fresh variables locally. All clauses now have three distinct underlying variables. When $b=0$ there is a publicly computable default assignment, using $w=0$ and the actual gate values.
+
+With a common false reference $f$, replace each clause $x\lor y\lor z$ by the two not-all-equal conditions
+\[
+ \operatorname{NAE}(x,y,h),\qquad \operatorname{NAE}(\neg h,z,f),
+\]
+using a private $h$. These are equivalent under existential choice of $h$: if $x=y=0$ they force $h=1$ and $z=1$; if $x=y=1$ take $h=0$; otherwise $h=0$ works. Negating all variable bits preserves every NAE test, so the common reference can be normalized to false. Extend the default to these variables. Let $c_F$ count the NAE tests.
+
+For each variable $i$, including $b,f$, give two points $A_i,D_i$ the first unit vector and zero, respectively. Their label XOR $u_i$ indicates a flip from the default. Interpret all values relative to $f$ after the flips. For an NAE test let $X$ denote the variable of the exceptional literal in its default pattern, and $Y,Z$ the other two variables. Use a new zero-vector point $H$ and a new unit-vector point $R$ and list five rows, with their sign bits:
+\[
+ \begin{array}{c|c|c|c}
+  A_XD_XH&0&A_YA_ZR&1\\
+  A_YD_YH&0&D_YD_ZR&0\\
+  A_ZD_ZH&0&&
+ \end{array}
+\]
+The notation concatenates three point names. The first three rows, minimized over the private label at $H$, cost one if the flip bits are not all equal and zero otherwise. The other two, minimized over $R$, cost one exactly when $u_Y=u_Z$. The total is therefore one plus the indicator of $u_X\ne u_Y=u_Z$, exactly the failure of that NAE test. Distinct variables and fresh private points prevent repeated rows.
+
+Add the last two rows alone with $Y=b,Z=f$ and a fresh $R$. They cost one exactly when the switch is off relative to the reference. All required dot products are either zero or one. Assign distinct first coordinates in a field of the smallest binary size large enough. Every flip vector is attainable and all private minima can be attained together. All-zero physical labels already cost $c_F+1$. To attain $c_F$, the switch must be on and every NAE condition must hold. This proves the numerical assertions and gives the decoding procedure.
+
+If one fixed level attained the free optimum on every such board, enumerate its type assignments and compare the minimum with $c_F$. This decides SAT. Conversely, under $\mathsf P=\mathsf{NP}$, the existence of a labeling with a given error threshold and prescribed prefix can be decided in polynomial time. Minimize the threshold and recover a labeling one bit at a time. Its bit test is absorbed by a fixed level on all boards. This proves \eqref{d:eq:gap}.
+\end{proof}
+
+The compiler has a useful limitation. One point test identifies whether its vector is zero. On the constructed family this suffices, from the three types together, to know the sign of every row: the negative rows are precisely those with three unit vectors. At every sufficiently high fixed level there are therefore no opposite-sign pairs of identical types on these boards. Knowledge of each row sign does not supply a factorization of those signs into one optimal labeling. Replacing the optimum in \eqref{d:eq:gap} by the disjoint-pair bound on this same family would change the claim.
+
+\subsection{A small instance with an actual collision}
+
+For contrast, consider a board outside the compiler family. Over $\mathbb F_{16}$ take the nine points $(3i+j,e_i)$ for $0\le i,j<3$, with the integers identifying distinct field elements and $e_i$ three different unit vectors. Use the three horizontal and three vertical triples of the resulting square. Horizontal signs are one and vertical signs zero. Every point occurs twice, so adding the six equations gives a contradiction. Label just positions $(0,0)$ and $(1,0)$ by one. Only the last horizontal row fails. Thus $e(H)=1$.
+
+To specify the observation exactly, write the field degree, number of points and number of rows as separate unary strings terminated by zeros. Append nine four-bit fields per point, then the six sorted triples of four-bit indices in lexicographic order, then the four-bit query index. The length is $4+9+6+3+9\cdot36+6\cdot12+4=422$ bits.
+
+All nine indices have the same complete second-level type. For a binary XOR rule the influence of low index bit $j$, with $0\le j<4$, is $\binom{2R}{R+422-j}$ modulo two. It is zero for $R=424$ and $R=424^2$: the lower index is not a binary submask of the upper one. This criterion follows by factoring $(1+t)^{2R}$ into binary powers in characteristic two. XNOR changes only the constant. The other binary rules can also be checked without iterating the large triangle. Constants and projections or their complements see no query bit. AND and OR see a fixed prefix containing both binary symbols. Two rounds of NAND replace a central bit $b$ by $b\land(a\lor c)$ for neighbors $a,c$. This removes isolated ones and is then stable in the interior. NOR is dual. For $a\land\neg b$ the first row of outputs has no adjacent ones, so later updates merely truncate one end; reflection and complement conjugation cover the remaining three rules. The two outermost cells on either side are fixed blanks.
+
+Consequently $t_2(H)=3$, witnessed already by three disjoint opposite-sign pairs. This finite example verifies that the distinction between free labels and types is real. It gives no construction for unbounded levels.
+
+\subsection{The universal consequence for the compiled boards}
+
+Under $\mathsf P=\mathsf{NP}$ the last paragraph of the proof of Theorem~\ref{d:thm:compiler} supplies one fixed level that attains the free optimum on every board. The quantifier is essential: the level is chosen before the board. We may therefore design additional consistency checks and compile them into the board without first asking which assignment the solver will choose. We must then evaluate the types on the new public word, not reuse the types of an earlier board.
+
+The next chapter specifies one such check. It constrains the submitted record, not the program's order of execution. The distinction will allow the argument to retain its force even when the solver can reread the entire input.
+
+\section{K15\quad Which variable is quantified?}\label{d:sec:K-two}
+
+The only unknowns in \eqref{d:eq:K-packet} are the fifteen membership bits in the running case and $n$ such bits in general. There are three different tasks: decoding the public rows, checking a proposed marking, and finding a marking on a solvable packet. The first two use only arithmetic on integers of polynomial bit length. The third task is the one in Proposition~\ref{d:prop:types}. Its position reports are computed on the original packet and an index. No row of a private computation is part of that input.
+
+To use the prefix machinery, expand each recovered triple $(a,b,c)$ into four clauses, in the displayed order:
+\begin{equation}\label{d:eq:K-cnf}
+ (a\vee b\vee c),\ (\neg a\vee\neg b\vee\neg b),\quad
+ (\neg a\vee\neg c\vee\neg c),\ (\neg b\vee\neg c\vee\neg c).
+\end{equation}
+There are no auxiliary variables. This gives the formula $F_{15}$ with 60 clauses and 3,578 encoded bits. Its packed prefix length is $7158+|p|$. We distinguish a canonical fifteen-bit marking, its unique zero-padded representative, and the unrestricted witnesses of the standard prefix language. The latter can differ in the ignored tail. On the first fifteen bits all three give the same extension truth. The reduction and the uniqueness claims count assignments to declared variables, never indifferent padding.
+
+The full level-two triangle on this encoding gives two signatures $A,B$ on the 65,535 prefixes of lengths zero through fifteen. They differ in 32 of the 1,026 positions. The empty prefix has name $A$; $0,1$ have names $A,B$ respectively. At depth two all of $00,01,10,11$ have name $A$. In that order the true column is $0010$. Thus the ambiguity has already appeared at a fixed depth on the recovered input. A test of the last bit separates $10$ and $11$; no assertion about the full polynomial observation space follows from their equality at level two.
+
+\subsection{Relations readable before the live index is known}
+
+The four prefixes just considered share one name. Instead of recovering a full assignment from that name, ask whether we can recover a linear relation associated with an index. We could then list the possible indices before knowing which prefixes extend. For the moment we represent the wiring by a matrix, allowing a separate reading direction for each index.
+
+Let \(I,Y\) be finite-dimensional vector spaces over \(\F\). Write
+\[
+ \bar i=(1,i),\qquad \mathcal A=\operatorname{Hom}_{\F}(\F\oplus I,Y).
+\]
+A report is an arbitrary, possibly nonlinear map \(C:\mathcal A\to H\). A linear functional is \emph{readable} when it is constant on each fibre of \(C\). The space of all such functionals is
+\[
+ L_C=\operatorname{span}\{A-B:C(A)=C(B)\}^{\perp}\ \subseteq\ \mathcal A^*.
+\]
+Orthogonality here means annihilation under the dual pairing. For \(i\ne0\) and \(\lambda\in Y^*\setminus\{0\}\), put \(i\) on the list \(J(C)\) if \(\ell_{i,\lambda}(A)=\lambda(A\bar i)\) is readable for at least one such \(\lambda\). Different indices can use different directions.
+
+\begin{theorem}[One list for variable directions]\label{thm:list}
+Suppose \(C\) takes at most \(h\) values, and put \(r=\dim L_C\). Then
+\[
+ 2^r\le h,\qquad J(C)\ne\varnothing\ \Longrightarrow\
+ 1+\dim\operatorname{aff} J(C)\le r,\qquad
+ |J(C)|\le 2^{\max(r-1,0)} .
+\]
+If two distinct nonzero directions occur, one also obtains \(r\ge2\) and \(|J(C)|\le2^{r-2}+1\).
+\end{theorem}
+\begin{proof}
+Evaluating a basis of \(L_C\) gives a surjection onto \(\F^r\). A single report value can yield only one vector. Now take a basis \(\bar i_1,\ldots,\bar i_t\) of the span of the lifted indices from among those indices. For each choose one readable nonzero direction \(\lambda_j\). The lifted functionals are independent. Indeed, for any selected \(j\) define \(A\) to vanish on the other basis elements and take a value on \(\bar i_j\) where \(\lambda_j\) is one. This isolates any desired coefficient. Thus \(t\le r\). For a nonempty list the leading coordinate is one, so the affine dimension is \(t-1\). For the mixed case choose \(y\in Y\) on which the two directions take values one and zero, respectively. Restrict readable functionals to addresses \(A(v)=\mu(v)y\). Write \(a,b\) for the positive dimensions of the image and kernel, with \(a+b=r\). Directions taking value one contract to \(\bar i\) itself and thus give at most \(2^{a-1}\) indices. Those taking value zero lie in the kernel and give at most \(2^{b-1}\) indices by the bound just proved. The sum is at most \(2^{r-2}+1\).
+\end{proof}
+
+In particular, a bit can preserve at most one index. If a reader has already selected a live \(i\), the report \(A\mapsto\lambda(A\bar i)\) preserves exactly that index. The distance from “at most one entry” to “no live entry” contains the entire problem of selecting the entry.
+
+\section{From preserving content to preserving the wiring}\label{hist:orthogonal-weave}
+
+Return to the second level of \(F_{15}\). The four prefixes have truth values \(0,0,1,0\), in that order. Taking their disjunction gives one, precisely the answer to the existence question for the original formula. Even if we could preserve that one at very little cost, we would still have to find the branch that supplied it. Conversely, we can write down every label and every parent-child relation. Knowing that \(\mathtt{10}\) and \(\mathtt{11}\) have the same parent does not tell us which child extends. The first reading preserves the content of the question but can lose sight of the interior. The second retains the internal relations while leaving the content unknown.
+
+The change of quantifiers has already identified a statement we can preserve. Fix one verifier \(R\). Excluding a uniform selector means finding, for every finite menu, one solvable input that defeats the whole menu. The input cannot change halfway through testing the list. What first drew us to arithmetic tensors was a similar freedom. A summation index can disappear on contraction, yet before contraction it has to refer to the same object on several wires. Can we use this resemblance to transfer a lower bound? We first have to determine exactly how the two interfaces meet.
+
+\subsection{What can be lost at two individually lossless endpoints?}
+
+Write two linear computations as \(A:U\to V\) and \(B:V\to W\). At the seam let the two ends make invertible changes of basis \(g,h\) independently. Each side can be recovered in isolation. Their composition is
+\[
+                 (Bh^{-1})(gA)=B(h^{-1}g)A .
+\]
+For the sole purpose of recovering \(BA\), the exact condition is \((h^{-1}g-I)\operatorname{im}A\subseteq\ker B\). We need neither identify \(g\) and \(h\) nor require them to agree on all of \(V\). If we have retained the full addressed intermediate vector and the maps back to common coordinates, we can test this condition directly. The separate ranks, costs or numbers of reachable states leave \(h^{-1}g\) undetermined.
+
+Once the common object is located at the seam, another order becomes available between separate and joint existence. Let \(a\) be a shared record and \(b_i\) an extension used only at position \(i\). What is needed may be just
+\[
+                     \exists a\ \forall i\ \exists b_i\quad R_i(a,b_i).
+\]
+Letting each position choose \(a\) as well can break the seam. Forcing all \(b_i\) to be equal can exclude legal extensions. To decide which part must be shared we have to specify the relation that will be read next.
+
+\subsection{Wiring the endpoints before inserting the witness}
+
+We realize this order on a pair of finite endpoints. Let \(V_j=\mathbb F_2[z]_{<j}\), representing a \(j\)-bit word by its coefficients. For \(m\ge1\) put
+\[
+ A_0=V_m\times V_m\times\mathbb F_2,\qquad
+ B_0=V_{2m-1}\times V_{2m-1}\times V_m,\qquad G=A_0\times B_0 .
+\]
+For each candidate word \(w\in V_m\) define
+\[
+         L_w=\{(t,tw):t\in A_0\},\qquad
+         tw=(t_1w,t_2w,t_3w).
+\]
+Use ordinary polynomial multiplication, retaining all high-degree terms. Each \(L_w\) is an additive subgroup of size \(D=2^{2m+1}\). For \(t\ne0\), any nonzero component recovers \(w\) uniquely from \((t,tw)\) because the polynomial ring has no zero divisors. Distinct \(L_w\) therefore meet only at zero. For endpoints \(a,b\) put \(\rho(a,b)=w\) if \(b-a\in L_w\setminus\{0\}\), and \(\rho(a,b)=\bot\) otherwise.
+
+So far the truth of the instance has played no role. Only now do we insert \(R(x,w)\). A legal pair requires \(\rho(a,b)\ne\bot\) and \(R(x,\rho(a,b))\). As soon as \(x\) has a legal witness, every endpoint can serve as a start and every endpoint as a finish. For fixed \(w\) and nonzero \(t\), translation by \((t,tw)\) is a fixed-point-free involution. The uniform distributions at the two ends are independent of the choice of \(w\). The entire witness is carried by how the endpoints are joined.
+
+\begin{proposition}[Centres available to all directions at once]\label{hist:common-centre}
+For any single-end report \(c:G\to\{1,\ldots,C\}\), at least a fraction \(1-C/2^{m+1}\) of the points \(a\in G\) satisfy
+\[
+             \forall w\in V_m\ \exists b_w\ne a,\qquad
+             c(b_w)=c(a),\quad\rho(a,b_w)=w .
+\]
+\end{proposition}
+\begin{proof}
+Fix \(w\). In each coset of \(L_w\), a point fails to find a partner only if its colour occurs just once in that coset. There are at most \(C\) such points per coset, a fraction at most \(C/D\). Taking the union over all \(2^m\) directions bounds the exceptional fraction by \(2^mC/D=C/2^{m+1}\).
+\end{proof}
+
+The centre depends on the actual report but can be chosen before we know the witness to be conveyed. The report itself can depend on the entire public input. Only the comparison of the two separate reports uses the number of colours. A joint test can still read both \(a,b\) and recover the direction. This gives a construction preserving a relation while the content to be inserted remains unknown.
+
+\subsection{How the relation enters an arithmetic contraction}
+
+Keep the two endpoints as external matrix indices. Let \(K_c(a,b)\) be the integer indicator of a legal pair with \(c(a)=c(b)\). Choose \(\ell\le m\) with \(2^\ell>C\). For each \(w\) set aside the following segment in advance,
+\[
+ B_w=\{((t,0,0),(tw,w^2,w)):t\in V_\ell\},\qquad
+ F_{aw}=[a\in B_w].
+\]
+Two distinct points in one segment have direction \(w\). A difference between segments vanishes in the third component of \(A_0\) but has nonzero third component in \(B_0\), so it has no direction. Write \(n_{wj}\) for the number of points of colour \(j\) in \(B_w\). Summing over ordered pairs of distinct points gives
+\[
+ F^{\mathsf T}K_cF
+     =\operatorname{diag}_w\!\left(R(x,w)\sum_j n_{wj}(n_{wj}-1)\right).
+\]
+Every multiplier of a truth value is strictly positive. The diagonal support therefore recovers the set of legal candidates. Here \(F\) depends neither on the true candidates nor on \(c\). We can now see the two strands in a single contraction. The vertical strand is the original verification bit. The horizontal strand is a relation wired in advance that forces every cross term to vanish. Summing at the two ends separately could preserve both uniform marginals in full and still erase the segment identifying \(w\).
+
+The endpoint space has \(2^{7m-1}\) points. Encoding a full witness whose length grows with the instance in \(w\) could make expansion of this table prohibitively expensive. We therefore move the labels from complete assignments to a batch of prefixes at one depth. A label takes only logarithmically many bits, while many different satisfying assignments may extend the same prefix. Can we realize the vanishing cross terms by orthogonal characters and still obtain a common constraint when each legal submission may choose its own direction? This is where the face shared by three cubes will enter.

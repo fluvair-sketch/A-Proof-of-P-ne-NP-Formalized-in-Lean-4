@@ -1,0 +1,66 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ every node/.style={font=\sffamily\fontsize{9.7}{11.5}\selectfont,text=ink,inner sep=1pt,align=center},
+ castSub/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=soft},
+ castTitle/.style={font=\sffamily\bfseries\fontsize{10.4}{12.5}\selectfont,anchor=west},
+ castSpear/.pic={
+  % Binding, shaft and two facets of a leaf-shaped point.
+  \draw[draw=#1,line width=.6pt,fill=#1!17] (.16,.04)--(2.44,.04)--(2.44,-.04)--(.16,-.04)--cycle;
+  \fill[ink] (.05,-.068) rectangle (.22,.068);
+  \fill[#1] (2.21,-.085) rectangle (2.43,.085);
+  \foreach \ii in {0,...,7}{\draw[#1,line width=.65pt] ({.52+.076*\ii},-.08)--++(.07,.16);}
+  \fill[#1] (2.22,.05)--(1.97,.19)--(1.64,.14)--(1.8,.22)--(1.55,.26)
+       ..controls (2.02,.33) and (2.14,.28)..(2.29,.05)--cycle;
+  \fill[#1!60] (2.24,-.035)..controls (2,-.22) and (1.83,-.12)..(1.61,-.21)
+       --(1.88,-.24)--(1.82,-.29)..controls (2.06,-.26) and (2.18,-.19)..(2.34,-.03)--cycle;
+  \fill[#1!22] (2.43,.055)--(2.58,.205)--(3.46,0)--(2.58,-.205)--(2.43,-.055)--cycle;
+  \fill[#1] (2.43,0)--(3.46,0)--(2.58,-.205)--(2.43,-.055)--cycle;
+  \draw[#1,line width=.75pt] (2.43,.055)--(2.58,.205)--(3.46,0)--(2.58,-.205)--(2.43,-.055)--cycle;
+  \draw[#1!75,line width=.56pt] (-.56,.11)--(.06,.11) (-.35,0)--(-.13,0) (-.68,-.12)--(.02,-.12);
+ },
+ castClock/.pic={
+  \draw[draw=#1,fill=#1!5,line width=.85pt] (0,0) circle(.35);
+  \foreach \k in {0,30,...,330} \draw[#1,line width=.5pt] (\k:.303)--(\k:.266);
+  \draw[#1,line width=.88pt] (90:.225)--(0,0)--(-31:.164);
+  \fill[#1] (0,0) circle(1.13pt);}]
+\node[castTitle] at (.02,5.75){\textcolor{barrier}{A}\quad\bi{两只表分别发射}{Two independent releases}};
+\draw[ink,fill=wire!50,line width=.65pt,rounded corners=3pt] (.26,3.29) rectangle (1.39,4.45);
+\draw[ink,fill=white,line width=.71pt,rounded corners=2pt] (.32,3.46) rectangle (1.33,4.4);
+\node[font=\sffamily\Large\bfseries] at (.825,3.95){Q};
+\node[castSub] at (.825,2.97){\bi{按下一次}{One press}};
+\draw[ink,line width=.71pt] (1.39,3.9)--(2.14,3.9);
+\fill[ink] (2.14,3.9) circle(1.65pt);
+\foreach \yy/\cc/\tick/\labelname/\no in {
+4.76/barrier/819/{\bi{闹钟}{Alarm}}/1,
+3.04/sea/820/{\bi{秒表}{Stopwatch}}/2}{
+ \draw[\cc,line width=.8pt,rounded corners=4pt,-{Stealth[length=1.9mm]}] (2.14,3.9)--(2.14,\yy)--(3.14,\yy);
+ \pic at (3.67,\yy){castClock=\cc};
+ \node[text=\cc,anchor=west] at (4.29,\yy){\labelname};
+ \node[text=\cc] at (7.42,\yy){\bi{第 \tick\ 格}{Tick \tick}};
+ \pic at (9.54,\yy){castSpear=\cc};
+ \node[text=\cc,anchor=west] at (13.31,\yy){\bi{第 \no\ 次}{No.~\no}};}
+\draw[barrier,line width=.85pt] (3.37,4.48)--(3.29,4.36) (3.97,4.48)--(4.05,4.36);
+\foreach \xx/\ang in {3.39/37,3.95/-37}{
+ \begin{scope}[shift={(\xx,5.1)},rotate=\ang]
+ \fill[barrier] (-.163,0) arc(180:0:.163 and .121)--cycle;
+ \end{scope}}
+\draw[sea,line width=1pt] (3.67,3.4)--(3.67,3.53) (3.57,3.53)--(3.77,3.53)
+ (3.93,3.30)--(4.00,3.37);
+\draw[wire,line width=.51pt] (.12,2.25)--(14.74,2.25);
+\node[castTitle] at (.02,1.83){\textcolor{sea}{B}\quad\bi{一次按键只发一张票}{A single permit for one press}};
+\begin{scope}[shift={(1.50,.73)}]
+ \draw[sea,fill=mist,line width=.8pt] (-1.25,-.46)--(1.25,-.46)--(1.25,-.14)
+ arc (-90:-270:.14)--(1.25,.46)--(-1.25,.46)--(-1.25,.14) arc (90:-90:.14)--cycle;
+ \draw[sea,densely dashed,line width=.6pt] (.68,.41)--(.68,-.41);
+ \node[font=\sffamily\bfseries\fontsize{10}{11}\selectfont,text=sea] at (-.27,0){\bi{一张票}{Permit}};
+ \node[text=sea] at (.94,0){1};
+\end{scope}
+\draw[sea,line width=.75pt,-{Stealth[length=1.95mm]}] (2.98,.73)--(3.71,.73);
+\node[anchor=west,text=sea] at (3.9,.73){\bi{819\quad 用票发射}{819\quad Redeem}};
+\pic at (7.21,.73){castSpear=sea};
+\draw[barrier,line width=.9pt] (11.28,.73) circle(.216) (11.14,.59)--(11.42,.87);
+\node[anchor=west,text=soft] at (11.76,.73){\bi{820\quad 票已用}{820\quad Spent}};
+\end{tikzpicture}
+\figcap{cast}{\bi{发射权的两种分配。若闹钟和秒表各能提交一次发射，同一次读条可发出两支矛。若两者共用一张票，闹钟发射后，秒表即使到时也不能再次发射。}{Two rules for a single cast. Independent dispatchers can each launch a spear. With one shared permit, the alarm consumes it before the stopwatch can act.}}
+\end{figure}

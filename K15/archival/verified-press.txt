@@ -1,0 +1,2 @@
+PASS: separately replayed 316 public-only rewrites and one closed-record restriction, 20935 recorded deletions; each leaves the identical 100-product XAG.
+PASS: restored 4-gate selector verified on all 64 inputs. Separate receipts are alternatives, not cumulative savings.

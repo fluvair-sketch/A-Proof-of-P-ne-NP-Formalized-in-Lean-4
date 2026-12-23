@@ -1,0 +1,10 @@
+W(p) = (D(p[0:63]), J(p[63:75])): exact ANFs OK; 93 + 7 ANDs
+Solver: 164 ANDs; all 253 words of B3 and every r verified
+B3: 253 words, 506 traversals of 62+1 products; H=h, unique b=h
+U_61,3 XOR U_0,3: first-product XOR 1 for h, 0 for all 16 affine guesses
+Suppress gate 1: 164 -> 163, fails exactly at e62+e3 for every r
+Suppress mixed gate 0: 165 -> 164, identical graph; now peel on B*
+B* affine pairs: u=t=p_63 p_64; 29 varying shifts, 30 varying pivot replacements
+  Deleted 1 + 63 ANDs; all 100 ordered leg pairs and 64 W outputs match
+Loom: 5 probes including 2 repeats; chronological rows 00 00 10 00 01
+PASS: feedback, suppression, legal deletion and chronological cuts

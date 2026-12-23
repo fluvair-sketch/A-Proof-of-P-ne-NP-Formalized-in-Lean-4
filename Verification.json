@@ -1,0 +1,49 @@
+{
+ "edition": "0.4.0-pre4",
+ "title": "Toward a Proof of P ≠ NP in Lean 4",
+ "status": "Open problem. Conditional results and counterexamples. No unconditional separation.",
+ "papers": {
+  "zh": {
+   "pages": 298,
+   "bookmarks": 475,
+   "links": 1315,
+   "raster": 1,
+   "sha256": "2e9ec215046a60a3a1e25fdddf5dc2195e10547c5d923e8ac02472a762c236e3",
+   "numbered_labels": 633,
+   "matching_headings": 276,
+   "chapter_18_pdf_pages": [
+    273,
+    280
+   ],
+   "figures": 20
+  },
+  "en": {
+   "pages": 336,
+   "bookmarks": 475,
+   "links": 1318,
+   "raster": 0,
+   "sha256": "83ce70c5203b71b123a23b22a6fc289d2db7977a2f8bfaa0a096ca48103bdb74",
+   "numbered_labels": 633,
+   "matching_headings": 276,
+   "chapter_18_pdf_pages": [
+    308,
+    317
+   ],
+   "figures": 20
+  }
+ },
+ "proof_index_rows": 282,
+ "chapter_18_index_rows": 40,
+ "baseline": "lean/Verification.json",
+ "research": "research/FocusedChecks.json",
+ "source_counts": {
+  "lean": 2998,
+  "research": 3565,
+  "added_since_pre3": 152
+ },
+ "scope": "Overlapping source collections. Targeted Lean checks using existing compiled dependencies. No new full clean build or complete axiom audit.",
+ "focused_queries": {
+  "rechecked": 473,
+  "retained": 28
+ }
+}

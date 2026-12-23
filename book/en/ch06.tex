@@ -1,0 +1,1183 @@
+\sect[ink]{Preserving difficulty across time and freedom under observation}
+\label{d:ch:break}
+
+At the last common parent, the two children immediately answer the question of extendibility in opposite ways. The difficulty is taking one more step. Can the positive end keep using today's witness tomorrow? If the negative end changes representative at the next round, has it changed the original question? We first advance along one witness and then allow the observer to add tests. The order of these advances is where time and difficulty part company.
+
+\sub{How far can one projection take us?}
+Let \(O:X\to Y\) be an observation and \(a:X\to\{0,1\}\) a target bit. A decoder of unrestricted cost recovers \(a\) from \(O\) precisely when \(a\) is constant on each fibre. We call a fibre \emph{exceptional} if it contains \(x,y\) with \(a(x)\ne a(y)\). Freedom here is the ability to vary a representative while keeping its exterior observations fixed.
+
+Allow arbitrary shared memory and repeated access to the same projection,
+\[
+ s_0=I(O(x)),\qquad s_{t+1}=F_t(O(x),s_t).
+\]
+If \(O(x)=O(y)\), induction identifies the two states at every time. Any common postprocessing of the entire histories also agrees. This precise sense in which difficulty persists depends on the source of information. If \(O\) omits a position still available on the public input, rereading it changes the premise. Stopping the two histories at times selected by hidden internal data also creates a new observation.
+
+\sub{The base of the loom}
+Use five symbols for the region left of the origin, the origin, the two input bits and the region past the input. A probe consists of a state count \(m\), a seed map from the five symbols into the states, an arbitrary binary operation table and a positive integer \(d\). On input \(w\) take radius \(R=(|w|+2)^d\). Arrange the states from \(-R\) to \(R\) in one row. Combine every adjacent pair simultaneously using the same operation. After \(2R\) reductions one state remains at the apex. The list of all apex answers in fixed order, for all tables and \(1\le m,d\le k\), is \(\Sig_k(w)\).
+
+\begin{theorem}[Complete levels]\label{thm:level}
+\(L\in\Prob\) if and only if there are a fixed \(k\) and a decoder \(g\) with \(g(\Sig_k(w))=\br{w\in L}\) for every \(w\). Each \(f\in\FP\) satisfies
+\[
+ \forall k\ \exists l\ \forall x,y,\quad
+ \Sig_l(x)=\Sig_l(y)\ \Longrightarrow\ \Sig_k(f(x))=\Sig_k(f(y)).
+\]
+\end{theorem}
+\begin{proof}
+At fixed \(k\) both the inventory size and the range of the signature are constants. Rolling the rows takes polynomial time, and the decoder can be tabulated on the finite range. In the opposite direction a marked-origin sweep simulates a deterministic machine. Its physical head starts a macro step at the origin. Six excursions simulate source step \(j\) in at most \(12j+24\) ticks, with two more ticks to finish. Two layers of adjacent operations simulate a radius-one update. A stable halting output permits a sufficiently large fixed clock exponent. Finally test each possible value of \(\Sig_k(f(x))\) in P and take the maximum of the resulting finitely many input levels.
+\end{proof}
+
+\section{From the Case IV fibre to the Q tests}\label{d:sec:q-start}
+
+We begin with the pair extracted in Section~\ref{d:sec:case-iv-extract}. On the original formula the program returned $0000$ as its first four bits; $0001$ extends to a solution. Equation~\eqref{d:eq:iv-orthogonal} describes what a mixed report contributes to the reverse argument. Positive and negative Q now certify the two ends, and the topological translation takes their joint closure. The loom follows the resulting split. It is not asked to create it.
+
+On each fixed solvable formula some program can print a correct answer without reading the input. Fixing the program first and varying the formula gives a different question. We will express that distinction as an order of limits.
+
+Set aside the equality assumption used to motivate the solver tests. Instead of counting product gates we now use two clocks. One adds verified attempts; the other advances a prefix by one bit. Difficulty measures how far the repertoire must grow to cover a family of queries. Neither clock measures machine steps on one word.
+
+\subsection{What has to split}
+
+Use the prefix task of Section~\ref{d:sec:path}. Write $q=(F,p)$ for a public query, $m=|F|$ for the fixed witness length and $R(q,w)$ for the assertion that $w$ is a satisfying word of length $m$ extending $p$. Put $L=\{q:\exists w\ R(q,w)\}$. Overlong prefixes are dead. We use the full public profile $i(q)$ of Section~\ref{d:sec:stone}, now on packed queries. Let $X$ be its closure. The program $f$ in the following definitions ranges over all total, normalized FP attempts on this input:
+\begin{equation}\label{d:eq:h-core}
+ \begin{aligned}
+ E_f&=\{q:R(q,f(q))\},& K&=\overline{i(L)},\\
+ U&=\bigcup_f[E_f],& H&=K\setminus U.
+ \end{aligned}
+\end{equation}
+Here $[E_f]$ is clopen because we run the program and check its actual return. We call $H$ the \emph{selection obstruction}. It is not the closing gate denoted by the same letter in the preceding chapter. Every standard live query belongs to $U$ and $U\subseteq K$. Thus $\overline U=K$ and $H=\partial U$. In the notation of \eqref{d:eq:successmass}, $H$ is exactly the zero set of $m_R$ in $K$.
+
+To discuss a bit that may not be visible in $X$, retain it before taking the closure. In particular put
+\[
+ \Omega_L=\overline{\{(i(q),\mathbf 1_L(q)):q\text{ a query}\}},
+ \qquad \pi_L(\xi,b)=\xi.
+\]
+An \emph{anomalous truth fibre} contains both $(\xi,0)$ and $(\xi,1)$. Its base lies in $\Gamma=K\cap\overline{i(L^c)}$. A fibre containing two different satisfying assignments is not anomalous in this sense. Every verified success is disjoint from $\overline{i(L^c)}$, so $\Gamma\subseteq H$. We will not assume that the two sets coincide pointwise.
+
+\subsection{Certifying the two ends of the reverse weave}\label{d:sub:q-base}
+
+In the reverse pair, positive Q supplies an actual witness for the live prefix. The negative challenge must exclude every possible witness on its side. The topological step then asks what the two sides have in common. We will carry the pair through the projection together, since separate projections could discard the requirement that the two queries use one formula.
+
+Let $\mathcal W(q)$ be the candidates allowed by the public pins and let $r(q,w)$ be a binary vector of residuals. In this construction $R$ holds precisely when an allowed candidate has zero residual, with the deterministic auxiliary wires filled in. For a direction $u$ put $e_u(q,w)=u^\top r(q,w)$ over $\mathbb F_2$. The three statements we need are
+\begin{equation}\label{d:eq:q-roles}
+ \begin{aligned}
+ Q^+(q)&:\quad \exists w\in\mathcal W(q)\quad r(q,w)=0,\\
+ Q^-_2(q)&:\quad \forall u,v\ \exists w\in\mathcal W(q)\quad e_u=e_v=0,\\
+ A^-_2(q)&:\quad \exists u,v\ \forall w\in\mathcal W(q)\quad e_u\lor e_v=1.
+ \end{aligned}
+\end{equation}
+The two readings in each line use the same $w$. The last line negates the second, not by definition the first. Since a zero residual passes every reading, $A^-_2$ proves that the corresponding query is dead. The directions belong to the proof, not to the public input.
+
+\subsection{A separate calibration of the Q readout}
+
+Use $w=(x,y,z,t)$ and write coordinates from left to right. Set
+\[
+ B(w)=((1+x)(1+y),(1+z)(1+t),xz,xt,yz,yt),\quad r=B(w)\oplus\theta.
+\]
+These two readings can be made by the graph of Section~\ref{d:sec:program-graph}. Start with the eight-slot mutual pair with labels $(P,Q)$ and $(Q,P)$. Append two six-slot blocks with masks $v,u$. On the first side put zero products, then $1\cdot\theta_i$, adding $v^\top\theta$ to the output. On the second side put $B_i(w)$, then $(1+u_i)B_i(w)$, adding all twelve slots to its output. The last six slots contribute zero to its masked target because $u_i(1+u_i)=0$. Thus
+\[
+ \begin{array}{c|cc}
+ & O&T\\ \hline
+ C&P+v^\top\theta&Q+u^\top\theta\\
+ D&Q+u^\top B(w)&P+v^\top B(w)
+ \end{array}
+\]
+and the two edge discrepancies in \eqref{d:eq:edge} are exactly $e_u,e_v$. This is a statement about two numbered lists of twenty slots, not a lower bound on circuit size.
+
+To check the semantics of the two readings independently, first use a separate board with 21 variables and 201 clauses. This board does not replace the 78-bit source formula. We return to that formula in \eqref{d:eq:iv-q-replay}. Its sixteen public prefix bits are $(c,00,M,V)$, where $c$ is multiplication of $\theta$ by $X$ modulo $X^6+X+1$, low coefficient first. The pins are $M\land(w\oplus V)=0$. Both rows have $\theta=000001$, $c=110000$ and $V=0110$. Use $u=100001$, $v=100011$.
+\begin{equation}\label{d:eq:q-rows}
+ \begin{array}{c|c|c|cc}
+ \text{public prefix}&w&r&e_u&e_v\\ \hline
+ 1100000010000110&0101&000000&0&0\\
+ 1100000011100110&0110&000011&1&0\\
+ 1100000011100110&0111&000010&0&1
+ \end{array}
+\end{equation}
+The first line supplies a witness. The last two exhaust the allowed candidates at the second prefix. Each direction separately can be evaded there, but not both together. These are opposite extension truths for the same formula.
+
+On the actual 10,366-bit packed inputs, all 1,026 entries of the level-two signature agree, as do 36 additional specified ternary probes. Let $P_\sigma$ have one indicator column per joint report, and $T$ be the column of genuine extension truths. For the difference $\lambda$ of the two unit rows we have
+\begin{equation}\label{d:eq:q-gap}
+ P_\sigma^\top\lambda=0,\qquad \lambda^\top T=1.
+\end{equation}
+It follows that every table on this report, linear or not, has zero difference. There is a precise limit to this example. The degree-one ternary operation with row-major table $020210211$ and seed $(0,1,1,0,0)$ returns $2$ and $0$ respectively. It is an admissible level-three coordinate. The opposite truths persist, but this pair is no longer in one fibre after that refinement.
+
+\subsection{The topological translation}
+
+Let $\mathcal D$ be a family of admissible pairs $(q_+,q_-)$ with $Q^+(q_+)$ and $A^-_2(q_-)$. Allow explicit compatibility restrictions, for example a common formula and equal prefix length. For a list of public observations let $i_*$ be the associated point map, with $\sigma_k^*$ a refining exhaustion by finite reports. We use the first $k$ tests of a countable list, or the complete signatures of Lemma~\ref{d:lem:triangle} for the full P space. Define
+\begin{equation}\label{d:eq:q-diagonal}
+ Z_{\mathcal D}=\overline{\{(i_*(q_+),i_*(q_-)):(q_+,q_-)\in\mathcal D\}}.
+\end{equation}
+
+\begin{theorem}[One coupled Q fibre]\label{d:thm:q-base}
+The set $Z_{\mathcal D}$ meets the diagonal if and only if for every $k$ there is one pair in $\mathcal D$ with $\sigma_k^*(q_+)=\sigma_k^*(q_-)$. At such a contact, one ultrafilter on admissible pairs supplies both opposite lifts and a single difference functional vanishing on every fixed report decoder. For the full P observations its common center belongs to $\Gamma\subseteq H$.
+\end{theorem}
+\begin{proof}
+A neighborhood of a diagonal point can prescribe the same finite report on both sides. It must meet the original paired set. Conversely, the sets of pairs agreeing at level $k$ are nested. If all are inhabited, extend them to an ultrafilter $\mathcal U$ on $\mathcal D$. Every finite report has one value on a large set of first endpoints and the very same value on a large set of second endpoints. Thus their projections give one diagonal point. For any bounded real test $g$ define
+\[
+ \Lambda(g)=\lim_{\mathcal U}\big(g(q_+)-g(q_-)\big).
+\]
+This linear functional kills every function of a fixed report, whereas $\Lambda(\mathbf 1_L)=1$. The two endpoint marginals of $\mathcal U$ give the required lifts. The positive witnesses may be attached to the pairs before taking the limit, by choosing one per pair. No selection algorithm is being assumed.
+\end{proof}
+
+In the full space each particular pair eventually splits, because equality to one fixed word is a P predicate. Write $s(a)$ for the first separating level of pair $a$. For a nonempty family the exact renewal condition is
+\begin{equation}\label{d:eq:q-renew}
+ \forall a\in\mathcal D\ \exists b\in\mathcal D:\quad
+ \sigma_{s(a)}(b_+)=\sigma_{s(a)}(b_-).
+\end{equation}
+This is equivalent to diagonal contact: it says precisely that the integers $s(a)$ have no largest member. It allows both endpoints to change. If renewal fails, the first separating level of one hardest pair separates every pair in that family. For restricted pairings this need not be a decision procedure outside the family.
+
+\subsection{A base that can be constructed without a separation assumption}\label{d:sub:controlled-q}
+
+This subsection gives a comparison for a restricted family of observations. It uses a separate construction, not the source of the Case IV pair. Here we construct a limiting Q fibre, not merely an isolated finite collision. Specify the observer. Let $\mathcal C$ consist of polynomial-time bit tests of the following kinds on the packed word: a fixed one-way finite automaton; a test monotone or antimonotone at each fixed length; or a function of a fixed number of bounded-degree polynomials over fixed prime fields. In the last case coefficients may depend on the length but the degree and number of fields have uniform bounds for each test. Include finite Boolean combinations. The topology uses all these tests, not one preselected finite list.
+
+\begin{theorem}[Existence on the controlled observation space]\label{d:thm:q-controlled}
+For $\mathcal C$ there is a diagonal contact of actual Q pairs on common formulas of increasing size. It can be chosen so that an increasing initial segment of the same alternating tape is forced on the positive side, and every fixed number of common steps preserves the opposite truths and equality of the controlled observations.
+\end{theorem}
+\begin{proof}
+Use $\theta=(a,0,0,0,0,0)$, leaving all sixteen candidates free. At $a=1$ the words $0001,0010,0011$ solve the equations. At $a=0$ the fixed pair $u=100110$, $v=011101$ gives the counts
+\[
+ \begin{array}{c|rrrr}
+ (e_u,e_v)&00&01&10&11\\ \hline
+ \#w&0&6&6&4
+ \end{array}
+\]
+by substitution. In particular OR, not XOR, excludes every candidate. We will vary only the data that determine $a$.
+
+Fix a finite batch of the elementary tests and a finite horizon. Include them also after appending each initial segment of $0101\ldots$ through that horizon. Such substitution preserves the three types: it changes a terminal test of a finite automaton, restricts a monotone function, or fixes polynomial arguments. We must match this whole finite list at once.
+
+Choose two comparable binary blocks $l<h$ of equal width inducing exactly the same state transformation in every listed automaton. To do so, start with an all-zero block and raise one bit at a time along a chain longer than the number of joint transformations. Two transformations repeat. Choose a position where the blocks differ. Its value will be the switch. Substituting either block at any switch preserves the final states, irrespective of the preceding formula and the following suffix.
+
+Use several regions, each with two groups of switches. Let $A_j,B_j$ be the ORs of the first and second groups in region $j$, respectively. The common formula computes
+\begin{equation}\label{d:eq:q-region}
+ a=\bigvee_j(A_j\land\neg B_j)
+\end{equation}
+from the designated positions and checks $B(w)=\theta$. Put the public blocks first, then a forced alternating tape of the requested length, then $w$ and the deterministic auxiliary variables. Implement every gate by equivalences in 3-CNF. The layout parameters are specified in a common self-delimiting header of the prefix, pinned by the formula. In particular the chosen positions can be read without solving the formula. Fix the number and capacity of the regions before selecting the active region or the switches within it.
+
+Progress from all low blocks to all high blocks by raising one whole region at a time. Each monotone or antimonotone test changes at most once. With more regions than such tests, some step leaves every one unchanged. Every intermediate configuration of that region keeps those values by monotonicity. Both endpoints of this step have $a=0$. We will raise a nonempty subset of the first group only, obtaining $a=1$.
+
+For completeness, the group capacity can be fixed independently of the polynomial coefficients on the final formula. After other positions are fixed, substitution of low or high blocks is affine in the switch variables over each field. Multilinearize on the Boolean inputs. For each size $j$ from one through the maximum degree $d$, color the $j$-subsets by the vector of their monomial coefficients across the batch. There are boundedly many colors. Successive applications of the finite Ramsey theorem \cite{ramsey} give a subset of size $M$ homogeneous at all these sizes. Choose $M>d$ divisible by a power $p^b>d$ for each prime $p$ in the batch. In characteristic $p$, $(1+X)^M$ has no terms of degrees $1$ through $d$. Thus $\binom Mj=0$ in that field for every relevant $j$. Raising exactly these $M$ switches changes every polynomial by zero. If the batch contains no polynomials one switch suffices. This gives the desired pair on the already fixed formula.
+
+Increasing the finite batch and the horizon together, take one ultrafilter on the resulting sequence of pairs. At each fixed time the positive side still has its original witness, the negative side remains dead, and every controlled coordinate agrees. Theorem~\ref{d:thm:q-base} gives the claimed contact at time zero and the construction gives its continuation.
+\end{proof}
+
+This existence theorem concerns a specified observation space. Its distinction from the full space can itself be tested. One polynomial-time bit reads the header, inspects the designated positions, and computes \eqref{d:eq:q-region}. It is one on every positive root of this construction and zero on every negative root. Thus the same family has disjoint positive and negative closures in the full P space. The contact in the controlled quotient is real, but it does not lift by simply retaining the same pairs.
+
+\subsection{A fixed pair of Q directions for the full problem}\label{d:sub:q-universal}
+
+One might suspect that lifting the construction requires more and more reverse directions. In fact the same two masks suffice at every size, provided we let the verifier determine the right-hand side on a candidate rather than expose a public activation bit. This change moves the verification work inside the formula. It does not make that work free.
+
+For a formula $F$ and a prefix $p$ of length at most $m=|F|$, construct a query $J_F(p)$ on a common new formula $G_F$. The public prefix encodes the length of $p$ and its padded bits at fixed width, replacing each bit by $0010$ or $0100$. A private $m$-bit word $z$ is tested by the circuit
+\[
+ a=R((F,p),z),\qquad \theta=(a,0,0,0,0,0).
+\]
+The circuit computes rather than guesses $a$. The remaining free word $w$ has four bits. Require $B(w)=\theta$ and impose all gate equivalences in 3-CNF. Fixing the initial block supplies the prefix data, not $a$. The auxiliary variables have deterministic extensions when the constraints hold. Reject malformed encodings. The map is uniform and polynomial-time; in particular the same $G_F$ works for all the prefixes compared at any one depth.
+
+By the sixteen-word calculation above, if a suitable $z$ exists, taking $w=0001$ suffices. Otherwise the same directions $100110$ and $011101$ reject every $(z,w)$, including all possible choices of $z$. The candidate set in \eqref{d:eq:q-roles} now consists of these pairs, with the circuit evaluated on the pair. Consequently
+\begin{equation}\label{d:eq:q-compile}
+ \begin{aligned}
+ (F,p)\in L&\iff Q^+(J_F(p)),\\
+ (F,p)\notin L&\iff A^-_2(J_F(p)).
+ \end{aligned}
+\end{equation}
+The second equivalence is special to this compilation. It does not assert a two-mask refutation of arbitrary systems of equations.
+
+\subsection{Recompiling the endpoints actually extracted in Case IV}\label{d:sub:iv-translate}
+
+Take the two inputs in \eqref{d:eq:iv-original-pair}, not an independently chosen positive and negative board. The positive datum is $0001$, completed by 74 zeros. For $0000$ every completion falsifies the unit on $x_3$, so $a=0$ for every $z$ there. This is exactly the universal quantifier needed on the reverse side of \eqref{d:eq:q-compile}. The same reasoning for $00$ and $11$ uses the negative unit on $x_1$.
+
+The supplement compiles all of these prefixes into one $G_F$. The length field uses $m$ unary positions followed by $m$ data positions, each tiled as above. The 624-bit public prefix is followed by $z,w$ and the gate variables. Including 54 tautologies for the clock alignment, the formula has 948 variables and 1,644 clauses. The three comparisons below use the same 4,798,662-bit formula and packed length 9,597,950. The last column counts unequal entries of the recomputed complete level-two reports.
+\begin{equation}\label{d:eq:iv-q-replay}
+ \begin{array}{c|c|c|c}
+ \text{origin of the pair}&p_+&p_-&\#\text{ differences}\\ \hline
+ \Pi(F)=0^{78}&0001&0000&0\\
+ \Pi(F)=01\,0^{76}&00&01&0\\
+ D_2\text{ from the empty prefix}&00&11&0
+ \end{array}
+\end{equation}
+The first two rows come from tracing the actual output to its first dead bit. The third comes from a loss of the representative frontier. Each row has actual extension truths $1,0$ before and after translation. For these prefixes only the first four bits of $z$ matter. The finite check evaluates the clauses and the residuals on all $16\cdot16$ relevant choices of $(z,w)$ for each of the six endpoints.
+
+\subsection{Taking the limit of those runs}\label{d:sub:iv-contact}
+
+Let $\mathcal P_{\rm IV}$ consist of the ordered pairs in \eqref{d:eq:iv-mixed} extracted at the first complete loss of a failed $D_k$ on a satisfiable formula, over all levels and input sizes. Use the same $F$ and the same run for the two endpoints of each pair. In this section define
+\begin{equation}\label{d:eq:iv-q-family}
+ \mathcal D_Q=\{(J_F(a_+),J_F(a_-)):
+ ((F,a_+),(F,a_-))\in\mathcal P_{\rm IV}\}.
+\end{equation}
+Thus the family to be projected is the image of the reverse weave, not the set of all unrelated Q instances of opposite truth.
+
+\begin{proposition}[The Q image of the reverse weave]\label{d:prop:q-lift}
+For the complete P profile the following are equivalent: the all-level failure in Theorem~\ref{d:thm:frontier}; diagonal contact for the extracted family $\mathcal P_{\rm IV}$; diagonal contact for its Q image \eqref{d:eq:iv-q-family}; renewal \eqref{d:eq:q-renew} for that image; and $H\ne\varnothing$. Both reverse masks may be fixed before the observation level is chosen.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{d:cor:iv-limit} gives the first equivalence. The map $J:(F,p)\mapsto J_F(p)$ is FP on its domain and can be extended by a fixed default off it. By Lemma~\ref{d:lem:stone} it induces one continuous map $\overline J$ on profiles. If a sequence of extracted pairs tends to $(\xi,\xi)$, the very same sequence after compilation tends to $(\overline J\xi,\overline J\xi)$. The signs are preserved by \eqref{d:eq:q-compile}. Equivalently, for a fixed target level pull its tests back through $J$ before choosing a sufficiently fine source level. Equality at the same numerical level is not required by this argument.
+
+The Q family is nonempty by the third row of \eqref{d:eq:iv-q-replay}. Its contact is therefore equivalent to renewal, and Theorem~\ref{d:thm:q-base} puts its common center in $H$. Finally, if the all-level failure were false, one fixed singleton frontier would find a word on every satisfiable formula. Verification would decide 3-SAT in polynomial time. Prefix search would then give a single FP selector on all live queries, so its success clopen would cover $K$ and $H$ would be empty. This proves the converse without assuming $H$ in the extraction.
+\end{proof}
+
+The center in the native presentation is the one we follow below. Its Q image need not be the identical point. Appending a bit to a native prefix means recomputing the coded prefix, not appending a bit to a tiled field. Likewise a collision at a single level need not persist in the next one. What remains open is whether the first losses produced by Case IV persist at unbounded complete resolutions.
+
+\section{From the two tests to a pair of solutions on the loom}\label{sec:loom-two-records}
+
+On the negative side of \eqref{d:eq:q-rows}, separating the two tests really does give two solutions. The first test admits \(0111\), the second \(0110\). Submit the first answer to the second test and it fails. Submit the second to the first and it fails as well. No candidate works for both. We can turn the question around. Since each test admits a solution, can we extend the two solutions while requiring agreement only at the positions newly queried? If so, where does the original incompatibility go?
+
+\subsection{One candidate and two copies}
+
+First check whether the distinction merely reflects a poor choice of directions. Keep the six-bit residual, take \(\theta=000000\), and pin only \(y=1\) in \(w=(x,y,z,t)\). With directions \(u=011101\) and \(v=111011\), substitution on the eight permitted candidates gives
+\[
+\begin{array}{c|cccccccc}
+w & 0100&1100&0110&1110&0101&1101&0111&1111\\ \hline
+(e_u,e_v)&11&11&01&10&11&01&10&11 .
+\end{array}
+\]
+Each direction lets some candidates through. Together they exclude every one. No single fixed direction can do as well, even if chosen afresh. The candidates \(0110,0101,0111\) have residuals \(000010,000001,000011\), respectively. Their XOR is zero. A linear functional taking value one on all three would take value one at zero, a contradiction. The two readings here are combined by Boolean OR. Using XOR would let through all four occurrences of \(11\).
+
+Elsewhere the two solutions must be allowed to vary independently. Let \(S\) be a set of words accepted by the original verifier, and let \(T_S(p)\) indicate that a member of \(S\) extends \(p\). Branching at a parent prefix gives the integer identity
+\[
+ T_S(p)=T_S(p0)+T_S(p1)-T_S(p0)T_S(p1).
+\]
+The intersection term asks for a word extending \(p0\) and a word extending \(p1\) in the same set \(S\). These words must be different. Binding the two copies to a common word makes the intersection identically zero and gives the wrong answer precisely when both children are live. The two tests ask whether their replies can be combined into one. The two branches must permit separate replies. To keep these operations distinct as the computation proceeds, we must record the positions at which agreement has already been secured.
+
+\subsection{Which cells can two legal tables share?}
+
+Write \(b\) for the next bit of an actual extension and attach a \(3\times3\) bit table on the witness side. For a zero move check just the three even row parities. For a one move check just the three column parities \(0,0,1\), in order. Denote the two families by \(\mathcal X,\mathcal Y\). Each checked triple has two free bits, giving \(2^6\) solutions in each family. The public question still consists of the formula and prefix alone. The auxiliary table serves a test made after submission.
+
+Consider live parents in one observation class that still require a move. Suppose one forces zero and another forces one. Their legal histories give \(X\in\mathcal X\) and \(Y\in\mathcal Y\), each attached to an actual witness. The two solutions satisfy different constraints activated by two parents. They cannot be two satisfying assignments for a single dead prefix. If all nine cells agreed, summing by rows would give total parity zero while summing by columns would give one.
+
+\begin{proposition}[One unread cell]\label{prop:loom-one-cell}
+Specify in advance a set of cells on which \(X\) and \(Y\) must agree. Two legal histories can agree there if and only if at least one cell is unspecified.
+\end{proposition}
+\begin{proof}
+Leave cell \((i,j)\) unspecified. Let \(Y\) be one just at \((i,2)\) and obtain \(X\) by flipping \((i,j)\) in \(Y\). If \(j=2\), then \(X\) is zero. Otherwise its row \(i\) contains two ones. Both constructions meet the original requirements, with just the chosen cell differing. The converse follows from the total parity contradiction.
+\end{proof}
+
+If the next question reaches this very cell, can the discrepancy move elsewhere? Flipping two cells of \(X\) in a common row preserves all the row checks. Flipping two cells of \(Y\) in a common column preserves all the column checks. Regard each row and column as a vertex and their intersection as an edge. A single discrepancy can now move along adjacent edges. Once a cell has been reported its value is fixed, so the path can use only uncommitted edges. A fresh question changes the routes available at the next step. This is how a dynamic context arises.
+
+Three requirements now enter together. First, relabelling must preserve the parity change after one circuit. Joining the return to the opposite rail gives a Möbius exchange. Second, histories of different lengths might be distinguished by length alone. Compare prefixes at equal depth and, when comparing operations, even keep the multiplicities of the instructions equal. Third, change only cells still free to move and subject the next join to all the common readings already delivered. These requirements govern return, comparison and continuation, respectively.
+
+One question remains before we can choose a route for the loom. The table constraints alone let us place the discrepancy at any unspecified cell. When just one child of the original prefix is live, the rail is forced. Read the next bit from one genuine answer at the positive endpoint and append that bit to both endpoints. The same answer still supports the positive side. A solution extending the negative side would solve the original negative query. The solution guiding the motion and the one recording the exchange of sheets now have distinct roles. We must determine in what sense this difference persists as programs gain further opportunities to submit verified answers.
+\section{The two orders of time and observation}\label{d:sec:dual-break}
+
+For a finite menu $S$ put $E_S=\bigcup_{f\in S} E_f$. Use a clock of finite menus $M_t$ and let $b_t(q)=\mathbf 1_{E_{M_t}}(q)$. The clock is \emph{cofinal in verified success} if
+\begin{equation}\label{d:eq:cofinal-time}
+ \forall S\text{ finite}\ \exists t_0\ \forall t\ge t_0:\quad E_S\subseteq E_{M_t}.
+\end{equation}
+The first $t$ programs in an enumeration give one such clock. A quite different one will be constructed in Section~\ref{d:sec:equal-loss}. Cofinality concerns what is solved, not whether a particular piece of code reappears. Denote the continuous extension of a stage bit by $\widehat b_t$.
+
+\begin{theorem}[Defect of the two time orders]\label{d:thm:time-break}
+For every cofinal clock both orders stabilize. At a lift $(\xi,b)\in\Omega_L$, taking time first and then extending to the marked space gives $b$. Extending each stage first and then taking time gives $\mathbf 1_U(\xi)$. Their difference is
+\begin{equation}\label{d:eq:time-defect}
+ \Delta(\xi,b)=b-\lim_{t\to\infty}\widehat b_t(\xi)
+              =b\,\mathbf 1_H(\xi).
+\end{equation}
+In particular an anomalous truth fibre has defect one on its positive lift. The support of the defect is independent of the cofinal clock.
+\end{theorem}
+\begin{proof}
+At a standard live query a fixed hardwired answer eventually suffices by \eqref{d:eq:cofinal-time}. At a dead query every test fails. The pointwise limit on queries is therefore $\mathbf 1_L$. Its continuous extension to $\Omega_L$ is the last coordinate. Extending it directly to $X$ would beg the question.
+
+If $\xi\in[E_f]$, cofinality for $\{f\}$ gives eventual success on that entire clopen set, by density. If $\xi\notin U$, every stage gives zero there, since a finite union of the verified clopens is still contained in $U$. Finally any lift over $U$ has last coordinate one. These cases give \eqref{d:eq:time-defect}.
+\end{proof}
+
+The defect can also be read on genuine legal records. Let $Y^+$ be the closure of all accepted $(q,w)$ under the joint polynomial-time tests, and let $\pi:Y^+\to K$ forget the witness. Write $j(q,w)$ for a joint profile. The query coordinates are recoverable by projection. For $b=0,1$ put
+\[
+ T_b=\bigcap_N\overline{\{j(q,w): R(q,w),\ \exists t\ge N,\ b_t(q)=b\}}.
+\]
+Then
+\begin{equation}\label{d:eq:time-face}
+ T_1=Y^+,\qquad T_0=T_0\cap T_1=\pi^{-1}(H).
+\end{equation}
+Indeed each actual legal record is eventually a hit. Near a point over $U$ the hits are eventually uniform. Near a point over $H$, at any specified stage, intersect the proposed joint neighborhood with the inverse image of that stage's clopen miss set. The intersection still contains the point, hence an actual legal record. Thus in every fixed neighborhood of such a point both values occur at every sufficiently late stage. The two records need not be the same.
+
+\section{One moving fibre, without restarting the loom}\label{d:sec:one-orbit}
+
+Theorem~\ref{d:thm:time-break} compares two limits at a point. Does a single split survive motion? It would not suffice to exhibit a new pair of examples for each time horizon. We want to start the loom once, carry the same positive record forward, and test the entire public history at every later time.
+
+\subsection{From the original anomaly to opposed lifts}
+
+A local answer at $\xi\in X$ is a polynomial-time decision bit correct on every standard query in some neighborhood of $\xi$. Failure of a local answer is precisely membership in $\Gamma$. Indeed, off $\Gamma$ a constant suffices on a neighborhood. At a point of $\Gamma$ any proposed bit is constant on a smaller neighborhood of the point, which still meets both truths.
+
+For motion we retain the entire input lift, rather than just the last coordinate of $\Omega_L$. Let $Q$ be the set of standard queries and let $\beta Q$ be the Stone space of ultrafilters on its full power set. Write $A\in u$ to mean that the set $A$ is large in the lift $u$, and $f_*u$ for the lift determined by $B\in f_*u$ if and only if $f^{-1}(B)\in u$. The exterior $\rho(u)$ keeps the truth values of all polynomial-time predicates. This is the projection obtained by restricting an ultrafilter to that Boolean algebra. We use the compactness principle that a family of sets with the finite intersection property extends to an ultrafilter \cite{stone}.
+
+Apply the paired-limit argument of Theorem~\ref{d:thm:q-base} to the native traces in Corollary~\ref{d:cor:iv-limit}. Take the two marginals of the same ultrafilter on extracted pairs. Its pushforward under $J\times J$ gives the coupled Q limit in Proposition~\ref{d:prop:q-lift}. We keep the native marginals for the prefix motion. This preserves the common formula and equal starting depth at each finite approximation. More generally, for a given $\xi\in\Gamma$ without pairing restrictions, take the preimages of its neighborhoods under $i$. Adjoining $L$ or adjoining $L^c$ separately preserves the finite intersection property. Either construction gives
+\begin{equation}\label{d:eq:orbit-seed}
+ \rho(u)=\rho(v)=\xi,\qquad L\in u,\qquad L^c\in v.
+\end{equation}
+Conversely these conditions put $\xi$ in $\Gamma$. The opposite truths here are those of the original extension problem. The loom starts with this split. Its task is to preserve it, not to turn two interchangeable witnesses into a true and a false instance.
+
+\subsection{A witness carried through every finite horizon}
+
+Let $\mathcal R$ be the discrete set of actual legal records $(q,w)$ and $r:\mathcal R\to Q$ the root projection. Fix any $h\in\beta\mathcal R$ with $r_*h=u$. Such a lift exists: select an actual extension on each live query and lift $u$ along that choice. This is a mathematical choice, not a uniform algorithm. For a finite bit string $t$ put $A_t(F,p)=(F,pt)$, leaving the formula unchanged.
+
+\begin{theorem}[Persistence on one orbit]\label{d:thm:orbit}
+For every given pair in \eqref{d:eq:orbit-seed} and every such $h$, there is a unique infinite itinerary $s$ carried by $h$. Put $t_n=s_{<n}$, $u_n=(A_{t_n})_*u$ and $v_n=(A_{t_n})_*v$. Then simultaneously for all $n\ge0$,
+\begin{equation}\label{d:eq:orbit}
+ \rho(u_n)=\rho(v_n)=\xi_n,\qquad L\in u_n,\qquad L^c\in v_n.
+\end{equation}
+The two sides also agree on every joint polynomial-time test of the whole public history through time $n$. The same $h$ supports the positive history at every horizon.
+\end{theorem}
+\begin{proof}
+For a fixed $b\ge0$ ask whether some string of at most $b$ further bits already completes a verified answer. This is a polynomial-time predicate: try at most $2^{b+1}-1$ strings. It is false at $v$ and hence at $u$. Consequently $|w|-|p|>b$ on an $h$-large set. There is always another bit at any fixed time. This argument also works for the bounded variable-length convention in Section~\ref{d:sec:path}, including the possibility of immediate acceptance.
+
+Partition the records with at least $n$ remaining bits by their next $n$ bits. Exactly one part is large in $h$; call its word $t_n$. The parts so chosen at two different depths meet, so the shorter word is a prefix of the longer one. They define a single $s$, and the intersection of the constraints through any finite horizon is large in the original $h$.
+
+On that intersection the original $w$ still witnesses the new positive query. A dead prefix has only dead descendants. For any polynomial-time test $B$ at time $n$, the bit $B\circ A_{t_n}$ is a polynomial-time test at time zero: $t_n$ is one fixed finite string. This proves equality of the exterior profiles. The entire history through $n$ is likewise an FP function of the root with the same finite string fixed. Pull a joint test back through that function. No test is given the unrevealed suffix of $w$.
+\end{proof}
+
+The quantifiers are $\forall(u,v)\ \forall h\ \exists s\ \forall n$, with the displayed hypotheses. They are not $\forall n\ \exists s_n$. Nor is a single finite formula being given an infinite answer. The orbit can move: prefix length modulo any integer greater than $|n-m|$ distinguishes times $n\ne m$, even though it cannot distinguish the two signs at the same time. The preserved object is the relation between the two sides, not the spatial coordinate.
+
+Combining \eqref{d:eq:orbit} with \eqref{d:eq:time-defect} gives a two-clock statement. For every motion time $n$ and every cofinal repair clock, the positive lift over $\xi_n$ has defect one. In particular the two limits do not resume commuting merely because the prefix has advanced. The proof is not an instruction for choosing $s$ from $\xi$ alone.
+
+\subsection{An interior window beyond every fixed logarithmic bound}
+
+Let $N$ be the packed length of $q$ and $\lambda(q)=\lceil\log_2(N+2)\rceil$. For each fixed positive integer $d$, the same exhaustion test works through $d\lambda(q)$ bits, since the number of trials is less than $2(2(N+2))^d$. Thus the positive record has more than $d\lambda(q)$ bits left on an $h$-large set. We can match complete public histories on a growing window without giving the negative side the positive witness.
+
+\begin{proposition}[Common interior histories]\label{d:prop:log-window}
+There are lifts of positive triples $(q,w,t)$ with $pt$ a proper prefix of $w$, and of negative pairs $(q,t)$ with $q$ dead, preserving respectively the original marginals $h,v$. They agree on all joint polynomial-time tests of the public $(q,t)$. On both sides $|t|>c\lambda(q)$ for every fixed $c$ in the ultrafilter sense. On the positive side the unused suffix satisfies the same bounds.
+\end{proposition}
+\begin{proof}
+For fixed $d$ use the first $d\lambda(q)$ continuation bits of $w$ on the positive side. For any finite family of joint tests, let $a$ be its vector on this lift. The predicate on $q$ that some string of length $d\lambda(q)$ realizes the entire vector $a$ is in P by enumeration. It does not test liveness. It holds at $u$ and hence at $v$. Together with any finitely many constraints from $v$ this supplies a negative row. Compactness gives one negative lift for that $d$ realizing all the tests and the prescribed marginal.
+
+Now take a common free ultrafilter limit over $d$ of the pairs so obtained. All fixed coordinate equalities and the marginal identities persist. The length bounds follow from $d>c$ eventually; the bound on the unused suffix follows by applying the initial test at $d+c$ for each fixed $d$. A common FP rule choosing where to stop inside the public window still preserves the split by pullback, since the positive prefix stays on the same witness and the negative one stays dead.
+\end{proof}
+
+The two growing finite words in this proposition are not asserted to agree literally at every position. Each fixed initial segment does agree in the limit, by its coordinate tests. The proposition makes no claim that one polynomial clock can enumerate all superlogarithmic continuations.
+
+\section{One center for every closed set of futures}\label{d:sec:all-futures}
+
+For a fixed positive lift $u$ in \eqref{d:eq:orbit-seed}, its possible itineraries form the closed set
+\begin{equation}\label{d:eq:future-set}
+ \mathcal B(u)=\{s\in\{0,1\}^{\mathbb N}: A_{s_{<n}}^{-1}(L)\in u\text{ for every }n\}.
+\end{equation}
+Each member is realized by one joint lift $h$. Indeed in the compact space of legal lifts over $u$, requiring $ps_{<n}\preceq w$ gives a closed condition. It is attainable by the definition of $\mathcal B(u)$, and the conditions are nested. This proves the assertion by compactness. Arbitrary moves at the given pair may fail: a wrong common bit can leave two dead sides with identical observations.
+
+\begin{theorem}[A common center for all closed futures]\label{d:thm:futures}
+Assume \eqref{d:eq:orbit-seed}. There exist a possibly different center $\xi_*\in\Gamma$ and one negative lift $v_*$ over it such that, for every nonempty closed $B\subseteq\{0,1\}^{\mathbb N}$, there is a positive lift $u_B$ over $\xi_*$ with $\mathcal B(u_B)=B$.
+\end{theorem}
+\begin{proof}
+Fix $k\ge1$ and let $\mathcal I_k$ consist of the nonempty subsets of $\{0,1\}^k$. For $B\in\mathcal I_k$ let $D_B$ be the live queries for which every accepted extension has at least $k$ remaining bits and the set of possible next $k$ bits is exactly $B$. We claim that
+\begin{equation}\label{d:eq:all-masks}
+ C_k=\Gamma\cap\bigcap_{B\in\mathcal I_k}\overline{i(D_B)}\ne\varnothing.
+\end{equation}
+Suppose otherwise. Every point of $\Gamma$ has a clopen neighborhood missing the closure for some $B$. Take a finite subcover, disjointize it, and choose an arbitrary label on the complement. By Lemma~\ref{d:lem:stone} this gives a polynomial-time label $g$ such that $\xi\notin\overline{i(D_{g(\xi)})}$ for all $\xi\in\Gamma$.
+
+Let $E=\{q:q\in D_{g(i(q))}\}$. Its closure lies in $K$ and misses $\Gamma$, by the finite clopen partition. It therefore misses $\overline{i(L^c)}$. Clopen separation gives a polynomial-time guard $J$ on queries with $E\subseteq J\subseteq L$. Neither the sets $D_B$ nor $E$ were assumed decidable in polynomial time.
+
+Set $M=|\mathcal I_k|=2^{2^k}-1$. Given $M$ distinct prefixes of the same depth in one formula $F$, index them by $B\in\mathcal I_k$ and write them as $p_B$. Construct one selector formula with its first $k$ bits $y$ exposed, followed by a copy $w$ of the original assignment, selectors and auxiliary wires. Require $F(w)=1$, at least one selected group, and for each selected $B$ require $p_B\preceq w$ and $y\in B$. Test membership by forbidding each excluded word conditionally on selection. Gate equivalences, conversion to triples, and a final positive sentinel give an ordinary prefix query $G$ at the empty prefix. Each satisfying completion projects to the prescribed bits, and each admissible assignment extends through the gates. For fixed $k$ this is a polynomial construction. The set of possible exposed blocks is exactly
+\[
+ \bigcup_{B:\ \operatorname{Live}(F,p_B)} B.
+\]
+If $J$ accepts $G$, at least one candidate is live. Otherwise delete $p_{g(i(G))}$. It cannot be the unique live candidate, since that would put $G$ in $E\subseteq J$. This deletion also works when all candidates are dead.
+
+Start at the original prefix, expand both children, and reduce any batch of $M$ candidates by this rule until fewer than $M$ remain. A positive guard terminates the decision with yes. At the witness cap verify directly. In the variable-length convention test current prefixes before extending them. Before reduction there are at most $2(M-1)$ candidates per depth. Thus for fixed $k$ the procedure decides $L$ in polynomial time. Its decision bit contradicts \eqref{d:eq:orbit-seed}. This proves \eqref{d:eq:all-masks}.
+
+The compact sets $C_k$ are nested: to request $B$ at depth $k$ use all one-bit extensions of $B$ at depth $k+1$. Fix $\xi_*$ in their intersection and a negative lift over it. For a nonempty closed $B$ of infinite itineraries let $B_k$ be its set of length-$k$ prefixes. The requirements $D_{B_k}\in u_B$ on lifts over $\xi_*$ are closed, nonempty and nested. Choose one lift satisfying all of them. Its possible itineraries are exactly $B$ by \eqref{d:eq:future-set} and closedness.
+\end{proof}
+
+For a singleton $B$ every successive bit is forced. For the full Cantor space one positive lift allows every itinerary, with possibly different joint witnesses. In particular the two singleton futures beginning with opposite bits rule out an exterior-only choice correct for all positive lifts over $\xi_*$. This does not license arbitrary choices for the original positive lift.
+
+\subsection{A finite replay of the distinction}
+
+The supplementary replay uses one formula with 138 variables and 328 clauses. Two 73-bit prefixes start respectively live and dead. Appending the same 65-bit suffix of one verified assignment maintains these signs at all 66 times, including time zero. A wrong first bit leaves both sides dead. The affine ternary tests first separate the chosen prefixes at step 18. The full level-two report separates them at step 30 alone. Direct verification of the current partial word, using zero for missing variables as in Section~\ref{d:sec:path}, separates them at step 65. Thus the experiment tests the dynamics of the signs, not equality of all polynomial observations. The independent selector check verifies the union rule on 46 compiled batches. Both are finite controls for the paper arguments.
+
+\section{Retaining difficulty in an observation cell}\label{d:sec:follow-break}
+
+Replace the menus by their cumulative unions $S_t=\bigcup_{j\le t}M_j$. On live queries let $\tau(q)$ be the first stage with a verified hit. For a set $B$ of standard queries define
+\[
+ d(B)=\sup\{\tau(q):q\in B\cap L\},\qquad \sup\varnothing=0.
+\]
+Start the clock at one. The finite-time duality is the exact equivalence
+\begin{equation}\label{d:eq:clock-duality}
+ d(B)\le t\quad\Longleftrightarrow\quad B\cap L\subseteq E_{S_t}.
+\end{equation}
+A single time bound is sufficient on the right exactly when it bounds every individual first hit on the left. The break occurs when each individual time is finite but no such bound survives in any neighborhood of a limiting input. For any finite partition $B=\coprod_i B_i$ we have $d(B)=\max_i d(B_i)$. The loom keeps a part attaining the old difficulty, then makes the next observation there. This is a choice among nonempty parts when $B$ contains a live query. It is not an efficient algorithm for recognizing the maximizing part.
+
+\begin{proposition}[Local form of difficulty preservation]\label{d:prop:follow}
+For a clopen $V\subseteq X$,
+\begin{equation}\label{d:eq:local-h}
+ d(i^{-1}V)=\infty\quad\Longleftrightarrow\quad V\cap H\ne\varnothing.
+\end{equation}
+If time is unbounded in the initial cell, successive finite observations can be answered so as to preserve this value at every round. If the observations eventually include every coordinate, the nested closed cells specify a single point of $H$.
+\end{proposition}
+\begin{proof}
+If $V$ avoids $H$, the compact set $K\cap V$ is covered by finitely many $[E_f]$. A common finite stage covers all their standard successes. Conversely a bound $t$ gives $K\cap V\subseteq[E_{S_t}]$ by density of the live queries in that relatively open part of $K$. This proves the equivalence. Apply the maximum rule after each observation. The remaining intersections with $H$ are nested nonempty compact sets. Agreement on every coordinate gives uniqueness.
+\end{proof}
+
+Here is the corresponding rule for actual decisions. On a family $A$ let $\epsilon:A\to\{0,1\}$ be a required sign. The sign may, for instance, specify the only live child at an unfinished parent. Let $W_k$ be refining finite public reports, jointly exhausting the polynomial-time tests as in Lemma~\ref{d:lem:triangle}. Define $r(A)$ as the least $k$ for which $\epsilon$ is a function of $W_k$ on $A$, or infinity if there is no such $k$.
+
+\begin{lemma}[An exact branch and a translation law]\label{d:lem:retain-rank}
+If $r(A)=k$ and an observation factors through $W_m$ with $m<k$, some answer retains rank $k$. If $r(A)=\infty$, some answer to any such finite observation retains infinite rank. For a translation $E:A\to A'$ with target reports $V_j$ and required sign $\epsilon'$, the two conditions
+\begin{equation}\label{d:eq:reverse-suppress}
+ V_j(Ea)=D(W_k(a)),\qquad \epsilon'(Ea)=\epsilon(a)
+\end{equation}
+carry a failure of determination at level $k$ to one at level $j$. Both conditions compose, provided each image lies in the next domain.
+\end{lemma}
+\begin{proof}
+At rank $k$ choose two records of opposite sign with the same report at $k-1$. They give the same new answer. That part still fails at $k-1$ and is solved at $k$. At infinite rank, if every part were solved at some finite level, take the largest of those levels and $m$. One table could now choose the part and use its table, a contradiction. For the translation, a target decoder composed with $D$ would decode the source sign. Composition follows by substitution.
+\end{proof}
+
+The first equality in \eqref{d:eq:reverse-suppress} says that information travels backwards: every bit computed from the new report could already be computed from the old one. It suffices to check that equal old reports give equal new reports; define $D$ on each occupied cell. The second equality says that the obligation travels forwards. A fixed FP recoding gives some finite source resolution for each fixed target resolution. It need not give the next resolution for free.
+
+An analogous fact holds without a finite cutoff. Suppose $u,v$ have the same full exterior $\rho(u)=\rho(v)$ and the state of an observer satisfies
+\[
+ s_0=I(\rho(u)),\qquad s_{t+1}=F_t(\rho(u),s_t).
+\]
+
+The two complete histories agree by induction, even if the observer adapts the next test or retains every answer. Any common function of these histories also agrees. This proof allows the entire exterior at each step. It does not allow the stopping time or initialization to be chosen from the hidden representative. In particular the proof preserves an existing split; it does not manufacture one.
+
+\huedsection{mobius}{The Möbius return and the exchange of rails}\label{d:sec:mobius}
+Every finite advance has admitted a legal record. Join the end back to the beginning. Can one record preserve both the forward and the reverse comparisons on every return? Put the two questions on the two rails of a ladder. To identify which solution comes back, allow an exchange of rails at the join and leave the length of the journey unchanged.
+
+\subsection{One closing comparison can be retained}
+
+Take pillars $-n,\ldots,n$, each carrying two lanes $a=0,1$. In coordinates transported along the ladder, let $h(i,a)$ be the outgoing horizontal bit and $r(i)$ the rung shared at pillar $i$. A return exchanges lanes. This permutation, not an extra negation of a bit, is the Möbius twist. On the cut-open ladder impose
+\begin{equation}\label{d:eq:twist}
+ \begin{aligned}
+ h(i-1,a)\oplus r(i)\oplus h(i,a)&=[i=0]a,\\
+ \text{comparison at radius }n:\quad h(n,a)&\stackrel{?}{=}h(-n-1,1-a).
+ \end{aligned}
+\end{equation}
+Let $F_i=h(i,0)\oplus h(i,1)$. Summing the two equations at a pillar cancels the rung. Hence $F_i\oplus F_{i-1}=[i=0]$. At every radius the two comparison errors have XOR one. Exactly one return agrees. Insisting on both at even one radius is inconsistent on a single sheet.
+
+\begin{proposition}[Prescribed memory on the growing ladder]\label{d:prop:mobius}
+For any sequence of retained lanes $q_n\in\{0,1\}$, $n\ge1$, four histories suffice to retain comparison $q_n$ at each radius, keep every earlier value and realize the uniform distribution of legal triples at every fixed vertex. Four are necessary for that distribution.
+\end{proposition}
+\begin{proof}
+Use seeds $A,B\in\mathbb F_2$ and write $v(j)=A\oplus (j\bmod 2)B$. On the infinite cut-open ladder set
+\begin{equation}\label{d:eq:seed-ladder}
+ \begin{aligned}
+ x(0)&=B,& x(-j-1)&=v(j)\quad(j\ge0),\\
+ x(n)&=v(n)\oplus q_n&&\qquad(n\ge1),\\
+ h(i,a)&=x(i)\oplus[i\ge0]a,& r(i)&=x(i-1)\oplus x(i).
+ \end{aligned}
+\end{equation}
+Substitution gives the local rule and comparison error $q_n\oplus a$. Adding the next two outer pillars changes none of the old entries. The linear parts of consecutive $x$ values are distinct nonzero forms on the two seeds. At the center the successive pairs are $(A,B)$ and $(B,A\oplus B)$. Thus the two incident horizontal bits take each pair of values once; the rung is determined. A legal triple has four possible values, so fewer histories cannot realize the stated law.
+\end{proof}
+
+If a fresh request can name just one of the two returns, choose that lane after the request and before answering it. Later extensions preserve the comparison. This is a causal rule. The uniformity assertion is for a fixed prescription; conditioning future requests on previous outcomes need not preserve that distribution. If both returns are demanded, there is no successful one-sheet response.
+
+\subsection{What closes on two sheets}
+
+For an open solution $P$ form $JP$ by
+\[
+ h_{JP}(i,a)=h_P(-i-1,1-a),\qquad r_{JP}(i)=r_P(-i)\oplus[i=0].
+\]
+The change at the central rung compensates for the exchanged exceptional lane. Hence $JP$ is legal, $J^2P=P$, and $JP\ne P$. Both return equations now hold at every radius if the passage exchanges sheet as well as lane. After two passages the record returns. Forgetting the sheet would impose the impossible single-sheet equations. The extra state is a bit of orientation, not an additional truth value for the same SAT instance.
+
+\huedsection{defense}{Equal-length prefixes and relative memory}\label{d:sec:relative-memory}
+
+To distinguish a change of orientation from an extra tick of a clock we need two words of equal length. We give a realization on two binary $3\times3$ tables $X,Y$. Require even rows of $X$ and column parities $0,0,1$ of $Y$. There are $2^6\cdot2^6=4096$ legal pairs. They can be stored as genuine satisfying assignments: each ternary parity equation excludes four triples and hence is expressible by four three-literal clauses. The unconstrained padding of a witness is held fixed during a comparison.
+
+Use indices $0,1,2$. Display $D=X\oplus Y$ and the top row and middle column of each table. At a fixed display the two tables can only change by a common mask with even rows and columns. Outside the display this leaves exactly the two masks $0$ and
+\[
+ Z=\{1,2\}\times\{0,2\}.
+\]
+The involution adding $Z$ to both tables exchanges the two records. The page $p=X_{00}\oplus X_{11}\oplus X_{22}$ changes because exactly one diagonal cell lies in $Z$. This realizes the two orientations of the preceding section at the level of a record with two possible lifts. We use the involution, not an identification of the two constraint systems.
+
+\subsection{A change caused by order alone}
+
+At the center $e=(1,1)$ preserve $D$, permit edits only in a prescribed rectangle and require the new $Y_e$ to equal the old $X_e$. An even mask on a two-by-two rectangle is zero or the entire rectangle. The contact equation forces the latter precisely when $D_e=1$. In the two commands below $h=X_{01}$ is read immediately before acting:
+\[
+ \begin{array}{c|c|c}
+  &\text{rows}&\text{columns}\\ \hline
+ A&\{1,2\}&\{0,1\}\text{ if }h=0,\ \{1,2\}\text{ if }h=1\\
+ B&\{0,1\}&\{0,1\}
+ \end{array}
+\]
+Each command is an involution. At a hit, $A$ leaves the control alone while $B$ changes it. Read words chronologically from left to right. In $ABAB$ the two $B$ rectangles cancel, and the two $A$ rectangles have symmetric difference $Z$. Thus
+\begin{equation}\label{d:eq:contact-words}
+ AABB=I,\qquad ABAB:\ (X,Y)\longmapsto(X\oplus D_e Z,Y\oplus D_e Z).
+\end{equation}
+Exactly 2,048 starts have $D_e=1$, by toggling two entries of row 1 of $X$, one of them the center. On these starts the two words have the same length, multiplicities, initial display and final display, yet give opposite pages. Each intermediate contact is a legal record. The ordered logs need not agree.
+
+\huedsection{defense}{Dynamic context and earlier commitments}\label{sec:dynamic-memory}
+We now construct a memory in which something can change without erasing the observations already made. The model here is a classical parity constraint system. A context is the list of incident bits at a vertex, not just their sum. A request commits the entire list. When the board grows, the earlier requested lists are still required to have their old values.
+
+On a graph with prescribed vertex parities, changing one edge toggles the defects at its two ends. Call an edge free if neither end has been queried. One defect can be moved from $v$ to $w$ without changing any other defect or any commitment precisely when $v$ and $w$ are in the same free component. In one direction toggle the edges of a path. In the other direction sum the changes of parity in each free component: every changed edge contributes twice. The dynamic construction supplies a route for that defect. It does not remove the parity constraint.
+
+This is why the preceding construction distinguished the display from the log. The two equal-length words can be exchanged when only the displays at block boundaries are read. A contact inside a block must survive as soon as a later question depends on it. We now use the relative value of two other pages to determine which word to write. Writing can move the origin of the next reading.
+
+\subsection{An origin that is allowed to move}
+
+Use $n\ge2$ independent active records. At a block boundary write their pages as $p_i$. The command $G(i\mid j,k)$ on distinct indices reads $p_j\oplus p_k$ once. It uses $ABAB$ on $i$ if the reading is zero and $AABB$ otherwise. Thus
+\begin{equation}\label{d:eq:relative-gate}
+ p_i\longleftarrow p_i\oplus1\oplus p_j\oplus p_k.
+\end{equation}
+All commands commute with simultaneous complementation. Use $r_i=p_i\oplus p_0$ for $i\ne0$. These coordinates determine all the comparisons; if the command changes $p_0$, apply its increment to every stored coordinate.
+
+\begin{proposition}[Exact relative memory]\label{d:prop:memory}
+At fixed displays, an exact summary of an arbitrary active bank that can report $x=p_0\oplus p_1$ now and after every continuation needs and suffices to store $n-1$ bits. The decoder is not given the private records or the ordered past.
+\end{proposition}
+\begin{proof}
+The coordinates above suffice. There are $2^{n-1}$ possible relative vectors. The current $x$ recovers $r_1$. For $k\ge2$, after the single command $G(0\mid1,k)$ the same readout gives $1\oplus r_k$. Distinct vectors must therefore have distinct summaries. No fixed absolute orientation is required.
+\end{proof}
+
+For four registers $R,P,S,T$ let the letters stand also for their pages. Write $x=R\oplus P$ and $s=P\oplus T$. Put
+\[
+ U=G(S\mid R,P),\quad V=G(R\mid P,T),\quad W=G(R\mid P,S).
+\]
+The word $UUVV$ is the identity. In $UVUV$ the intervening $V$ changes the calibration $x$ by $1\oplus s$ before the second $U$ reads it. The two $V$ operations then cancel. Consequently $R,P,T$ return exactly and $S$ changes by $1\oplus s$. The same old calibration can now have two different continuations:
+\begin{equation}\label{d:eq:calibration}
+ \begin{array}{c|c|c|c}
+ \text{from }0000&RPST\text{ after four commands}&x&x\text{ after }W\\ \hline
+ UUVV&0000&0&1\\
+ UVUV&0010&0&0
+ \end{array}
+\end{equation}
+This is relative memory: a comparison is changed between two reads and restored before the next question. An overall complement of the bank would have been undetectable even by the continuation.
+
+\subsection{Writing a value without encoding it in the elapsed length}
+
+Given $N$ actual verification bits $v_i$, compute the prefix OR into fresh zero bits by $z_i\leftarrow z_i\oplus(z_{i-1}\lor v_i)$, with $z_0=0$. At the midpoint toggle $T$ by $z_N$. Reverse the $N$ updates. The result is $T\leftarrow T\oplus h$, where $h=\bigvee_i v_i$, with the scratch cleared in $2N+1$ logical steps regardless of the answer. This reverses only the scratch computation, not the fact that evidence has arrived.
+
+Start the four pages in the same orientation. Load $h$ into $T$ by this procedure, execute $UVUV$, then repeat the load to restore $T$. The relative change in $S$ is $1\oplus h$. The final $W$ reads $x=h$ with no original absolute reference. Each controlled toggle can use the two equal-length words in \eqref{d:eq:contact-words}. If the list comprises all possible completions of a prefix, this realizes its extension bit, but $N$ can be exponential. The calculation removes the length signal. It does not provide a cheap way to initialize the memory.
+
+\huedsection{self}{Reverse information suppression at the fourth obstacle}\label{d:sec:reverse-info}
+
+The fourth obstacle in Section~\ref{d:sec:fourth} was that a public test can strengthen the solver. The memory just constructed would do this if the solver were handed a page containing the result of an exhaustive search. We reverse the information flow. Let the solver first make every repair available to it on the public input. Translate the outcome of those repairs into a change of page only after the return. The memory belongs to the test.
+
+For a fixed finite menu $S$, define $k=[q\in E_S]$ by checking all its actual outputs. If a witness $w$ is subsequently submitted, let $l=R(q,w)$. A permanent ledger updates by $k\leftarrow k\lor l$. It cannot exhibit a nonconstant cycle. What can cycle is a bank of working records controlled by that ledger. Their failure to return will measure the increment
+\begin{equation}\label{d:eq:increment}
+ k\oplus(k\lor l)=(1-k)l.
+\end{equation}
+No test address, report of an adversary, or proposed witness is an argument to a member of $S$. If a fixed program generates its own feedback, changes candidates and restarts in polynomial time, its entire computation is another allowed member. Moreover, publishing any fixed FP preprocessing of $q$ alongside $q$ leaves $H$ unchanged under the natural identification: the solver can compute the additional field itself, or ignore it in the reverse direction. This argument does not apply to a field obtained from an external witness.
+
+\subsection{Two reads of the same evidence}
+
+Represent four working flags $x=(a,b,c,d)$ by four page differences from a common fifth record. This reference is held fixed during the measurement. Any change of one flag is implemented by a flip of its active record. The flags are not proposed truth values for four copies of SAT. One beat has the following order.
+
+Read $g=b\lor c\lor k$. Toggle the first flag if $g=1$. If $g=0$, request a candidate, verify it and retain any success. Without changing either control record, read $g'=b\lor c\lor k'$ again. Toggle the first flag if $g'=0$, then move it to the end. A non-toggle uses the equal-length identity word. The net update is
+\begin{equation}\label{d:eq:double-read}
+ \begin{aligned}
+ k'&=k\lor((1-g)l),\\
+ x'&=(b,c,d,a\oplus g\oplus(1-g')).
+ \end{aligned}
+\end{equation}
+When there is no call, the unused $l$ may be set to zero. The second action reverses the convention for acting on the reading, not the truth of the reading.
+
+\begin{theorem}[Eight beats on the original verifier]\label{d:thm:eight}
+Offer the same external $w$ whenever requested. Let $\delta_S(q,w,x)$ be one if exactly one flag differs from its initial value after eight beats, and zero otherwise. Then for every initial $x$,
+\begin{equation}\label{d:eq:eight-original}
+ \boxed{\delta_S(q,w,x)=R(q,w)\big(1-\mathbf 1_{E_S}(q)\big).}
+\end{equation}
+In particular, on a live query the event is independent of which legal witness is offered.
+\end{theorem}
+\begin{proof}
+If $k$ does not increase, the motion is $T(a,b,c,d)=(b,c,d,1-a)$. Four applications complement the bank and eight restore it. If $k$ increases, exactly one toggle is omitted. No second increase is possible. All remaining applications of $T$ preserve Hamming distance, leaving one difference at the end.
+
+It remains to show that a legal offer is actually requested when $k=0$. On a lap without an increase, the first four tested pairs are $(b,c),(c,d),(d,1-a),(1-a,1-b)$; the next four are their complements. If none of these eight pairs were $00$, each of the first four would have unequal entries. Four changes would lead from $b$ to $1-b$, which is impossible. Thus some request is made. A legal offer succeeds on that request. An illegal offer cannot change the ledger, and an initially positive ledger never requests anything.
+\end{proof}
+
+With varied candidates the distance argument still detects any first gain during the lap. For example, from $0001$ with $k=0$, a first refusal followed by acceptance gives calls on beats 1 and 7 and final flags $0011$. The candidate sequence is consumed in order of calls. Among all sixteen starts, eight have one call opportunity on the no-gain lap and eight have three: the number of equal adjacent pairs on the four-edge path above is odd, and each edge is equal on half the starts. Thus among $16\cdot 2^8$ eight-bit verdict queues, $8\cdot128+8\cdot32=1280$ give no gain and 2,816 give a gain. These counts test the protocol, not the distribution of solvable formulas.
+
+\subsection{A constraint on the interpretation}
+
+If the initial bit tested only membership in an internal slot, the increment could be one even though the program had already solved the original query elsewhere. Equation~\eqref{d:eq:eight-original} uses the entire original success set. For a singleton menu it is precisely the bit in \eqref{d:eq:solver-miss}. The translation removes the influence of the later test on the earlier answer. It neither creates the external witness nor proves that the menu missed it.
+
+\huedsection{defense}{Equal-length values and the first lost branch}\label{d:sec:equal-loss}
+
+The doubled ladder has two possible orientations. We now identify a comparison for which the choice of orientation is obligatory. Start at $q=(F,p)$. Let $u,v$ be distinct extensions of $p$ of the same length at most $m$. On the record $a=(q,u,v)$ write
+\[
+ L_0(a)=\operatorname{Live}(F,u),\qquad L_1(a)=\operatorname{Live}(F,v).
+\]
+On the domain $A$ where $L_0\oplus L_1=1$, define the sign $\epsilon(a)=L_1(a)$. It names the only live member. In particular a true sign is not determined by picking a favorite witness. Equal length applies to the compared prefixes, not to a parent and its literal one-bit extension.
+
+\subsection{A common formula with a forced selector bit}
+
+For each root $q$ build one formula $G_q$, independent of the two extensions. Encode a prefix by its length field and its zero-padded data through position $m$. Use fixed field widths for this root, and replace every bit by $0010$ or $0100$. Let $c_q(u,v)$ be the concatenation of the two encoded fields for $u$ and $v$, each including its own length. The length, Hamming weight, first and last bits and adjacent pair counts are constant across all choices at that root. The second position in each tile distinguishes the two data bits, so this is not a secrecy assumption.
+
+Place the encoded pair first in the variable order of $G_q$, then a bit $b$, then a witness and the wires of the verification circuit. The circuit checks the format, the root prefix and the length conditions, and asks that the witness satisfy $F$ and extend member $b$ of the pair. Express the gates by equivalences and require the acceptance wire to be true. Repeated literals pad clauses of length less than three. Include a final positive sentinel and ignore any remaining padding. The construction is uniform and polynomial in the root size. Thus with $C(a)=(G_q,c_q(u,v))$ and $C_b(a)=(G_q,c_q(u,v)b)$,
+\begin{equation}\label{d:eq:equal-truth}
+ \operatorname{Live}(C_b(a))=L_b(a),\qquad
+ \operatorname{Live}(C(a))=L_0(a)\lor L_1(a).
+\end{equation}
+Indeed any old solution of the corresponding trial fills the verification gates, and any satisfying completion yields that old solution. Equal-depth parents in this construction are different inputs to one formula. They are not required to lie on one output word. The bottom-level choice can also be loaded into relative memory by scanning the completions of the second member. By the promise, the resulting $x$ is exactly $\epsilon$. Only the verification circuit, not that exhaustive scan, is in the public compilation.
+
+\subsection{A clock assembled from observations}
+
+Take $W_k(a)$ to include the first $k$ clocked polynomial-time tests on the full packed record $(q,u,v)$, as well as the level-$k$ signatures of the three actual words $C(a),C_0(a),C_1(a)$. Include earlier reports if needed for refinement. These reports are finite and polynomial-time computable at fixed $k$. Any prescribed finite list of joint tests is eventually included. The trial signatures are recomputed after compilation. In particular the reports satisfy the first half of \eqref{d:eq:reverse-suppress} for the three target reports; \eqref{d:eq:equal-truth} supplies the second half for the forced sign. The old public root contains neither $u,v$ nor the sign.
+
+Let $B_k$ be the size of a fixed finite alphabet containing the reports, and $D_k=2^{B_k}$ the number of Boolean tables on it. Define a single attempt $P_k$ by the following comparison procedure. Begin with frontier $\{p\}$. At each depth expand both children of every retained prefix. Sort the distinct children lexicographically. For each of the $D_k$ tables run a separate tournament on this same list. The first entry is the incumbent. Compare it with each subsequent entry, using the table on the actual pair report to choose the left or the right entry. Retain the union of the final winners, then start the next depth. At the cap check the remaining words against the original verifier, returning the first success or a fixed fallback. Check the initial word itself when already at the cap. All verified successes, including an accidental success of the fallback, count.
+
+No liveness decision is made in these comparisons. At most $D_k$ prefixes survive and at most $2D_k$ are generated at a depth. For fixed $k$ this is an FP program, however large its constant. It permits the winning table to change from one depth to the next. It does not enumerate a separate sequence of tables for every path.
+
+\begin{theorem}[Cofinality and opposite losses at one depth]\label{d:thm:equal-loss}
+The singleton menus $\{P_k\}$ are cofinal in verified success. If $P_k$ fails on a live root, there exist two comparisons $a_0,a_1$ actually made at a single depth of that run with
+\begin{equation}\label{d:eq:loss-pair}
+ W_k(a_0)=W_k(a_1),\qquad
+ (L_0,L_1)(a_0)=(1,0),\quad (L_0,L_1)(a_1)=(0,1).
+\end{equation}
+All four entries have the same length and extend the same original prefix. The corresponding compiled parents have opposite forced next bits.
+\end{theorem}
+\begin{proof}
+Fix an arbitrary FP attempt $f$. One polynomial-time test on $(q,u,v)$ is $[u\preceq f(q)]$. After it appears, one table keeps the incumbent precisely when this test is true. If the list contains the prefix of $f(q)$ at that depth, that prefix wins: it replaces an unmarked incumbent on arrival and is never displaced. By induction from $p$, whenever $f(q)$ is legal its path survives until a word verifies. Taking a maximum over any finite list of such tests proves \eqref{d:eq:cofinal-time}.
+
+Now audit a failed run on a live root. At the first depth at which all winners are dead, at least one generated entry is live. Each table's tournament has a comparison where a live entry loses to a dead one. For instance, follow the last live entry to enter the fold; it is either immediately lost or retained until it loses to a dead challenger. Select one such loss per table and label it by the side that should have won. If no report carried both labels, a single table could take all these prescribed values. Its own selected loss would then be impossible. This proves \eqref{d:eq:loss-pair}, and \eqref{d:eq:equal-truth} gives the forced orientations.
+\end{proof}
+
+\subsection{Following the loss back to the ladder}
+
+Take the two actual losses of \eqref{d:eq:loss-pair}. Write $d$ for their common depth. In each comparison scan the $N=2^{m-d}$ suffixes of the right member in the same order, verifying the resulting words on the original formula. Use the load, $UVUV$, unload and $W$ of Section~\ref{sec:dynamic-memory}. Since the comparisons have only one live member, the two final relative readings are zero and one. The two schedules have equal length. As a concrete connection to \eqref{d:eq:seed-ladder}, set the next retained lane to this relative reading. The two histories must retain opposite comparisons at that radius. A rule using just the common $W_k$ report cannot choose the correct lane on both. The scan is a realization of the sign on the proof side, not a way to supply the sign to the tournament. In particular, the requirement comes from the live member. It does not come from an arbitrary choice of which return to keep.
+
+For a small example use repeated literals forcing the first two bits to be $01$ and start with an empty report, so only the two constant tables are available. At depth two the list is $00,01,10,11$. The left table loses $01$ in $(00,01)$; the right table loses it in $(01,10)$. Both winners are dead. The two losses have opposite signs. A single mark for the path beginning $01$ repairs this example. Equal-depth opposite \emph{comparisons} do not require opposite forced parents at the same depth of the original tree. Even a unique path on the active variables can give these comparisons.
+
+The supplement tests all 255 nonempty truth sets on three-bit leaves with five finite reports. Of the 1,275 runs, 187 fail; each has the two actual losses asserted above. In all 40 tests with an additional prefix mark the marked path survives. The failure count depends on the chosen reports. Cofinality is the mathematical assertion in the first part of the theorem, not an extrapolation from this count.
+
+\section{From preserved difficulty to H}\label{d:sec:prove-h}
+
+The Q construction in Section~\ref{d:sec:q-start} supplies the opposite signs. Here we apply its topological translation to the complete P observations. We first prove what the moving loom does with those signs. Then we ask what a different source would have to preserve in order to give the same conclusion.
+
+\begin{theorem}[Orbitwise preservation of the selection obstruction]\label{d:thm:orbit-h}
+Start at a point having no local answer, take its opposed lifts as in \eqref{d:eq:orbit-seed}, and fix one legal joint lift $h$. On the single itinerary given by Theorem~\ref{d:thm:orbit},
+\begin{equation}\label{d:eq:h-motion}
+ \forall n\ge0:\quad \xi_n\in\Gamma\subseteq H,\qquad
+ d(i^{-1}V)=\infty\quad\text{for every clopen }V\ni\xi_n.
+\end{equation}
+For any finite horizon $N$ and finite menus $S_0,\ldots,S_N$, a single actual positive record $(q,w)$ can be chosen so that at every time through $N$ the original witness still verifies and
+\begin{equation}\label{d:eq:thread-eight}
+ \forall j\le N\ \forall x\in\{0,1\}^4:\quad
+ \delta_{S_j}(A_{t_j}q,w,x)=1.
+\end{equation}
+One actual negative starting query can at the same time match any prescribed finite list of the common public history readings. Both traces append the same bits. For the lifts from Corollary~\ref{d:cor:iv-limit}, the starting pair can be required to belong to $\mathcal P_{\rm IV}$.
+\end{theorem}
+\begin{proof}
+Fix a time $j$ and a program $f$. The predicate $q\mapsto\mathbf 1_{E_f}(A_{t_j}q)$ is an exterior observation at time zero. Its value at $v$ is zero because a dead prefix never revives. Its value at $u$ is the same. Meanwhile $h$ still carries a witness at time $j$. This proves the first inclusion in \eqref{d:eq:h-motion} and directly excludes each $[E_f]$ at $\xi_j$. Proposition~\ref{d:prop:follow} gives the local difficulty statement. The same proof applies to a repair reading the entire finite public history and returning a word checked at the current prefix: its verified success is again one polynomial-time test at the root.
+
+For the finite assertion, pull all the required failures back to the original $h$. Intersect their large sets with the one requiring $pt_N\preceq w$, and with the finitely many prescribed joint history readings at their common values. This finite intersection is large, so it contains an actual record. In $v$ intersect the corresponding public conditions with $L^c$ and choose a standard negative root. If the starting queries must stay paired, first project the large set of legal records just obtained onto its positive roots. Its projection belongs to $u$. Pull this set and the negative conditions back through the two endpoint maps to the common ultrafilter $\mathcal U$ on the native pairs used in \eqref{d:eq:orbit-seed}. Their intersection contains an actual extracted pair. Choose a supporting witness in the original large set above its positive endpoint. In particular a common formula at the root is now retained throughout both traces.
+
+No candidate was supplied to a menu. Only after its outputs have been checked is the retained $w$ offered to the memory. Equation~\eqref{d:eq:eight-original} gives \eqref{d:eq:thread-eight} for every initialization.
+\end{proof}
+
+This is the connection between the two clocks. The prefix advances and its center changes. At each position we can give the old solver any fixed finite collection of repairs. The eight-beat motion tests the result at that position, without restarting the prefix motion or replacing its witness. Failure of the working bank to return records the missed answer. It is not a demand that the prefix itself be periodic.
+
+The common center of Theorem~\ref{d:thm:futures} gives a concrete way to connect the motion to relative memory. Use the positive lift with $\mathcal B(u)=\{0,1\}^{\mathbb N}$. For any fixed sequence of relative readouts, take each readout as the next lane in \eqref{d:eq:seed-ladder} and the next bit of the itinerary. One joint lift carries that entire sequence. Alternatively, the two continuations in \eqref{d:eq:calibration} can be made compulsory by taking two singleton futures beginning with their respective readouts. The latter construction changes the positive lift, not the common center or its negative lift. It is the singleton condition, not the act of toggling a page, that forces the move.
+
+\subsection{Translation from another source}
+
+For a source other than the original anomaly the following test does not require us to choose a SAT limit point in advance.
+
+\begin{theorem}[Transport of an anomalous fibre]\label{d:thm:preserve-h}
+Let a source carry a required sign $e$ and refining finite reports $V_i$. Suppose a translation $E$ sends its records into the one-live comparisons $A$ and satisfies
+\begin{equation}\label{d:eq:h-transfer}
+ \epsilon(Ez)=e(z),\qquad
+ \forall k\ \exists i,D:\quad W_k(Ez)=D(V_i(z))\quad\text{for all }z.
+\end{equation}
+If the source has infinite sign rank, then $H\ne\varnothing$. More precisely every pair of opposite marked lifts over one source profile determines a common limit of the translated trial-1 queries in $\Gamma\subseteq H$.
+\end{theorem}
+\begin{proof}
+Take the closure of the source records with all report coordinates and the sign. Infinite rank gives, for each $i$, two opposite signs over the same $V_i$ value. In the product of the two marked closures these matching conditions are closed, nested and nonempty. Compactness gives a pair agreeing at every level. Conversely such a pair forbids every finite decoder.
+
+By \eqref{d:eq:h-transfer}, each finite translated report is continuous in a finite source report and takes the same value at both lifts. The reports include the signatures of $C_1(Ez)$ at arbitrarily high levels, hence determine the same complete target profile $\xi$ by Lemma~\ref{d:lem:triangle}. The trial has truth $e(z)$ by \eqref{d:eq:equal-truth}. Its two limits therefore give $(\xi,0)$ and $(\xi,1)$ in $\Omega_L$.
+
+Fix any FP attempt $f$. Its verified success is one external bit, with a common value on both lifts. This value must be zero on the negative lift and hence also on the positive one. The positive lift places $\xi$ in $K$; the argument excludes every $[E_f]$ at that same point. This is precisely $\xi\in H$.
+\end{proof}
+
+The theorem also applies to a sequence of turns rather than a single map. Suppose there is an initial clash, the two records remain in the next admissible domain at every turn, their opposite signs persist, and the next complete report factors through the previous one on that domain. If the turns reach unbounded target resolutions, Lemma~\ref{d:lem:retain-rank} transports the clash through all of them. The same compactness argument applies. Equality only on the displayed parts of the banks is not equality of those complete reports.
+
+\subsection{An exact criterion in terms of equal-length comparisons}
+
+\begin{theorem}[The comparison criterion]\label{d:thm:comparison-h}
+For the original prefix problem the following assertions are equivalent:
+
+(i) $H\ne\varnothing$.
+
+(ii) For every $k$, $P_k$ fails on some live root.
+
+(iii) For every $k$ there is a live root on which one run of $P_k$ contains two opposite losses at one depth as in \eqref{d:eq:loss-pair}.
+
+(iv) The required sign on $A$ has infinite rank for the complete reports $W_k$.
+
+(v) R1 holds.
+\end{theorem}
+\begin{proof}
+If $\xi\in H$, the complement of $[E_{P_k}]$ is a neighborhood of $\xi$. There is a standard live root in it. This proves (ii), and Theorem~\ref{d:thm:equal-loss} proves (iii). The recorded comparisons belong to $A$, so (iii) implies (iv). Apply Theorem~\ref{d:thm:preserve-h} with the identity translation to obtain (i) from (iv).
+
+If $H$ is empty, compactness of $K$ supplies a finite verified cover. Merge it by running every member and returning any verified success. This solves the prefix problem in FP and decides 3-SAT at the empty prefix. Conversely a polynomial-time decision procedure for 3-SAT decides prefix extension by reduction and gives one successful selector by successive prefix tests. Theorem~\ref{d:thm:assembly} proves the asserted equivalence with R1.
+\end{proof}
+
+This version of the criterion permits the two original prefixes in a comparison to share their length, the original formula and the starting query. It does not claim that two individual parents on a unique satisfying path can be forced in opposite directions at the same depth. Equal-depth comparisons, followed by a common formula for the selector bit, are what makes the stronger length condition possible.
+
+There is a local refinement. Given $\xi\in H$, fix any legal joint lift $y\in\pi^{-1}(\xi)$ and any neighborhood of $y$. For each $k$ one may choose the root in (ii) together with a witness in that neighborhood: intersect it with $\pi^{-1}(X\setminus[E_{P_k}])$. Thus the whole comparison experiment can be run near any prescribed legal lift, without disclosing that lift to the program. A subsequential limit of the corresponding trial-1 queries lies in $\Gamma$. It need not be the original $\xi$. The converse is global, not a proof of $H=\Gamma$ point by point.
+
+\section{One stream and the entire obstruction fibre}\label{d:sec:h-stream}
+
+An online implementation need not be given a limit point at which to start. For a menu $S$, write $G_S$ for the joint profiles of actual legal records on which the eight-beat event occurs. We can use any initial flags. Equation~\eqref{d:eq:eight-original} gives the exact identity
+\begin{equation}\label{d:eq:h-fiber}
+ \overline{G_S}=Y^+\cap\pi^{-1}(X\setminus[E_S]),\qquad
+ \bigcap_{S\text{ finite}}\overline{G_S}=\pi^{-1}(H).
+\end{equation}
+For the first equality the restriction of the joint legal space is clopen, so actual records are dense in it. For the second use $\pi(Y^+)=K$. The intersection is taken after closure. Before closure it is empty: a constant program can defeat the test at any one standard legal record.
+
+\begin{theorem}[The loom at unbounded times]\label{d:thm:h-stream}
+There is a single effective enumeration, with no advice about a negative query, whose joint accumulation set is
+\begin{equation}\label{d:eq:h-all}
+ \operatorname{Acc}=T_0\cap T_1=\pi^{-1}(H).
+\end{equation}
+It emits records at unbounded menu indices if and only if $H\ne\varnothing$. Each emitted record can carry the pair of equal-depth losses from its own comparison run.
+\end{theorem}
+\begin{proof}
+At index $t$ use the cumulative menu $S_t=\{P_1,\ldots,P_t\}$. By Theorem~\ref{d:thm:equal-loss} it obeys \eqref{d:eq:cofinal-time}. Use the first $j$ public and the first $j$ joint Boolean tests as a window, for every $j\le t$. For each pair of binary reports request at most one actual $(q,w)$ in $G_{S_t}$ with those readings. Interleave all requests and candidate enumerations, so that no empty window blocks another. A request is filled by evaluating explicit programs, verifying a positive word and checking the finite observations. No procedure for recognizing an empty window is used.
+
+There are finitely many requests at a bounded set of indices. Any accumulation point is legal and lies outside every fixed verified success, by cofinality. In the other direction, fix $y\in\pi^{-1}(H)$ and one of its finite windows. For every sufficiently large $t$ this window is requested and has an actual record by \eqref{d:eq:h-fiber}. Hence it receives an emission for each such $t$. This proves the equality, using \eqref{d:eq:time-face}. Compactness gives the claim about unbounded indices. Since $P_t$ was among the failed attempts, its trace contains the losses. They may be located later by exhaustive checks of the finite continuations; the search program itself never sees those labels.
+\end{proof}
+
+The law is stronger than the existence of a single successful choice of representatives. One fixed limiting base excludes every fixed program. For each finite batch, an entire neighborhood of that base excludes the batch, and every legal witness there triggers the same event. The neighborhood may shrink with the batch. It cannot be fixed before all batches, since it would contain a standard live input and the constant program for that input. Nor is the enumeration claimed to converge in output order.
+
+\subsection{Which projection must be preserved?}
+
+Section~\ref{d:sec:case-iv-extract} supplies the native endpoints. The two directions of Q certify their opposite truths. Theorem~\ref{d:thm:q-controlled} constructs a common limiting fibre and synchronized motion for the controlled observations. The survival result in Theorem~\ref{d:thm:orbit-h} needs a common point for all the verified successes of the allowed programs. The activation bit in \eqref{d:eq:q-region} explains why the former space cannot simply be substituted for the latter.
+
+The remaining question for the verifier construction is precisely \eqref{d:eq:q-renew} on $\mathcal D_Q$. Given an admissible pair, can another admissible pair still agree at the first complete level that separates the old one? Proposition~\ref{d:prop:q-lift} proves that this single renewal problem suffices and that the two reverse masks need not change. The motion of an already coupled pair does not by itself prove renewal.
+
+\section{K15\quad Reverse Q on the same pair}\label{d:sec:K-eight}
+
+Compile $F_{15}$ with the fifteen effective bits as the canonical witness. Encode each public prefix by the tiled unary-length and data fields of Section~\ref{d:sub:iv-translate}. The public field has 120 bits. The private portion starts with a fifteen-bit assignment $z$ and a four-bit Q candidate $w$. The activation $a$ is one precisely when $z$ extends the prefix and satisfies the sixty original clauses. The six Q outputs are required to equal $(a,0,0,0,0,0)$. This adds deterministic gate equations, not a supplied activation bit. The new formula has 369 used variables, 1,018 clauses and 951,746 encoded bits. Its paired length at these public roots is 1,903,614.
+
+On the actual greedy fork, for $10$ the only possible $z$ on an active lane is $x^*$; the legal four-bit words are $0001,0010,0011$. For $11$ every $z$ has activation zero. In the order $00,01,10,11$ the two fixed directions $100110,011101$ on the same candidate yield the following counts over the $2^{19}$ trials per endpoint:
+\[
+\begin{array}{c|rrrr|r}
+ p&00&01&10&11&\text{true records}\\ \hline
+ 10&6&196606&196602&131074&3\\
+ 11&0&196608&196608&131072&0
+\end{array}
+\]
+Six candidates on the positive side pass the two readings but only three satisfy all equations. On the negative side the absence of any double pass is conclusive. These are two different uses of a test. Recomputing the level-two coordinates on both actual compiled words gives equality. The replay includes all thirty trial children along $x^*$ and two further inputs, for a total of $2^{24}$ assignment and Q trials. Recompilation has even put the two one-bit queries into one report, though their original reports were distinct.
+
+\subsection{What survives along a witness}\label{d:sec:conclusion}
+Read the counts six and three along the journey. Fix the original pair in Case IV before translating it into Q. Agreement through two public levels on that pair supplies a starting point. If the positive witness changes at each subsequent level, several double passes can still have no common solution. This is why the first loom starts only once.
+
+Given the original truth split, choose a joint lift. Its public centre lies in $H$ at every finite time, and the same witness supports the eight tests throughout any prescribed finite segment. Equal-length operations record the reverse comparison. Dynamic context keeps earlier answers binding. The original program still starts with only the public projection. If the comparison clock misses a live root, Theorem~\ref{d:thm:comparison-h} produces opposite losses at equal depth. To cross the first separating level the pair must be renewed in \eqref{d:eq:q-renew}. Could a move in a second direction supply that renewal?
+
+\section{A second direction orthogonal to the observations}\label{sec:loom-axes}
+
+We can now carry a witness along a path. Could replacing it by another legal witness supply a second direction? Test this on two solutions \(w,w'\) of the same query \(q\). For every fixed menu \(S\) of candidate programs,
+\[
+ R(q,w)(1-\mathbf1_{E_S}(q))
+   =R(q,w')(1-\mathbf1_{E_S}(q)).
+\]
+The two records may have opposite page bits and still give the same increment in verified success. Some freedom to change the solution lies exactly in the null space of the quantity being measured. To find a useful orthogonal direction, hold the observation fixed and ask which remaining differences can change the original answer.
+
+\section{The second loom and the freedom to change representatives}\label{d:ch:observation}
+
+The first loom advances a prefix while carrying one witness. The second changes which finite records represent an observation fibre. Its opponent may inspect all earlier public responses and then refine the joint report. A replacement has to answer the old tests as well as the new ones. It must retain a difference in the original extension truth, not just a choice of two different encodings.
+
+We prove two crossings. Every finite repertoire of verified repairs can be charged to the observer. Conversely, a sufficiently quick construction of a signed obstruction can itself be replayed by an observer. For the particular triangular clock of Chapter~\ref{d:ch:transfer} the second assertion gives a machine-time inequality. We also obtain two exact orthogonality laws: a rectangular identity using sampled verification times, and an orthogonal family made of compulsory next bits. Neither is a general assertion that the two averaging operations commute.
+
+\section{What is lost when a report is refined}\label{d:sec:obs-energy}
+
+Let $B$ be a finite board of $N$ distinct public queries, $T=\mathbf 1_L|_B$, and $r$ their report. Let $M$ have one indicator column for each occupied value of the \emph{whole} report. A decoder is an arbitrary table on these values. It need not be linear in any individual probe. With $D=M^\top M$ and $P=MD^{-1}M^\top$ we have
+\begin{equation}\label{d:eq:obs-dual}
+ \mathbb R^N=\operatorname{im} M\oplus^{\perp}\ker M^\top,\qquad
+ \operatorname{rank}M+\dim\ker M^\top=N.
+\end{equation}
+The diagonal of $D$ lists the class sizes. The operator $P$ takes the mean on each class. Thus the second summand is exactly the space of signed changes with zero total in each class. It contains many directions that alter no truth value.
+
+\begin{proposition}[The part of freedom that answers the question]\label{d:prop:obs-energy}
+Put $z=(I-P)T$ and $E=\|z\|_2^2$. For each class $C$ let $a_C,b_C$ count its live and dead rows. Then
+\begin{equation}\label{d:eq:obs-energy}
+ E=\sum_C\frac{a_C b_C}{a_C+b_C},\qquad
+ \min_{M^\top\lambda=0,\ T^\top\lambda=1}\|\lambda\|_2^2=\frac1E
+\end{equation}
+when $E>0$, with unique minimizer $z/E$. At zero the constraints are infeasible. Existence over the reals, existence over the integers and existence of a pair difference $e_x-e_y$ are equivalent. The integer certificate need not minimize the real norm.
+\end{proposition}
+\begin{proof}
+On $C$ subtract $a_C/(a_C+b_C)$ from each truth bit and sum the squares. On the kernel $T^\top\lambda=z^\top\lambda$, so the norm assertion follows by Cauchy--Schwarz. Positive energy is equivalent to some class containing both signs; take one live and one dead member of that class. Conversely, if there is no such pair, the entire truth column is an observable table.
+\end{proof}
+
+For $E>0$ the kernel modulo its intersection with $T^\perp$ has dimension one, regardless of the number of mixed cells. The normalized witnesses form an affine space, not another linear summand. Dimension, the number of possible disjoint pairs, the least norm, and the work to reach a replacement are different measures.
+
+\begin{proposition}[Exact refinement and replacement costs]\label{d:prop:obs-replacement}
+Let $r'$ refine $r$ on the same board, with projection $P'$ and energy $E'$. Write $p_C$ for a class mean. Then
+\begin{equation}\label{d:eq:obs-drop}
+ E-E'=\|(P'-P)T\|_2^2=\sum_{C'\subseteq C}|C'|(p_{C'}-p_C)^2,
+\end{equation}
+where every child is counted once under its parent. If $E'>0$, the squared distance between the respective minimum-norm certificates is $1/E'-1/E$.
+\end{proposition}
+\begin{proof}
+The old observable space is a subspace of the new one. Thus $z=z'+(P'-P)T$ is an orthogonal sum. In particular $\langle z,z'\rangle=E'$, which gives the distance formula. The middle term is constant on each child and equals the difference of the means there.
+\end{proof}
+
+Even the energies of two newly added tests need not be additive. On the four binary pairs with XOR truth, one coordinate alone changes no mean; both together reveal the entire answer. On the same rows with first-coordinate truth, adding that coordinate twice gives no second gain. Hence neither a fixed sign of the interaction nor a price per new bit follows from dimension counting.
+
+\subsection{Changes made on the solution side}
+
+Suppose physical records above row $q$ are indexed by a finite nonempty set $W_q$. To include dead rows one may use a null record there. Let $B_0$ copy a public column to every corresponding record, and let $D_0$ weight each copy by $1/|W_q|$. Then $B_0^\top D_0 B_0=I$. In this inner product the invisible space for $B_0M$ splits orthogonally into
+\[
+ \ker(B_0^\top D_0)\quad\hbox{and}\quad B_0\ker M^\top.
+\]
+Indeed subtract $B_0B_0^\top D_0$ times the vector. The first part consists of redistributions within a row and pairs to zero with $B_0T$. The second carries all the truth information. A different number of acceptable witnesses must not reweight the public rows silently. If a new observation reads a private record rather than the public row, its matrix has changed and the asserted splitting need not hold.
+
+\section{A direction is not yet a legal move}\label{d:sec:obs-moves}
+
+For an actual pair family $\mathcal D$ retain all compatibility conditions, for example one formula, equal prefix lengths and the negative Q certificate of Section~\ref{d:sub:q-base}. The kernel test alone gives a pair without such extra restrictions. Define $S(r)$ to consist of the pairs in $\mathcal D$ agreeing on $r$. A reweaving protocol specifies a directed graph of intermediate records, a cost for each edit and which states may be submitted. After a new observation the minimum work from a pair $a$ is its directed distance to $S(r')$, infinity if there is no path. Allowing an arbitrary restart is a different protocol. In particular a nonempty affine slice in \eqref{d:eq:obs-energy} does not by itself put a new certificate in the reachable component.
+
+On the actual 21-variable board of \eqref{d:eq:q-rows}, fix the two format zeros and run through all $2^{14}$ choices of target and pins. There are 1,080 live rows. All 1,026 level-two coordinates are retained. The next columns in this experiment are specified ternary probes, not complete resolutions numbered 36 through 40. The counts are exact.
+\[
+\begin{array}{c|rrrrr}
+ \text{ternary columns}&36&37&38&39&40\\ \hline
+ \operatorname{rank}M&16234&16316&16335&16337&16361\\
+ \dim\ker M^\top&150&68&49&47&23\\
+ \text{mixed cells}&7&3&2&1&0\\
+ E&7/2&3/2&1&1/2&0
+\end{array}
+\]
+Each mixed cell at these stages is a pair. The three squared distances in Proposition~\ref{d:prop:obs-replacement} before extinction are $8/21,1/3,1$. At the end 23 invisible dimensions remain, all silent on truth. Adding either one of two verified attempts to the original 36 columns increases the rank by one and hits 81 live queries. One attempt leaves the energy at $7/2$, the other reduces it to 3. Seven particular attempts suffice to remove every mixed cell but their union misses 513 live queries. Decoding a truth table on this sample and returning a verified witness on every live row are not the same obligation.
+
+For the moving experiment the positive row must remain live. The negative row must remain refuted by the same two directions $101110,000001$ on a common candidate. These directions refute 6,400 of the dead rows, including all seven negative endpoints. One beat changes one endpoint by at most two public bits. Only submitted pairs must agree on the cumulative report. With the row numbering of the supplement the following is a shortest route for each of the three prescribed changes of endpoints:
+\[
+ (60,928)\longrightarrow(1228,1253)\longrightarrow(6240,6624)
+ \longrightarrow(14340,16260).
+\]
+Each arrow costs seven beats. If one may skip intermediate targets, the last pair can be reached directly in nine. With one-bit edits the starting positive component cannot reach any of the three remaining pairs after probe 37, however long it runs. In the two-bit game let the observer choose any unused separating column among the four after seeing the current pair. With a fresh allowance of $b$ beats per response the numbers of guaranteed successful replacements are $0,1,2$ for $b\le4$, $5\le b\le6$, $b\ge7$, respectively. These are edit distances and game values on a finite graph. Computing the graph is not included in an edit beat.
+
+\section{Exhausting the board or exhausting the observations}\label{d:sec:obs-escape}
+
+Let $Q$ denote the countable public query set and $X$ the Stone space of all its polynomial-time tests. On standard queries choose increasing finite boards $B_n$ exhausting $Q$. The reports $r_k$ refine one another and absorb every P bit. They may be the complete signatures or an exhaustion by clocked tests. For a clopen window $V\subseteq X$ put
+\begin{equation}\label{d:eq:obs-flag}
+ d_V(n,k)=\mathbf 1\{\text{a mixed }r_k\text{ cell occurs on }B_n\cap i^{-1}V\}.
+\end{equation}
+Equivalently one may ask for the two equations in \eqref{d:eq:obs-energy} on the displayed board. Write $\Gamma=\overline{i(L)}\cap\overline{i(L^c)}$. In the next statement the row universe on the two sides is unrestricted within $V$.
+
+\begin{theorem}[The observation commutator]\label{d:thm:obs-break}
+Both iterated limits exist and
+\begin{equation}\label{d:eq:obs-break}
+ \lim_{k\to\infty}\lim_{n\to\infty} d_V(n,k)
+ -\lim_{n\to\infty}\lim_{k\to\infty}d_V(n,k)
+ =\mathbf 1\{V\cap\Gamma\ne\varnothing\}.
+\end{equation}
+If admissible pairs are prescribed, replace the flag by the existence of an admissible equal-report pair with both endpoints on the board. The right side then tests diagonal contact of the closure of those very pairs in $V\times V$.
+\end{theorem}
+\begin{proof}
+At fixed board size a finite list of singleton tests isolates the rows. It is absorbed at some common resolution, so the second iterated limit is zero. For fixed $k$ the inner board limit on the left is one precisely if an actual pair exists at that resolution. The outer sequence is decreasing. If all its entries are one, compactness of the nested equal-report conditions in the joint closure gives diagonal contact. Conversely a diagonal point in the indicated clopen window supports every finite request. Without compatibility restrictions the closure of the product of the two signed row sets is the product of their closures.
+\end{proof}
+
+Compare Proposition~\ref{d:prop:follow}. Its local time test sees $H$; the observation test sees $\Gamma$. We have $\Gamma\subseteq H$, not an identity at each point. Globally, for the unrestricted prefix problem the nonzero commutator, the time defect somewhere in Theorem~\ref{d:thm:time-break}, and unbounded emission in Theorem~\ref{d:thm:h-stream} are equivalent. This uses prefix search, not an exchange of two arbitrary local clauses. The same conclusion for the extracted family uses Proposition~\ref{d:prop:q-lift}. Theorem~\ref{d:thm:q-controlled} supplies an unconditional comparison for the specified smaller observation algebra only.
+
+\subsection{What survives in the limit}
+
+No nonzero absolutely summable coefficient vector on standard queries annihilates every P test: test each singleton. With contact, normalize the finite responses as pair differences of total variation two and take a common ultrafilter limit. This gives a bounded functional $\Lambda$ on $\ell^\infty(Q)$ with
+\[
+ \|\Lambda\|=2,\qquad \Lambda(C(X)|_Q)=0,\qquad \Lambda(T)=1.
+\]
+Continuous functions on $X$ are uniformly approximable by finite report functions, by a finite clopen cover. The norm is at most two and testing $2T-1$ gives equality. Conversely such a functional forbids a P truth bit. In fact $\operatorname{dist}_\infty(T,C(X)|_Q)=1/2$ under contact: apply $\Lambda$ for the lower bound and take the constant $1/2$ for the upper bound. In the absence of contact the compact sets of the two signs can be clopen separated, so the distance is zero. Thus the infinite analogue is an annihilator in a dual space, not a positive dimension left in a fixed Euclidean kernel.
+
+\subsection{Old commitments and new representatives}
+
+If a constructor has already committed to a clopen cell $V$, unrestricted renewal with all future commitments in it is possible exactly when the right side of \eqref{d:eq:obs-break} is one. At such a point answer every further finite challenge by its joint profile, and replace the two real representatives inside the resulting smaller cell. Conversely an exhaustive sequence of compatible replies gives contact by compactness. One can forbid any finite set of old rows in a new submission, since a singleton cannot support both signs. With graph restrictions the strategy must additionally reach every submitted pair; an arbitrary finite sequence of legal replies need not belong to one infinite play on a graph with infinite branching.
+
+Define $s(a)$ as the first resolution separating pair $a$, and $b(a)$ as a proper carrier cost, so its finite sublevel sets are finite. Put $m(k)=\min\{b(a):s(a)>k\}$, with value infinity if empty. Then
+\[
+ m(k)>n\quad\Longleftrightarrow\quad \max_{b(a)\le n}s(a)\le k,
+\]
+with empty maximum zero. Under contact $m(k)$ is finite for each $k$ but tends to infinity. A choice of one moving size $n(k)$ can therefore show either limit. No plot of just one such diagonal decides \eqref{d:eq:obs-break}.
+
+\section{A replay clock against the constructor}\label{d:sec:obs-print}
+
+The preceding argument forces a change of carrier, not a lower bound on machine time. For this section only use the actual triangular inventory of Section~\ref{d:sec:triangle-types}, including every positive exponent through $k$. Append-only observation schedules with arbitrary delays have no such numerical rate.
+
+\begin{lemma}[Stationary acceptance cannot be early]\label{d:lem:obs-late}
+Give a deterministic single-tape machine a distinguished, permanent acceptance state at the origin. Assume its local cell alphabet $Q_0$ satisfies $|Q_0|+|Q_0|^2\le k$. If $x,y$ have identical $\sigma_k$, the machine never displays acceptance on $y$, and it accepts $x$ at step $t$, then $t>(|x|+2)^k$.
+\end{lemma}
+\begin{proof}
+Use the local rule of Lemma~\ref{d:lem:triangle} with exponent $k$. At its own radius the center for $y$ cannot display acceptance, even if the machine is still running there. At its own radius the center for $x$ would display it if the bound failed. This contradicts equality of the corresponding joint coordinate. The lengths need not agree.
+\end{proof}
+
+\begin{theorem}[Time paid to print an invisible change]\label{d:thm:obs-print}
+Fix a deterministic generator $G$. On input $k$ suppose it halts after $t$ steps with an explicit finite list of packed words and integer weights. Sum the weights on repeated words. Suppose the resulting vector is nonzero and has zero sum in every complete $\sigma_k$ class. Write $N$ for the largest length with nonzero weight. There exist constants $c,a$ depending only on the generator and coding such that for every sufficiently large such $k$,
+\begin{equation}\label{d:eq:obs-print}
+ c\big(t+N+\log_2(k+2)+1\big)^a>(N+2)^k.
+\end{equation}
+This conclusion does not require a truth label or even the normalization $\lambda^\top T=1$.
+\end{theorem}
+\begin{proof}
+Choose a longest nonzero row $x$ and its coefficient sign. Its joint cell contains a row $y$ with the opposite sign. A replay machine keeps its input, writes $k$ in binary on an auxiliary track, runs $G(k)$ and totals the coefficients on occurrences of that input. It returns to the origin and accepts permanently only if the final sign is the chosen one. There are two possible sign conventions, both available in the inventory. Their acceptance symbols occur at no other time.
+
+A chain of $O_G(1+\log(k+2))$ control states writes the parameter. The tape alphabet is fixed; including head states, the number of cell types is $O_G(1+\log(k+2))$. The corresponding triangular alphabet therefore fits at level $k$ eventually. Single-tape simulation, the explicit scan and integer summation, and the return to the origin have a joint polynomial bound as on the left of \eqref{d:eq:obs-print}. Apply Lemma~\ref{d:lem:obs-late} on $x$. It is unnecessary that the replay finish on the shorter row by its radius.
+\end{proof}
+
+In particular no one fixed generator produces such explicit changes in time polynomial in the output word length at unbounded complete levels. A fixed stream emitting only live queries also pays $(N+2)^{\Omega(k)}$ time before it first emits a positive endpoint of length $N$ in a level-$k$ opposite pair: a recognizer can simulate the stream until that endpoint appears. A generator with uncontrolled new advice at each level, a symbolic recipe with an unpaid expansion, or cancellation on marginal tests only is not covered.
+
+There is a second size consequence. If $b$ different variables actually occur beyond the pinned prefix, a fixed machine can try their $2^b$ assignments, spending at most $(N+2)^c$ per assignment for some constant $c$. It can use repeated scans on one tape, treating unused variables as zero. On every live endpoint of a genuine mixed class this gives $b>(k-c)\log_2(N+2)$ at high levels. With the unary variable numbers of the present encoding their occurrences alone cost at least $\sum_{j<b}2j$ bits. This implies $N=\Omega(k^2\log^2 k)$ there. Neither estimate constructs an endpoint or bounds all algorithms for SAT from below. The hypothesis is checked on a particular successful reweaving.
+
+\section{Joint windows for the two looms}\label{d:sec:obs-strips}
+
+Write $A_b(F,p)=(F,pb)$ for appending a finite word. In this and the next section $H_n$ denotes the indicator of a cumulative verified hit by stage $n$, starting at $H_0=0$. Each $H_n$ is in P, $H_n\le T$, and $H_n$ increases pointwise to $T$ on standard queries. Cofinal menus have these properties by individual hardwiring. The stage number, the number of prefix bits appended, and the machine steps of the preceding section are three separate clocks.
+
+\begin{theorem}[A single tape against changing observations]\label{d:thm:obs-strips}
+Suppose a family $\mathcal D$ of actual live--dead pairs has joint diagonal contact for all P tests. Fix one coupling giving that contact and any legal witness lift over its positive marginal. There is one tape $s$ with the following property. At every round one may prescribe a finite horizon, any finite list of P observations of the public histories, a finite collection of verified attempts, and any finite set of forbidden old rows. One can submit a fresh pair from $\mathcal D$ and one legal positive word serving the entire horizon. At each step both rows append the corresponding bit of $s$; their extension truths remain opposite, all requested readings agree, and all the old attempts miss the positive row. The same holds after adding any finite number of earlier commitments to the joint limit profiles.
+\end{theorem}
+\begin{proof}
+Take an ultrafilter on the actual pairs and denote its marginals by $u,v$. Choose the witness lift $h$ over $u$. Proposition~\ref{d:prop:follow} does not by itself prescribe a witness. Here we use Theorem~\ref{d:thm:orbit}: the tape of $h$ is fixed before the horizon. Each finite trajectory is an FP transformation of its starting word when the appended bits are fixed. Pull all history readings back to the root. For each verified attempt, the corresponding success bit on the dead side is zero, so its pullback is zero at $u$. Any old row can be tested by its singleton; the two sides cannot both equal that row because their truths are opposite.
+
+Intersect the positive conditions with the set of records whose witness carries the largest requested block. Its projection belongs to $u$. Pull this set back to the pair ultrafilter, intersect with the joint and negative conditions, and choose a real pair. Over its positive endpoint choose a supporting record from the original intersection. This preserves any same-formula and equal-depth conditions with which the family started. All simultaneous intersections used for a submission are finite.
+\end{proof}
+
+This is how the reverse operation of Section~\ref{d:sec:reverse-info} enters the observation loom. The attempt may change its mind after reading a history. Its acceptance is still one external test of the history. On the selected positive record the eight-beat mark is therefore one, from every initial state. The witness is supplied to the meter after the attempt has returned. It is not a new input to the attempt. Conversely the constructor's own activity is exposed to a time-limited replay by Theorem~\ref{d:thm:obs-print}.
+
+\subsection{Two variants of the Q compilation}
+
+The test directions $100110,011101$ in Section~\ref{d:sub:q-universal} can be kept fixed. To follow the original tape literally, place the $m$ assignment wires after the fixed-width code of $p$, but in cyclic order starting at offset $|p|$. Decode the length and restore the ordering by a polynomial-size multiplexer inside the verifier. Call the formula $G_F$ and the code $c_m(p)$. For $|b|\le m-|p|$,
+\[
+ \operatorname{Live}(G_F,c_m(p)b)=\operatorname{Live}(F,pb).
+\]
+Rotate a legal original assignment to prove one direction; unrotate any accepted word for the other. All gate values are constrained by equivalences. The Q target is computed from the verification of that assignment, not given to the observer. The same rotated assignment serves the whole positive segment. Use a recognizable layout recording $m$ so the current prefix length minus the code width measures elapsed time. This is a new compilation; appending a bit to the padded code of the old compilation did not have this property.
+
+For a different experiment put two consecutive $m$-bit words $y,v$ after the public code and check the assignment $z=y\oplus v$. For a fixed valid $z$ and a fixed small Q witness, revealing $t$ bits of $y$ leaves exactly $2^{m-t}$ such pairs of words. A change of the unrevealed suffix of $y$ can be compensated on $v$. The full finite tree of offered prefixes is now viable on the positive side, with one original $z$ but different compiled witnesses on incompatible branches. The dead side stays dead. This freedom was introduced by a reversible redundancy. It is not a lower bound on the original solver. In both variants a target observation is pulled back before refining the source; we do not assume preservation at the same numerical level.
+
+\section{An orthogonal array across clocks}\label{d:sec:obs-plate}
+
+There is a distinction between being invisible to the current report and being orthogonal to an entire future clock. Future success bits must eventually separate the two members of a standard pair. We use that fact to construct the columns, rather than ask for invisibility forever on the same two rows.
+
+\begin{theorem}[Sampled rectangular pairing]\label{d:thm:obs-plate}
+Under the contact hypothesis of Theorem~\ref{d:thm:obs-strips}, prescribe any positive finite lengths $m_i$, indexed by $i\ge1$, and any increasing exhaustion of the public tests. There are standard segments of lengths $m_i$, using the same tape, and cutoffs $0=n_0<n_1<\cdots$. Write $q^+_{it},q^-_{it}$ for the two queries at time $0\le t<m_i$ in segment $i$. The difference $\lambda_{it}=e_{q^+_{it}}-e_{q^-_{it}}$ annihilates every decoder of the current joint report and reads true difference one. There are disjoint P columns $F_{ja}$ satisfying
+\begin{equation}\label{d:eq:obs-plate}
+ \langle\lambda_{it},F_{ja}\rangle=\mathbf 1_{i=j}\mathbf 1_{t=a}.
+\end{equation}
+One may exclude all earlier rows and require any prescribed finite waiting gap before each next cutoff. Conversely the existence of such admissible segments with the stated report agreements implies contact, already at time zero.
+\end{theorem}
+\begin{proof}
+At round $i$ include $H_{n_{i-1}}$ at every step in the joint challenge. Obtain a segment missing it everywhere by Theorem~\ref{d:thm:obs-strips}. Only then select $n_i$ late enough to cover its finitely many positive rows. Put $G_i=H_{n_i}-H_{n_{i-1}}$. On the selected positive rows $G_j$ has value $\mathbf 1_{i=j}$; on all their negative partners it vanishes. Let $r_j$ be the starting positive prefix length in segment $j$ modulo $m_j$. Use
+\begin{equation}\label{d:eq:obs-pixel}
+ F_{ja}(F,p)=G_j(F,p)\,\mathbf 1_{|p|\equiv r_j+a\pmod{m_j}}.
+\end{equation}
+Successive prefix lengths occupy each residue exactly once in the segment. This proves \eqref{d:eq:obs-plate}. Exact length in place of a residue gives the same pairing but not the partition of the whole band. Every column is one fixed polynomial-time bit, with no claim of a uniform polynomial for varying indices. For the converse the time-zero pairs agree on every prescribed finite report eventually. Use their joint closure.
+\end{proof}
+
+Equal strip lengths give a Kronecker identity. The two families are biorthogonal, not mutually perpendicular. The rows on disjoint supports are orthogonal among themselves, as are the columns on any finite evaluation domain. Sampling groups first hits into bands. It does not force the unsampled hit times to agree. One can put even and odd prefix lengths in separate guarded attempts, admitting one guard at a time. Off the guard return a fixed default such as the all-zero word of the required length. Its success bit is itself a fixed P test. Include it in the requests, so it fails on all selected rows. Adjacent positive steps must then have different first hit times even though coverage is cofinal.
+
+The segments can even be chosen before a particular clock is specified if subsequent thinning is allowed. Take growing windows exhausting the countable public observations. For any later fixed cutoff and any required finite length, all sufficiently late windows miss that cutoff through that length. Their negative sides never hit. Alternately thin the windows and choose new cutoffs as in the proof. The argument works eventually for each of countably many prescribed clocks, by treating the first $i$ of them at stage $i$.
+
+\subsection{A temporal basis fixed in advance}
+
+Take each $m_i$ to be a power of two. Define $\chi_a(F,p)$ by multiplying $-1$ for each position where the binary expansions of $a$ and $|p|$ both have a one. This infinite list of P characters is fixed without knowing the root lengths. With
+\[
+ \mu_{ia}=\frac1{m_i}\sum_{t<m_i}\chi_a(q^+_{it})\lambda_{it},
+ \qquad W_{jb}=G_j\chi_b,
+\]
+we have $\mu_{ia}(W_{jb})=\mathbf 1_{i=j}\mathbf 1_{a=b}$ for $a<m_i,b<m_j$. Different bands do not interact. Within a band the low bits run through a full binary cube, so summing a nontrivial character gives zero. A change of initial phase merely permutes the rows. Only the constant mode reads $T$ as one; the other modes measure changes within the history. One cannot count all modes as independent truth obligations for a single bit.
+
+\subsection{A finite crossed replay}
+
+For K15 use a separate four-attempt clock on the compiled formula of Section~\ref{d:sec:K-nine}. For $i=0,1,2,3$ take the six-bit list $[i,i+28)$ followed by $32,40,41,42$ on the positive side and $33,40,41,42$ on the negative side. These are eight extra batches, not the marked deletions. Only the positive side has the unique source prefix numbered 32; it is in slot 28, written $11100$. Append $\epsilon,1,11,111$ on both sides. Each strip has identical level-two trajectories across the pair. Hardwire one verified full positive assignment per band. The residue pairing and the rational Walsh pairing both give $I_{16}$. The first pair at times zero and one also realizes the noncommuting example of Section~\ref{d:sec:obs-limits}. Neither these additional attempts nor the later first-receipt clock are counted as old misses on the other experiment.
+
+\subsection{What survives an infinite sum}
+
+Use the residue version \eqref{d:eq:obs-pixel} and let $I$ be the set of index pairs. On bounded standard functions set $Dg=(\lambda_{it}g)_{it}$ and $Ja=\sum_{it}a_{it}F_{it}$. Disjointness makes the sum pointwise meaningful. We have $DJ=I$ as an operator identity, $\|D\|=2$ and $\|J\|=1$. Uniform approximation by finite reports gives $D(C(X)|_Q)\subseteq c_0(I)$, because a finite report is killed in all later strips and each earlier strip is finite. Conversely $Jc_0(I)\subseteq C(X)|_Q$ by uniform approximation by finite sums. Thus the induced maps satisfy
+\[
+ \ell^\infty(I)/c_0(I)\quad \underset{D}{\overset{J}{\rightleftarrows}}\quad
+ \ell^\infty(Q)/(C(X)|_Q),\qquad DJ=\mathrm{id}.
+\]
+The all-ones sequence represents the original truth under $J$: on standard inputs the sum telescopes to $T$. The sum of the individual clopen extensions is one on $U$ of \eqref{d:eq:h-core} and zero off it for a cofinal clock. That sum is not a continuous extension of $T$ when contact exists. The difference is not in any single column.
+
+\section{One depth bearing every forced label}\label{d:sec:obs-first}
+
+Can time be intrinsic to the answer, rather than read off an external sampling index? We amplify the first-loss argument of Theorem~\ref{d:thm:equal-loss}. The new experiment uses deletion from a batch rather than a binary comparison. It does not reuse the old run as if its batches had already been generated.
+
+Fix $h\ge1$ and let $m_*=2^h$. Index the slots by the words $b\in\{0,1\}^h$. An ordered batch contains $m_*$ distinct prefixes of the same depth extending the current root. Make a single formula for this root and this $h$. Its first block encodes the batch at fixed width. This is followed by $h$ choice bits $Y$, a private assignment and deterministic auxiliary wires. The circuit checks the format, the original verifier and that the assignment extends the indicated prefix. It can check each of the $m_*$ possibilities conditionally on the specified $Y$. Use gate equivalences, fixed padding and the original convention for the private assignment. If exactly one slot is live, every accepted record exposes its index. It need not have a unique assignment.
+
+\subsection{The pre-action report}
+
+Choose the joint report before running the deletion experiment. It may include any fixed finite list of P tests of the root and public batch. Include all desired tests of the compiled prefix followed by each hypothetical word of at most $h$ bits, not just the path eventually taken. Joint P tests of whole public histories can be included by evaluating every hypothetical path. Actual verified success bits can be included at the same time. The report does not see the private assignment or the not-yet-chosen deletion. For fixed $h$ and fixed observation request, it has a fixed finite alphabet and is evaluable in polynomial time. The number of tests is not bounded uniformly as the requests vary.
+
+At each original depth expand and sort the distinct children of the previous retained list. For every table from reports to slots take a fresh copy of this same list. Repeatedly take the first $m_*$ remaining prefixes and delete the slot named by the table on their report. Stop when fewer than $m_*$ remain. The new frontier is the union of all these final lists. At the cap check the actual words. Count every verified return, including a fallback. The width after taking the union is at most $(m_*-1)m_*^a$ if the alphabet has size at most $a$. This is a constant for this algorithm. For variable-length witnesses one must check already accepted prefixes before expanding them.
+
+\begin{theorem}[A complete set of losses at one depth]\label{d:thm:obs-first}
+If the experiment fails on a live root, one depth and one pre-action report occur with every possible sole live slot. All the batches are actually used, and every indicated deletion removes the last live prefix of its table's copy. At fixed $h$, exhausting the P tests makes these experiments cofinal in verified success.
+\end{theorem}
+\begin{proof}
+Take the first depth at which the new union has no live prefix. The expanded list had one. For each table mark the deletion that first leaves its copy entirely dead. Its deleted slot was the only live one in that batch and no outside prefix in that copy was live. If every report omitted some slot among the marked deletions, choose a missing slot at each report, arbitrarily on unused reports. The resulting table could not have made its own marked deletion. Thus a single report bears all the labels. The earlier deletion histories need not be the same.
+
+For any fixed FP answer $f(q)$ include the $m_*$ bits testing whether each slot is its prefix. At most one is marked. A table can always delete an unmarked slot. At every depth the marked path, if legal, is generated and survives in that table's copy. It therefore survives in the union. A finite list of programs is covered once the required marks are all present. No actual solution test of an unfinished slot has been used in choosing the deletion.
+\end{proof}
+
+The theorem is a conditional statement about a real failure. If $H\ne\varnothing$, every one of these FP experiments misses some live input. Even the positive root may be requested in a prescribed neighborhood of a point of $H$, since a fixed verified attempt has a clopen zero there. Conversely marks of all FP attempts eventually preclude a failure if a correct selector exists. In particular one can protect any finite list before asking for the loss, without putting the index of a challenge on the solver's input.
+
+\section{Orthogonality from actual compulsory bits}\label{d:sec:obs-reveal}
+
+Choose one marked batch $a_b$ for each label $b$ in Theorem~\ref{d:thm:obs-first}. There are $m_*$ rows. Write $c_b$ for the public prefix encoding of $a_b$. At time $j$, starting with $j=0$, use the current prefix $c_b b_{<j}$ and ask the original extension question on appending a trial one. Append the true bit only after this question. Thus
+\begin{equation}\label{d:eq:obs-real}
+ T_j(b)=\operatorname{Live}(G,c_b b_{<j}1)=b_j,
+ \qquad S_j(b)=2b_j-1.
+\end{equation}
+Choose one legal completion per row and keep it throughout. The completion need not be unique; the compulsory bits are the same for every such choice.
+
+\begin{theorem}[A forced orthogonal weave]\label{d:thm:obs-reveal}
+Let $M_j$ be the matrix of the requested joint history reports through this trial, including the previously released bits but not the answer to this trial. Then
+\begin{equation}\label{d:eq:obs-walsh}
+ M_j^\top S_j=0,\qquad S^\top S=m_* I_h,\qquad
+ (2/m_*) S^\top T=I_h.
+\end{equation}
+In particular $2S_j/m_*$ is the minimum-norm normalized invisible direction at time $j$. The energy for this column is $m_*/4$, independently of $j$.
+\end{theorem}
+\begin{proof}
+For a common released prefix all earlier queries and the present trial use the same hypothetical suffixes in the pre-action report. Thus their observations agree. In every such class, switching bit $j$ pairs rows with opposite compulsory answers. This cancels every decoder of the joint report and leaves mean $1/2$. Distinct bit columns have each of the four patterns equally often. Their centered signs are therefore orthogonal, with the stated norms. Each sign has zero sum, so $T=(S+\mathbf 1)/2$ entrywise gives the third identity. The minimum-norm claim follows from Proposition~\ref{d:prop:obs-energy}.
+\end{proof}
+
+This is a genuine exchange of visible information and remaining freedom. At time $j$ the released bits distinguish $2^j$ classes; on the selected rows there are no more requested distinctions. The remaining dimension is $m_*-2^j$. After the bit is disclosed its own sign is observable. Its replacement for the next trial lies in the smaller kernel, and has exactly the old energy. At the end all freedom is gone. The truth being tested has advanced: the statement is not that a fixed column retains its energy under a revelation of that very column.
+
+For each proper node $p$ of the binary tree define the column $H_p=\mathbf 1_{p1\preceq b}-\mathbf 1_{p0\preceq b}$. Distinct nodes have disjoint supports or one column is constant on the support of the other. Thus the columns are orthogonal with squared norms $2^{h-|p|}$. There are $m_*-1$ of them, an entire basis of the zero-sum subspace. At time $j$ the columns with $|p|\ge j$ span the invisible directions. Summing those with $|p|=j$ gives $S_j$; their dimensions cannot be charged twice. With the inverse multiplicity weights of Section~\ref{d:sec:obs-energy} the same calculation works on all legal records, not only one preferred representative per row.
+
+\section{K15\quad Five compulsory bits from one depth}\label{d:sec:K-nine}
+
+The depth-two loss on the original formula and the following batch loss are different experiments on one source. Use the original sixty clauses on the fifteen marking bits. A batch has 32 slots, a public field $U$ with 960 bit permissions followed by 32 zero bits, five choice bits $Y$, the fifteen-bit marking $W$ and 128 deterministic gate outputs. The two permission entries for position $j$ of a slot specify whether zero and one are allowed. On a listed prefix they allow just the specified bit, and afterwards both. The public encoder forms only well-formed batches. The formula checks the indicated slot, the marking and the gate equivalences. With 106 alignment tautologies it has 1,140 used variables and 1,510 clauses.
+
+Precommit to the report made of the full level-two signatures after all 63 hypothetical words of lengths zero through five, and one early attempt which submits the zero marking. The packed parent length $N$ satisfies $N+2=7544\cdot2048$. For suffix length $s\le5$ and either exponent $d=1,2$, write $R=(N+s+2)^d$. Its low eleven bits give $a=s^d\le25$. For a changing permission position $i=N-j$ with $32\le j\le991$, the low eleven bits of $R+i$ give $2048+a-2-j>2a$. It cannot be a submask of $2R$. Thus the changing field is invisible to the XOR tests. The other operation tables are checked with their actual seeds. A fixed hypothetical word gives one report across batches; different hypothetical words need not have equal reports.
+
+There are 1,088 batch visits and 1,026 distinct batches. At depth five the union retains all 32 prefixes. At depth six the 64 children leave a union of 62, none live. The true six-bit prefix is $100000$, numbered 32. For the constant table deleting slot $t$, the last live deletion takes place at step $33-t$ on the ordered batch
+\[
+ [0,t)\ \cup\ [32,64-t),\qquad 0\le t<32.
+\]
+These are six-bit numbers in increasing order. Slot $t$ is compulsory, as is its original marking $x^*$; they are not inferred from a choice of representative. Actual trial-one bits give $S^\top S=32I_5$ and $S^\top T=16I_5$. Before the five disclosures the numbers of history classes are $1,2,4,8,16$ and the invisible dimensions are $31,30,28,24,16$. Each step has energy eight. The 31 tree contrasts are mutually orthogonal.
+
+For a control, place the verified hit of the fixed slot-zero attempt in the last padding bit of $U$. Each length-two continuation now changes 32 signature coordinates when this bit changes. Delete slot one on a hit and slot zero otherwise. The resulting run preserves the true word through depth fifteen. This is an actual added observation, not part of the original report. In particular the example supplies no all-level loss.
+
+\section{Time as the opponent of observation}\label{d:sec:obs-time}
+
+Consider a row of Theorem~\ref{d:thm:obs-reveal}, initially hidden among the $2^h$ forced words. A predictor may use the current report, all previous released bits, and all its previous computations. It makes one prediction, is then told the actual bit, and may revise its rule for the next round. It cannot inspect an unrequested raw representative. On the selected rows its $j$th prediction is some function $g_j(b_{<j})$.
+
+\begin{proposition}[Errors can be prescribed before the play]\label{d:prop:obs-errors}
+For every deterministic causal predictor on this information the map
+\begin{equation}\label{d:eq:obs-errors}
+ b\longmapsto e,\qquad e_j=b_j\oplus g_j(b_{<j})
+\end{equation}
+is a permutation of the $h$-cube. Every error pattern occurs on exactly one selected row, including the all-error pattern. Under a uniform row, the errors are independent fair bits. For $r$ such predictors and an integer $l\ge1$, there is a single selected row causing at least $l$ errors for each, provided
+\[
+ r\sum_{a=0}^{l-1}\binom ha<2^h.
+\]
+\end{proposition}
+\begin{proof}
+Given the errors, recover the true bits one by one by the same equation. Thus the number of rows with fewer than $l$ errors for any one predictor is the indicated binomial sum. Take the union bound. The resulting row is chosen once, not replaced after the predictor commits a mistake.
+\end{proof}
+
+The protocol reveals the correct bit even after an error. It is a diagnostic of feedback, not a claim that an irreversible solver can keep extending a dead branch. A solver that has committed to a dead branch has already lost that attempt. In contrast, unlimited processing of the revealed prefix does not reduce the next conditional error in this diagnostic. If the current history is given one extra public coordinate that distinguishes the correct child, the premise on $g_j$ has to be checked again. It fails in the marked finite control above.
+
+\subsection{An infinite forced history at one exterior point}
+
+\begin{theorem}[Two axes from one sequence of actual losses]\label{d:thm:obs-limit}
+Suppose the deletion experiments can be made to fail on live roots along an exhaustion with both $h$ and the observation resolution tending to infinity. Include the stipulated hypothetical-prefix tests at each stage. One ultrafilter on stages gives a common root profile $\xi$ and a family of positive lifts indexed by every infinite binary word $b$. Over the lift indexed by $b$, every legal joint lift forces each finite prefix of $b$. At any fixed time $j$, the entire public history through the trial one depends only on $b_{<j}$. Over each such history the two possible next bits give opposite truths for that trial. The trial center belongs to $\Gamma$. The root belongs to $H$.
+\end{theorem}
+\begin{proof}
+Use the same free ultrafilter on the increasing stages for all choices. For $b$ choose at stage $i$ the actual batch whose sole live label is $b_{<h_i}$. All the root reports agree within the stage, so all limit profiles agree. Every fixed prefix is forced on all sufficiently late chosen rows, hence for every lift of their legal records. At time $j$ two words agreeing through their first $j$ bits have, stage by stage, the same hypothetical suffix for the public trial. The requested reports on these trials, including each fixed joint history test eventually, agree. If the next bits differ, the truths are opposite. In particular the two trial sequences on the corresponding stages are paired on one formula, not merely paired after passing to unrelated subsequences.
+
+At the root take any fixed FP attempt. The three outcomes failure, verified with first bit zero, verified with first bit one form a public finite test. At all sufficiently fine stages it is constant on the selected root class. The two different compulsory first bits exclude both successful outcomes. Thus no fixed success clopen contains $\xi$, which is in the live closure. This proves the assertion about $H$, without asserting $\xi\in\Gamma$.
+\end{proof}
+
+The first trial already gives a full truth split. Conversely, a full truth split excludes any correct FP selector. Each fixed deletion experiment is an FP attempt, so it must fail on some live root. Consequently the hypothesis of Theorem~\ref{d:thm:obs-limit} is equivalent to the open global condition, not an independent proof of it. A single finite failure, however, gives its complete orthogonal family unconditionally.
+
+On the binary index space put the fair product measure. This is a choice of measure on the parameter $b$, not an assertion of uniform measure on a Stone fibre. Public readings through step $j$ are cylinder functions of the past. The signs $2b_j-1$ are an infinite orthonormal sequence orthogonal at each step to all functions of those readings. The finite inverse construction in Proposition~\ref{d:prop:obs-errors} is compatible under truncation, so any causal rule, even with unbounded processing time on its given information, has one fixed lift on which it errs at every step. The order is rule first, lift second. Each finite horizon is realized by ordinary records; it is not an infinite assignment on a fixed finite formula.
+
+\subsection{A simultaneous version of the closed-futures construction}
+
+Take the subsequence of experiments with $h=2^r$. Identify a slot with the subset $J$ of $r$-bit words indicated by its $h$ bits. A fixed layout bit may select either of two readings on one common formula. In the first, put $Y$ first and pad by $r+1$ zeros. In the second, put a bit $a$, a word $t$ of length $r$, then $Y$, and check $a=Y[t]$. Both layouts use $h+r+1$ positions. In either case the selected slot must have a genuine original witness. Prepare both modes and absorb their hypothetical-prefix reports \emph{before} the experiment.
+
+In the second layout, after trying $a=1$ the set of possible next $r$ bits on the selected row is precisely $J$. This includes the empty set on a fixed negative arm. For a nonempty closed family of infinite words take $J$ at each stage to be its set of length-$r$ prefixes. For every fixed word $v$, extension by $v$ is then possible eventually exactly if its cylinder meets that family. Use the same stage ultrafilter for all families and for the empty arm. The resulting trial center supports all the specified closed futures. This joins the construction of Theorem~\ref{d:thm:futures} to one sequence of equal-depth failures. Distinct allowed futures may require distinct witnesses. The centers in the two layouts need not agree.
+
+\section{When the two operations do not commute}\label{d:sec:obs-limits}
+
+There are at least three operations for which a claim of orthogonality or commutation would be stronger than what was proved above.
+
+\subsection{Averaging across the axes}
+
+Let time cells and report cells partition a finite set with strictly positive row weights. Join a time cell to a report cell when their intersection has positive mass $m_{tr}$. Write $P_t,P_r$ for the two conditional averages. In a connected component of this bipartite incidence graph write $m$ for its total mass.
+
+\begin{proposition}[Exact criterion for commuting averages]\label{d:prop:obs-commute}
+The two averages commute if and only if, separately on every component,
+\[
+ m_{tr}=m_{t\cdot}m_{\cdot r}/m
+\]
+for every pair of cells there, including the empty intersections.
+\end{proposition}
+\begin{proof}
+The common range consists of functions constant on each component. Commuting orthogonal projections multiply to the projection onto their common range. Apply the product to the indicator of a time cell and read it on each report cell. This gives the stated identity. Conversely the identity makes either order of the averages the component average.
+\end{proof}
+
+Two distinct equal-length roots, one live and the other dead, and their two children after one common legal positive bit suffice. The four queries are distinct. Use the two times as one partition. A verified attempt hardwires the positive root and fails elsewhere on these four rows. The hit by time table is
+\[
+ \begin{pmatrix}1&2\\1&0\end{pmatrix}.
+\]
+The support is connected and the determinant is nonzero. Such averages need not commute. Including the time cell in the report makes the partitions nested and the averages commute; that is not independence.
+
+\subsection{Changing a finite report after a prefix update}
+
+For a finite report $W$ define $W^{[d]}$ to be the tuple $W\circ A_b$ over $|b|\le d$. The old tuple at depth $d+1$ determines the new one at depth $d$ after either one-bit update. An exact finite refinement with transitions at the same resolution exists if and only if all the future tuples together induce a finite partition. Indeed a finite transition system determines all its future answers, and conversely equality of all future answers is stable under every append. Finitely many coordinates suffice to separate a finite number of classes.
+
+This condition is not automatic even for a P bit. Take the parity of the exponent of two dividing $|p|+1$. Along repeated zero appends it is not ultimately periodic. For a putative period $l>0$ let $d$ be the exponent of two dividing $l$ and choose arbitrarily late $n$ with $|p|+n+1$ congruent to $2^{d+1}$ modulo $2^{d+2}$. The two exponents at $n,n+l$ are $d+1,d$. A finite deterministic transition on a constant input would eventually be periodic. Thus full absorption of each fixed window cannot be changed to one permanent finite state bound.
+
+\subsection{Local access to a new record}
+
+The equality of labels asserted at submission times says nothing about a path of edits inside a chosen workspace. The one-bit component obstruction in Section~\ref{d:sec:obs-moves} is already a counterexample. Similarly a positive row with two legal words can be re-encoded without changing either its public query or its truth. Such a change belongs to the within-row summand of Section~\ref{d:sec:obs-energy}. It cannot replace the opposite endpoint required in Theorem~\ref{d:thm:obs-break}.
+
+\section{What the second loom contributes}\label{d:sec:obs-scope}
+
+The two finite accounting identities survive. More observations cannot enlarge the invisible kernel on one board. More cumulative repairs cannot reduce the verified success set. The break concerns their quantifiers: a bounded carrier expires, while a sequence of replacement carriers can have a nonzero limiting truth direction. The full-space assertion is the nonzero commutator in \eqref{d:eq:obs-break}, not the assertion that a fixed test missed a particular case.
+
+The crossed mechanisms can be tested separately. An old verified return becomes an observable bit and must fail on the positive side of a matching live--dead pair. A fast explicit reweaver becomes an observable replay and loses its balanced certificate. After sampling, their two indices give the rectangular pairing \eqref{d:eq:obs-plate}. At a complete first loss the compulsory histories themselves give the Gram matrix \eqref{d:eq:obs-walsh}. The latter uses neither a program self-loop nor a demand for unique program code.
+
+What is missing is a source of renewals at unbounded complete resolutions. Constructing a single board, changing the order of two quantifiers without an argument, or counting the remaining dimension cannot supply it. Establishing that source would give the original separation. The present chapter establishes the conditional translation, the replay bound and the finite controls; it does not claim that last step.
+
+\sub{Two global failures of commutation}
+Let a sequence of finite boards \(B_n\) eventually contain each real query. Let \(D(n,k)\) mean that two queries on the board have equal signatures and opposite truth values. With \(n\) fixed, a finite set of singleton tests eventually separates all different points. With \(k\) fixed, once a real collision exists every sufficiently large board contains a pair. Write \(\forall^{\ast}\) for “for all sufficiently large” and put
+\[
+ \mathsf{Renew}=\forall^{\ast} k\,\forall^{\ast} n\,D(n,k),
+ \qquad
+ \mathsf{Away}=\forall^{\ast} n\,\forall^{\ast} k\,D(n,k).
+\]
+The time axis uses another pair of quantifiers. Let \(M_t\) be a finite menu of candidate programs, and \(H_t\) the queries on which at least one answer passes the original verifier. Cofinality means eventual domination of the success set of each fixed finite menu. The menus themselves need not be nested. For an ultrafilter \(\mathcal U\) on queries put
+\[
+ H_{\rm time}(\mathcal U)=
+   \bigl[\{x:\forall^{\ast}t,\ x\in H_t\}\in\mathcal U\bigr],\quad
+ H_{\rm space}(\mathcal U)=
+   \bigl[\forall^{\ast}t,\ H_t\in\mathcal U\bigr].
+\]
+\includefig{order}
+
+\begin{theorem}[Equivalence of the two orders]\label{thm:clocks}
+Under the exhaustion and cofinality conditions above,
+\begin{align*}
+ \mathsf{Renew}\land\neg\mathsf{Away}
+ &\ \Longleftrightarrow\
+ \exists\mathcal U,\mathcal V\ \text{agreeing on all public P tests but differing on liveness}\\
+ &\ \Longleftrightarrow\
+ \exists\mathcal U\ [H_{\rm time}(\mathcal U)\land\neg H_{\rm space}(\mathcal U)] .
+\end{align*}
+\end{theorem}
+\begin{proof}
+The first line follows from expiration on fixed boards, renewal on growing boards and the finite intersection argument in Theorem \ref{thm:finite}. For the second, every individual positive query has a witness that can be hardwired. Cofinality makes eventual success on each query equivalent to its being positive. If an opposite lift agrees on observations, any fixed program's verified success set fails on the negative side and therefore also fails on the positive side. For the converse argue globally by contraposition. If there is no opposite contact anywhere, the entire prefix language is in P. Self-reduction supplies one fixed program succeeding on every positive query. Cofinality eventually covers its success set, precluding the time discrepancy. A positive neighbourhood alone would give no such search guarantee.
+\end{proof}
+
+This is a precise global equivalence of the time and freedom obstructions. It neither matches their points one by one nor proves that either exists. The Möbius construction records a phase, equal-length prefixes fix the length of a comparison, and changing contexts track moving requests. The three tools can operate in the same relation.
+
+\subsection{What observation does a new round of verification give?}
+
+On a finite report put one indicator column for each report value into a matrix \(P\). Write \(T\) for the original extendibility column. If \(q_+,q_-\) have the same report and opposite truth values, then \(\lambda=e_{q_+}-e_{q_-}\) satisfies
+\[
+                   P^\top\lambda=0,\qquad T^\top\lambda=1.
+\]
+Now add the success bit of menu \(S\) to the report. If the two rows still agree, verification cannot succeed on the negative side, so it has also missed the positive side. Conversely, if the positive query has been solved, this bit splits the pair. Enlarging the menu thus gives the observer a test capable of forcing a change of representatives.
+
+For complete observations we can write the result for each pair separately. Put \(M_S=L\setminus E_S\) and write \(\mathbf1_A(u)=[A\in u]\) for evaluation at a lift \(u\). If \(\rho(u)=\rho(v)\), then
+\begin{equation}\label{eq:loom-pair-difference}
+ \mathbf1_{M_S}(u)-\mathbf1_{M_S}(v)
+       =\mathbf1_L(u)-\mathbf1_L(v).
+\end{equation}
+Since \(E_S\subseteq L\), the only quantity subtracted on the left is the difference in the same polynomial-time bit at the two endpoints. This difference vanishes. We can make the argument for each fixed finite menu without combining all menus into one program. Opportunities for repair increasing with time and freedom to change representatives shrinking with observation now act on the same pair of endpoints.
+
+\subsection{How the two orders meet on one tree}
+
+Fix a formula \(F\) and a starting prefix \(p\). Look for both events below in the subtree from \(p\) to the witness length bound. Let \(W_k\) be refining finite reports that eventually absorb every polynomial-time bit. Let \(S_j\) be cumulative menus eventually covering the whole success set of every fixed candidate program. Write
+\[
+\begin{aligned}
+ C_k(F,p)&=[\,\text{a live and a dead prefix at one depth share a report}\,],\\
+ L_j(F,p)&=[\,\text{some live prefix is still missed by }S_j\,].
+\end{aligned}
+\]
+
+\begin{proposition}[Interleaving two sequences of indices]\label{prop:loom-squeeze}
+Before choosing the formula and starting prefix one can choose strictly increasing sequences \(k_i,j_i\) such that every subtree simultaneously satisfies
+\begin{equation}\label{eq:loom-squeeze}
+                 C_{k_{i+1}}(F,p)\le L_{j_i}(F,p)\le C_{k_i}(F,p).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix \(k_i\). Starting at the given prefix, expand the two children at each level and retain one representative per \(W_{k_i}\) report. At the witness length submit only a word that passes the original verifier. The number of representatives per level is bounded by a fixed constant, so this gives a polynomial-time attempt. Choose \(j_i\) late enough to cover its success set on all inputs.
+
+If some live prefix is still missed, the representative program started at that prefix must fail. At the first depth where all live paths disappear, a discarded live child has the same report as a retained dead representative. This proves the right inequality. Now choose \(k_{i+1}>k_i\) so the new report absorbs the indicator of \(E_{S_{j_i}}\). A mixed pair at the new level agrees on that bit, so its live side is still missed. This proves the left inequality. Accumulation and refinement allow both index sequences to be strictly increasing.
+\end{proof}
+
+On these two schedules the first rounds at which the respective events disappear differ by at most one. Allowing a different tree in each round and taking suprema over all trees preserves the inequalities. Thus verified attempts can still miss a live query arbitrarily late exactly when arbitrarily fine reports can still contain opposite truth values. This equivalence concerns persistence of events. The right inequality may start at a different node in the tree. It does not preserve the same pair of prefixes through successive rounds or permit the two looms to exchange indices freely.

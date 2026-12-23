@@ -1,0 +1,217 @@
+\sect[ink]{Weaving the defence net on a folded sheet}
+
+In the lift the distinction was at another place not yet seen at the same instant. In the battery it was in the next reading compatible with the same past. Simply superimposing the two tables can leave a spatial alternative that has already been ruled out by the temporal history. A real intersection requires one alternative satisfying both. We let the program choose where on the sheet it will read.
+
+\section{Can we make a copy before folding the sheet?}\label{sec:st-step}
+
+Take a long strip of paper with a crease across the middle. Unfolded, its front has \bits{ST} on the right and a blank on the left. Turn it over. The back has \bits{EP} on the left and a blank on the right. The two pairs occupy opposite sides of the same half.
+\[
+ \begin{array}{|c|c|}\hline
+ \phantom{\bits{EP}}&\bits{ST}\\ \hline
+ \end{array}
+ \quad\xrightarrow{\text{turn over}}\quad
+ \begin{array}{|c|c|}\hline
+ \bits{EP}&\phantom{\bits{ST}}\\ \hline
+ \end{array}
+\]
+Fold the blank half behind \bits{ST}. Turn the folded sheet over and the visible side is blank. The \bits{EP} is inside. Folding the other way exposes \bits{EP} and puts \bits{ST} inside. Either reading order is available. Asking to see \bits{STEP} directly on one face of this sheet changes the task.
+
+Try writing in the blank space first. In the proposed copying operation the left half receives \bits{EP} and the right already bears \bits{ST}. The visible order is \bits{EP ST}. Join the ends and start at \bits{S}. It is now possible to read \bits{S}, \bits{T}, \bits{E}, \bits{P} in order. But with the paper rolled up and only \bits{S} exposed, reading all four requires turning it through a circuit. Can we recover the word? Can we see it all at once on one face? Is it already available as input at the handover? For the first question alone it suffices to remember two letters and turn the sheet over.
+
+Here \bits{STEP} represents the entire information in the original problem. Treating it as an available reading repeats the issue with cell 633. The copy in the blank space belongs to the same sheet. A copy made before folding must go through the fold with the original. A copy made afterwards from the exposed face belongs to the reader's memory, obtained at the cost of reading that face. The two copies occupy different positions in the order of quantifiers.
+
+\subsection{What must remain answerable after suppression?}
+
+Return first to Section \ref{sec:st-middle}. The original construction compressed the formula and prefix into \(S\), carrying along the sharing flag and the address list unchanged. The second stage never read the old formula again but had direct access to this untouched part of the task. To suppress the entire question at one boundary we have to specify what must remain answerable. We retain whether each left direction has a genuine extension, whether the current request can be joined at a given left direction, and whether any further finite list of addresses can be appended with the same order of quantifiers.
+
+Write \(z\) for the original task. Put \(A=S\), and let \(B\subseteq A\) contain the left starts that pass all current requests. In shared mode every row must allow the start. In independent mode each row need only allow some element of \(A\), and if all do then \(B=A\). Let \(e=1\) exactly in independent mode with \(A=\{0,1\}\), and zero otherwise. For an address list \(U\) chosen later,
+\begin{equation}\label{eq:st-ten}
+ \operatorname{pass}(z,d,U)
+    \ \Longleftrightarrow\
+ d\in B\ \land\ \forall a\in U,\quad
+           e=1\ \lor\ a\ne(1-d,1-d).
+\end{equation}
+An existing mismatch persists on appending more requests. For a surviving start in shared mode only the address with both positions opposite to \(d\) can stop it. In independent mode a second available direction permits a switch precisely there. With just one available direction the modes agree. This proves \eqref{eq:st-ten} for the empty list, a single row and arbitrary lists.
+
+When \(e=0\), each direction is unavailable, available but blocked, or still feasible. These give nine possibilities. To realize them, first constrain \(A\) and then, in shared mode, append the address blocking \(d\) alone for each \(d\in A\setminus B\). When \(e=1\) there is one more possibility, \(A=B=\{0,1\}\). Conversely the left extension test recovers \(A\) and the empty continuation recovers \(B\). Only \(A=B=\{0,1\}\) can leave the two modes indistinguishable. Fix start zero and append \bits{11} to separate them. There are exactly ten continuation behaviours.
+
+This gives one complete suppression and reverse translation. The three quantities suffice for any subsequent handover without a copy of the old address list. Yet even a single feasibility bit of this board requires deciding prefix extension on the original input. Retaining fewer behaviours does not automatically make the board cheaper to produce.
+
+\section{Suppressing the old address and posing the same question}\label{sec:st-press}
+
+Cell 633 has a different origin. It occurs directly in the selector header of \eqref{eq:st-screen}, without the preceding transformation of a formula into \(S\). Fix the old eight positions to constants and write \(r\) and \(r\oplus b\) at two other addresses. Their XOR recovers \(b\). An inspection limited to the old addresses would misclassify this suppression.
+
+For a fixed two-bit address and the same neutral request put
+\[
+                   s(b,F)=b\,[F\in\SAT].
+\]
+The straight phase is always available. With the switch available both starts exist, otherwise only the straight start remains. Retain all the prescribed behaviours of \eqref{eq:st-ten} and give identical behaviours identical representations. Then
+\[
+ C(B_b(F))=C(B_c(G))\quad\Longleftrightarrow\quad
+                       s(b,F)=s(c,G).
+\]
+This normalization is stronger than preservation of the verdict. Preservation alone prevents inputs with opposite answers from merging. Normalization also removes superfluous differences between inputs with the same behaviour.
+
+\includefig{fold}
+
+To see the actual cost of translating back, take an eighteen-bit encoding. Positions start at one. The two representatives at the neutral request give the following table.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\([F\in\SAT]\)&Old 633&Suppressed word&New 633&Closure at four addresses\\\midrule
+0&0&\bits{110001110100000110}&1&\bits{1111}\\
+0&1&\bits{110001110100000110}&1&\bits{1111}\\
+1&0&\bits{110001110100000110}&1&\bits{1111}\\
+1&1&\bits{111101000100000111}&1&\bits{0000}\\\bottomrule
+\end{tabular}
+\end{center}
+The second stage reads only the eighteen-bit board. Cell three gives \(s\). Rebuild the switch constraint from it and set the former selector header to one throughout. In this instance a board of \(32680\) bits is reprinted in \(4008\) bits. The two new boards agree for the first 756 positions. The differences have moved to positions \(953\) through \(956\) and \(1017\) through \(1020\). The third bit already combines the control and the source formula. With \(b=1\), producing that bit uniformly requires deciding the satisfiability of \(F\). The ease of the second reading reveals the work done by the first stage.
+
+\subsection{Choosing the address after suppression}
+
+One more possibility must be excluded. Choosing an address before suppression might permit a fresh look at the original board while making that choice. For a legal board \(Y\) of arbitrary address width, let \(O_Y(a,i,j)\) assert that \(a\) is legal and cell \((i,j)\) of its eight-by-eight table has a genuine extension. Set all cells of an invalid address to zero. Put
+\[
+ Y\sim Y'\quad\Longleftrightarrow\quad
+        \forall a,i,j,\quad O_Y(a,i,j)=O_{Y'}(a,i,j).
+\]
+Every legal address has a straight diagonal, so these readings preserve validity as well. In each class choose the shortest word \(C_*(Y)\), breaking ties lexicographically. The original board belongs to its own class, so \(|C_*(Y)|\le|Y|\) and \(C_*^2=C_*\). Equivalent representatives have the same feasible phases at every address and therefore the same closure verdict. If \(C(Y,a,t)\) denotes the canonical representation given an address and a request, then
+\[
+                         C(C_*(Y),a,t)=C(Y,a,t).
+\]
+On the left the address is chosen after suppressing the board. The outputs agree bit for bit because every feasibility relation used to recover \(A,B,e\) agrees. Choosing the shortest representative is a set-theoretic construction. Even on the family of cell 633 a fast uniform procedure producing these representatives could decide satisfiability by comparing its two outputs.
+
+\huedsection{defense}{Repeating the dynamic context at the new public boundary}\label{sec:st-log}
+
+Repeat the battery experiment. Every page now retained by the reader has undergone suppression. Neither the raw capacities nor the old uncompressed boards are supplied separately. Let \(\widehat C\) be any canonical representation with exactly the two classes indexed by \(s\) on this family. The public history is
+\[
+     \widehat H_t(\tau)=
+     \bigl((\widehat C(Y_i(\tau)))_{i<t},
+             \widehat C(Y_t(\tau)),\widehat C(Y_*(\tau))\bigr).
+\]
+For an unsatisfiable source \(s\) is identically zero. At every time all factory states give bitwise identical histories and both answers are true. For a satisfiable source take the reference \(\infty\) and rival \(t\). All previous pages agree because only \(B_0\) was active on both sides for \(i<t\). The current boards now activate \(B_0\) and \(B_1\) respectively, as do the fixed boards. Each of the last two entries must therefore distinguish the sides. Even after every trace of the old cell 633 has disappeared, the intermediate board has to carry this distinction to preserve the answer. With only two canonical values across the family, a single distinguishing position or end marker can be fixed in advance. One reader then suffices for all rounds, sources and both tasks.
+
+Should we suppress this cell too and pursue the next one? Repetition would merely move a distinction that the task itself must retain. We now allow the reader to acquire it. What must remain in the defence net until that instant? Which earlier relations can no longer be kept together at the step that acquires the distinction?
+
+\huedsection{defense}{Weaving equal-length prefixes and dynamic contexts}\label{sec:st-intersection}
+
+Let \(P_t(x,y)\) mean that the reference run and the same rival agree on the first \(t\) input reads. Let \(C_t(x,y)\) mean that the two inputs have the same symbol at the current address of the reference head. Determinism gives
+\[
+          P_t(x,y)\land C_t(x,y)\ \Longleftrightarrow\ P_{t+1}(x,y).
+\]
+At a previously visited position, the history already gives current agreement. At a new position, the current read may eliminate a rival. Thus a step in time and a test at an address refer to the same pair of inputs. Choosing a different \(y\) in each conjunct breaks the inference.
+
+\begin{theorem}[Time and space on the actual input]\label{thm:space}
+In \eqref{eq:size} set \(E=3u\) and vary only the first \(u\) coordinates. Suppose a fixed deterministic machine \(D\) decides in time \(T\) and space \(S\) a language whose truth on these inputs is equality. For a machine-dependent constant \(c_D\), with \(N=W(3u),\,u>0\),
+\[
+ 864u^4\le c_D(S(N)+1)T(N),\qquad
+ 864^3 N^4\le 10176^4\bigl(c_D(S(N)+1)T(N)\bigr)^3 .
+\]
+\end{theorem}
+\begin{proof}[Proof outline]
+There are at least \(864u^3\) common cuts between the variable blocks. At a fixed cut, compatible crossing records on two different accepting diagonal runs would allow the left of one to be spliced to the right of the other. This would accept an off-diagonal input. The \(2^u\) diagonal inputs therefore need sufficiently many distinct records. Sum the crossing counts over cuts. The control and work-tape information recorded at a crossing is bounded by \(c_D(S+1)\). The formal proof first bounds the product of a crossing-code exponent and time, then uses a linear bound on that exponent in terms of space. Finally substitute \(N\le10176u^3\).
+\end{proof}
+This is an \(\Omega(N^{4/3})\) time-space product bound at the actual input length. It permits polynomial time. Indeed the scan in Chapter 11 handles this family. The horizontal cuts incur a genuine charge, but it does not rule out all polynomial-time algorithms.
+
+\section{On which step of one machine does the third net act?}
+
+Give the program the newly printed public board. It can copy the whole board in order or turn back halfway. Section \ref{sec:st-horizontal} counted only messages carried across cuts. We now track every reading made along one run of the same machine.
+
+Fix a machine \(M\), a reference input \(x\), an admissible domain \(U\) and a language \(L\). The tape origin is cell zero, and data start at cell one. Write \(x_{<d}\) for the first \(d\) data bits. Put
+\[
+ \begin{aligned}
+ O_x&=\{y\in U:|y|=|x|,\ \mathbf1_L(y)\ne\mathbf1_L(x)\},\\
+ d_U(x)&=\min\{d\ge0:\forall y\in O_x,\ y_{<d}\ne x_{<d}\},\\
+ p_t&=\max_{0\le j\le t}\operatorname{pos}_M(x,j).
+ \end{aligned}
+\]
+An empty rival set gives \(d_U(x)=0\). Identical words have the same answer, so \(d_U(x)\le |x|\). Say the third net retains a rival at time \(t\) if some \(y\in O_x\) satisfies \(P_t(x,y)\land C_t(x,y)\). Then
+\begin{equation}\label{eq:third-net-position}
+ \exists y\in O_x\,\bigl(P_t(x,y)\land C_t(x,y)\bigr)
+ \quad\Longleftrightarrow\quad p_t<d_U(x).
+\end{equation}
+
+Align space and time on one execution. The input head starts at zero and moves by at most one cell per step. Through the current read the visited cells are exactly \(\{0,\ldots,p_t\}\). If all earlier symbols agreed, determinism kept the control, work tapes and input head in agreement step by step. Matching the present symbol as well therefore requires agreement on this entire interval. Conversely, agreement there ensures equality of the successive readings. Apply minimality of \(d_U\). The machine may double back and plan its route from its own history. Revisits cannot decrease \(p_t\), yet they can cost arbitrarily many machine steps.
+
+\section{How many breaking points can a sheet of 4,008 bits have?}
+
+First allow the two control positions to vary independently and restrict the domain to four control boards \(Y(b,s)\) with Boolean \(b,s\). Cell 633 gives \(b\), cell 953 gives \(s\), and closure has truth \(\neg(b\land s)\). Take \(Y(1,1)\) as the reference. The board \(Y(1,0)\) agrees up to but excluding cell 953, so stopping one cell earlier leaves the opposite answer possible. Reading cell 953 determines both bits. The exact deciding depth is 953. An actual reader storing the first bit and marching to the second answers in 954 steps including the origin.
+
+Put a fifth legal board of the same length on the table. The three unit clauses of its source are \(x_0,x_0,\neg x_0\). Its source is unsatisfiable and the board closes. Its first difference from the reference occurs at cell 1117. The old two-bit reader still sees \(1,1\) and errs. Only the admissible domain changed. The reader's clock, control and reference input stayed fixed.
+
+Now require address width two and validity at all four addresses. Call this domain \(U_2\). For a general source formula \(f\), take \(x=B_1(f)\), \(N=|x|\). The exact division is
+\begin{equation}\label{eq:third-domain-gap}
+ \begin{aligned}
+ f\text{ is satisfiable}&\quad\Longleftrightarrow\quad d_{U_2}(x)=N-63,\\
+ f\text{ is unsatisfiable}&\quad\Longleftrightarrow\quad 2d_{U_2}(x)+160\le N.
+ \end{aligned}
+\end{equation}
+The constant 63 comes from the actual printed tail. Denote the body after pinning and conversion to ternary clauses by \(\pi\), and use the nonnegative integer \(r\) prescribed by the printer. Write
+\[
+ T_q=(x_0\lor\neg x_0\lor x_q),\qquad
+ G=(\neg x_0\lor\neg x_0\lor x_6).
+\]
+Compare \(\pi\) followed by \(T_{r+13}\) with \(\pi\) followed by \(T_r,G\). Shortening the unary index in the second version saves exactly \(2\cdot13=26\) bits for \(G\). Both raw clause strings have length \(l+40+2r\), where \(l=|\operatorname{enc}(\pi)|\). The common part has length \(l+10+2r\). Pairing doubles these bits and adds the delimiter and two address bits, giving
+\[
+ \begin{aligned}
+ N&=2(l+40+2r)+4,\\
+ p&=2(l+10+2r)+1=N-63.
+ \end{aligned}
+\]
+At \(p\) the reference reads one and the alternative reads zero. The new guard \(x_0\Rightarrow x_6\) preserves the diagonal witness at every address and blocks the switch phase. The alternative therefore closes. If \(f\) is satisfiable the reference does not close, giving the lower bound \(p\).
+
+For the upper bound we must rule out \emph{every} closing board that still matches. Parsing a legal board of equal length matching through \(p\) recovers the common body \(\pi\) and a tautological clause. The remaining clause string is shorter than 26 bits and can mention only the first six variables. If the board closes at some address, the easy diagonal assignment at that address must satisfy the tail. A satisfying assignment of \(f\) gives a switch witness on the reference at that same address. Its first six bits agree with the diagonal assignment. The witness therefore passes the new tail too. It forces a path incompatible with closure at that address, a contradiction.
+
+For unsatisfiable \(f\) the direction reverses. If any legal continuation of the common body allowed a switch path, dropping the extra constraints and restoring the original tautology would transport the path back to the closed reference. Thus the doubled body alone suffices. Its length \(b\) satisfies \(2b+160\le N\), separating the two cases. On our original reference, the four control samples, all valid boards of address width two, and boards valid at all addresses with wider addresses allowed give depths \(953,3945,3977\), respectively.
+
+\section{The copy before the fold and its cost afterwards}
+
+Suppose \(f\) is satisfiable. Let \(j\) be the first time a globally correct decider on \(x\) reaches \(p=N-63\). It must arrive, since the two equal-length boards just constructed agree before that position and require opposite answers. It must make an actual transition there, or both boards will receive the same answer. At \(j\), the board with the altered tail preserves the entire past and loses the present cell. The board with the control set to zero preserves the present cell and already lost the past. Both are legal opponents. By \eqref{eq:third-net-position} no single opponent now preserves both. In quantifiers,
+\[
+ \begin{gathered}
+ (\exists y\in O_x\,P_j(x,y))\ \land\
+ (\exists z\in O_x\,C_j(x,z)),\\
+ \neg\exists y\in O_x\,(P_j(x,y)\land C_j(x,y)).
+ \end{gathered}
+\]
+The two rivals can be constructed before choosing the machine. The machine chooses its own first arrival time.
+
+Throughout \(\lfloor N/2\rfloor\le p_t<N-63\), combining \eqref{eq:third-net-position} and \eqref{eq:third-domain-gap} shows that the third net retains a legal rival exactly when \(f\) is satisfiable. On an unsatisfiable source a globally correct machine must still traverse this interval. Changing the trailing address marker from \bits{11} to \bits{10} gives a malformed word of equal length that it must reject. This word forces travel by a total decider. It never counts as a legal rival in the net.
+
+Finally, copy the sheet. To a decider with running time \(T(N)\) add one work tape. Copy rightwards through the end blank, return to the origin and redirect the original program's input reads to the copy. Handoff takes \(2N+4\) steps and the total time is at most \(2N+4+T(N)\). After handoff even an arbitrary replacement of the external tape leaves the simulated verdict unchanged. From the instant the end blank has been read, equality of read histories implies equality of entire words. A different sheet can no longer sustain this fibre. Conversely, consider monitoring whether an opponent survives halfway through copying. On source codes this status language is exactly SAT. On the promised boards, a polynomial-time monitor exists exactly when \(\eqP\). Proving that an execution must pass a position and enabling the program to recognize its remaining choices at that position are the two distinct problems we must carry forward.
+
+\section{What evidence can return after the crossing?}\label{sec:st-cross}
+
+Suppose the program has obtained the extra information. We allow the reading and add no more folds. What can the completed crossing tell us about the original task? If a proposed certificate still contains an error, can that error itself produce a return journey on which the same machine could never rejoin the original path? If so, an actual rejoining would certify the absence of errors in that certificate.
+
+Write \(p\) for a short packet and \(c\) for a candidate certificate with \(|c|\le |p|^3\). For a valid packet let \(D(p,c,y)\) be the check on one row, with polynomially bounded row length \(w(p)\). Use one fixed reduction to print
+\[
+              \exists y,\quad |y|=w(p)\ \land\ \neg D(p,c,y)
+\]
+as a satisfiability instance \(f_{p,c}\). Set \(x=B_1(f_{p,c})\) and \(L=|x|\). By \eqref{eq:st-screen} the main board closes precisely when the original code passes every row. We deliberately send existence of an error to the satisfiable side.
+
+Now allow the address width to change. Shortening the unary index in the final tautology by five releases twenty bits after public pairing, extending the address from two to twenty-two bits. The control board \(x'\) still has length \(L\) and first differs from the main board at \(d=L-31\). This experiment differs from the fixed-width cut \(N-63\) in \eqref{eq:third-domain-gap}. With the first six address bits set to \bits{000001}, the remaining sixteen can pin the first sixteen variables of the formula. To find a closed address choose instead the all-one twenty-two-bit address. Its fourth bit conflicts with the zero required for switching while the straight extension survives. Thus the control board always has a closed address. The readings of the two inputs at \(d\) always differ. Their verdicts differ only when \(c\) has a failing row.
+
+\begin{proposition}[A timely handover]\label{prop:st-return}
+Suppose the same deterministic machine answers correctly on both boards. The two runs first reach \(d\) at time \(i\). At times \(u,v>i\), respectively, they agree in control state, input head position \(a\), all work and output tape contents and the positions of their heads. Suppose the main run halts after a further \(r\) steps. If
+\[
+               a+r\le d
+       \qquad\text{or}\qquad
+               u+r\le i+2\max\{d-a,0\},
+\]
+then this very \(c\) passes all the checks of the original packet.
+\end{proposition}
+\begin{proof}
+A failed row would force opposite answers. After the handover the writable parts and control of the two computations continue to agree until a new read of differing symbols on the original inputs. If the main run had already halted, the other run would halt after the same number of additional steps with the same answer. Thus for some \(0\le j<r\) the head reads different symbols at a position at least \(d\). It follows that \(d\le a+j<a+r\). If \(a\le d\), returning from \(d\) to \(a\) took at least \(d-a\) steps, another \(d-a\) are needed to get back and the read must precede halting. Thus \(u+r>i+2(d-a)\). If \(a>d\), the second strict inequality follows from \(u>i\). Together they contradict the given alternative.
+\end{proof}
+
+The reader was allowed to cross the cut. The two return times can differ and the additional computation can be arbitrary. We have recovered the very \(c\) used to form the input, with its original budget rather than \(L^3\). If the machine keeps a complete copy, the writable configurations can remain distinct forever. Crossing alone does not imply the handover condition. We therefore seek another use of correctness, carrying a constraint from an actual run to a different input.
+
+\subsection{A concrete exclusion across inputs}
+
+Consider a program required to report the first input bit and to answer zero on the empty word. Take two machines with identical full configuration sequences on every nonempty input, both submitting after two steps. They differ only in writing zero and one respectively on the empty input. Fix \bits{01}. Both actually read a zero in cell one. Suppose we retain separately the local facts that state 1 is possible and that the head can occupy a given address. Once the facts are combined a question remains. If the head in state 1 were at cell two and read a one there, what would prevent it from writing one?
+
+Here reaching state 1 requires reading the origin marker at cell zero and moving forward one position. Keeping the relation between odd state and odd address excludes cell two. Cell three is also odd. Its blank symbol still has to be considered. Now give the empty word to the same machine. It really reads a blank at cell one. All four entries determining the transition agree with those of the hypothetical step at cell three, namely control state, input symbol, work symbol and output symbol. The actual output head is at cell one, and no later step overwrites that cell before halting. Correctness on the empty input excludes writing one. The excluded transition therefore cannot produce the erroneous consequence at cell three on \bits{01} either.
+
+Each packet has length 16, with different leading bits selecting the two programs. Use one row checker and the same \(100\cdot35+144=3644\)-bit code within a \(16^3=4096\)-bit budget. Changing only the answer to the empty word preserves the entire run on \bits{01} but changes this code's check at cell three. The code remains the same while the packets explicitly differ in the first bit. The argument would fail if the real write were subsequently overwritten or if even one of the four entries determining the transition differed.
+
+The equality hypothesis once let the solver use every new question we posed. Now reverse its role. If a program is correct on all inputs, we can use the answer it must give on another input to exclude an erroneous transition that never occurred on the present one. Can the reasons for these individual exclusions be handed to one short code, still protecting every transition within the original budget? This brings us back to the coastline.

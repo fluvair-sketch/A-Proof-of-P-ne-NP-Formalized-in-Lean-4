@@ -1,0 +1,28 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,
+ every node/.style={font=\rmfamily\itshape\fontsize{11.5}{13}\selectfont,align=center,text=black},
+ wmark/.style={draw=black,fill=white,line width=.75pt}, wpath/.style={draw=black,line width=.78pt}]
+\path[use as bounding box] (0,0) rectangle (14.6,6.03);
+\draw[wmark] (7.3,5.47) ellipse[x radius=.55cm,y radius=.38cm];
+\node at (7.3,5.47){\(\mathsf P\)};
+\draw[wpath] (6.86,5.25)..controls(5.14,5.10)and(3.1,4.81)..(3.1,4.30)
+ (7.74,5.25)..controls(9.46,5.10)and(11.5,4.81)..(11.5,4.30)
+ (7.3,5.09)--(7.3,4.30);
+\foreach \x/\t in {3.1/{\bi{时间与难度}{Time and difficulty}},7.3/{\bi{观察与解}{Observation and solution}},11.5/{\bi{观察与自由}{Observation and freedom}}}{
+ \draw[wmark] (\x,3.88) ellipse[x radius=1.98cm,y radius=.43cm];
+ \node[font=\rmfamily\itshape\fontsize{10}{11}\selectfont] at (\x,3.88){\t};}
+\draw[wpath] (3.1,3.45)..controls(3.1,2.24)and(4.52,1.8)..(6.00,1.67)
+ (7.30,3.45)--(7.30,2.82)
+ (11.5,3.45)..controls(11.5,2.24)and(10.08,1.8)..(8.60,1.67);
+\begin{scope}[shift={(6,0.50)},x=.625cm,y=.625cm]
+ \foreach \r in {0,1,2,3}{
+ \draw[line width=.52pt] (0,\r)--(3,\r)--++(1.16,.70)
+  (\r,0)--++(0,3)--++(1.16,.70)
+  (1.16*\r/3,.7*\r/3+3)--++(3,0)--++(0,-3);}
+ \draw[line width=1.05pt] (0,0)--(0,3)--(1.16,3.7)--(4.16,3.7)--(4.16,.70)--(3,0)--cycle
+  (0,3)--(3,3)--(3,0) (3,3)--(4.16,3.70);
+\end{scope}
+\end{tikzpicture}
+\figcap{firstcube}{\bi{第一次立方编织。固定程序以后，沿时间追踪的记录、在观察下可替换的代表、必须共同作出的选择，要在同一份解上相容。}{The first cubic weave. After fixing the program, the record followed in time, the representatives compatible with the observation and the choice to be made in common must agree on one solution.}}
+\end{figure}

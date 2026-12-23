@@ -1,0 +1,72 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  wfHead/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont,inner sep=1pt},
+  wfBits/.style={font=\ttfamily\fontsize{10}{11}\selectfont,inner sep=1pt},
+  wfDash/.style={dash pattern=on 2.4pt off 2pt,line width=.64pt}]
+\node[wfHead,anchor=west] at (0,6.99){\bi{三个立方体的公共面}{The face common to three cubes}};
+\node[wfHead,anchor=west] at (8.14,6.99){\bi{一组满足共面约束的取值}{One compatible assignment}};
+\draw[wire,line width=.55pt] (0,6.64)--(7.46,6.64) (8.14,6.64)--(15.11,6.64);
+% All three embeddings carry the same ordered four front vertices.
+\foreach \x/\y/\u in {2.87/5.34/01,1.19/1.41/10,6.25/1.52/11}{
+ \begin{scope}[shift={(\x,\y)}]
+   \fill[barrier!4] (-.93,-.74) rectangle (.93,.74);
+   \draw[barrier!88,line width=.85pt] (-.93,-.74) rectangle (.93,.74);
+
+ \end{scope}
+}
+% Rear edges viewed through the common face are hidden.
+\foreach \x/\y/\sx/\sy in {2.87/5.34/-1/1,1.19/1.41/-1/-1,6.25/1.52/1/-1}{
+ \foreach \a/\b in {-1/-1,1/-1,1/1,-1/1}{
+  \ifnum\a=\sx
+    \draw[draw=soft,line width=.68pt] (3.66+.93*\a,3.24+.74*\b)--(\x+.93*\a,\y+.74*\b);
+  \else
+    \ifnum\b=\sy
+      \draw[draw=soft,line width=.68pt] (3.66+.93*\a,3.24+.74*\b)--(\x+.93*\a,\y+.74*\b);
+    \else
+      \draw[draw=soft,wfDash] (3.66+.93*\a,3.24+.74*\b)--(\x+.93*\a,\y+.74*\b);
+    \fi
+  \fi
+  \draw[barrier,fill=white,line width=.83pt] (\x+.93*\a,\y+.74*\b) circle[radius=.081];
+ }
+}
+\foreach \x/\y/\u in {2.97/5.34/01,.87/1.72/10,6.57/1.83/11}{
+ \node[wfBits,text=barrier,fill=barrier!4,inner sep=1.5pt] at (\x,\y) {\u};}
+\begin{scope}[shift={(3.66,3.24)}]
+ \draw[sea,line width=1.15pt,fill=mist] (-.93,-.74) rectangle (.93,.74);
+ \node[wfBits,text=sea] at (0,0) {\textbf{00}};
+ \foreach \a/\b/\v in {-1/1/00,1/1/01,-1/-1/10,1/-1/11}{
+  \fill[sea] (.93*\a,.74*\b) circle[radius=.098];
+  \node[font=\ttfamily\fontsize{8.8}{10}\selectfont,text=sea] at (.60*\a,.45*\b) {\v};}
+\end{scope}
+\fill[sea] (.34,.17) circle[radius=.083];
+\node[tag,anchor=west] at (.54,.17) {\bi{公共面}{Shared face}\ \(u=00\)};
+\draw[barrier,line width=.8pt,fill=white] (3.93,.17) circle[radius=.083];
+\node[tag,anchor=west] at (4.11,.17) {\bi{后面}{Back faces}\ \(u\ne00\)};
+% In the table the two XORs read the first row and the first column.
+\draw[ink,line width=.65pt] (8.14,5.76)--(15.11,5.76) (8.14,2.51)--(15.11,2.51);
+\fill[sea!10] (8.14,5.73) rectangle (15.11,4.96);
+\draw[wire,line width=.53pt] (9.37,6.45)--(9.37,2.51);
+\node at (8.74,6.15){\(u\backslash v\)};
+\foreach \x/\v in {10.08/00,11.52/01,12.96/10,14.40/11}{
+ \node[wfBits] at (\x,6.15){\v};}
+\foreach \y/\u/\a/\b/\c/\d/\co in {
+ 5.35/00/000/001/010/011/sea,
+ 4.55/01/100/101/110/111/barrier,
+ 3.75/10/101/100/111/110/barrier,
+ 2.95/11/110/111/100/101/barrier}{
+ \node[wfBits,text=\co] at (8.74,\y) {\textbf{\u}};
+ \foreach \x/\val in {10.08/\a,11.52/\b,12.96/\c,14.40/\d}{
+  \node[wfBits] at (\x,\y) {\val};}}
+\draw[sea,line width=.97pt] (9.56,5.06)--(14.91,5.06);
+\draw[barrier,line width=.85pt,dash pattern=on 2pt off 1.5pt] (9.57,5.67) rectangle (10.59,2.63);
+\draw[sea,line width=1.1pt] (8.24,1.91)--(8.91,1.91);
+\node[tag,anchor=west] at (9.05,1.91) {\bi{首行异或}{First row XOR}};
+\node[anchor=east,text=sea] at (15.11,1.91) {\(S=\mathtt{000}\)};
+\draw[barrier,line width=.95pt,dash pattern=on 2pt off 1.5pt] (8.24,1.24)--(8.91,1.24);
+\node[tag,anchor=west] at (9.05,1.24) {\bi{首列异或}{First column XOR}};
+\node[anchor=east,text=barrier] at (15.11,1.24) {\(R=\mathtt{111}\)};
+\node at (11.62,.39){\(\{T(00,v),T(w,v):v\in\mathbb F_2^2\}=\mathbb F_2^3\)};
+\end{tikzpicture}
+\figcap{faces}{\bi{每个立方体由一个后面和中央公共面组成。面内标出 \(u\)，公共面四角标出 \(v\)，其余三面按同一顺序编号。右表中，首行与其余任一行恰好列出全部八个三位字。}{Each cube pairs a back face with the central face. The face label gives \(u\). The corner labels \(v\) on the common face apply in the same order to every face. In the table, the first row together with any other row lists each three-bit word exactly once.}}
+\end{figure}

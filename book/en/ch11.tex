@@ -1,0 +1,308 @@
+\sect[defense]{Preserving difficulty in space through equal-length prefixes}
+
+\sub{On the first floor of the Sea World Culture and Arts Center, Shenzhen}
+
+I have a meeting on the fourth floor.
+
+Three lifts stand before me. Apart from their positions they look identical. All three go to floor four. The catch is that the fourth floor consists of three disconnected spaces. An auction is in progress in one, there is a restaurant in another, and the third is the meeting room. I cannot see the signs from the lobby or from inside the lift. I have to reach the fourth floor and wait for the doors to open. In this thought experiment inspired by the building, suppose first that after a wrong choice I must take the same lift back to floor one to choose again.
+
+The first doors open onto the auction. I can certainly remember which lift serves it. Back downstairs I know that one of the two remaining lifts goes to the meeting. Yet we could interchange their exits on floor four without changing a single observation I have made. Memory saves me a second visit to a place I have ruled out. It cannot tell me what lies behind a door that has yet to open.
+
+Now three people are going to the meeting. We take one lift each. \emph{In the time of one ascent someone is certain to find the meeting room.} We have made discovery as fast as it can be. Why are we still apart? The one who knows is in the meeting room, out of sight of the other two. If we have agreed to report back in the lobby, the person who found the room has to leave it. When we all ride up together, the other two lifts, indispensable to the first guarantee, stand empty.
+
+\includefig{lift}
+
+We can now put the two clocks of the preceding chapter on the same traveller. When the doors open at the meeting room, that traveller holds a genuine witness. When the traveller returns to the lobby, the witness reaches the place where the others make their decision. The three additional floor intervals on the second clock have transported the very answer obtained on the first.
+
+\section{Three completion conditions for one ascent}
+
+Number the lifts \(0,1,2\). The meeting room, auction room and restaurant have labels \(0,1,2\), respectively. In the figure the signs read \(2,0,1\) from left to right. We also allow transfers on the second or third floor provided that the exits upstairs remain invisible. The strategy may exploit every such transfer. Until the first sign is observed, the effective choice is still the lift in which the traveller arrives on floor four.
+
+There are six layouts \(w=(a,s)\). Here \(a\in\mathbb Z/3\mathbb Z\) is the car serving the hall and \(s\) exchanges the auction room and the restaurant. Write \(r_w(d)\) for the sign seen from car \(d\). Put
+\[
+ r_w(a)=0,\qquad
+ (r_w(a+1),r_w(a+2))=
+ \begin{cases}(1,2),&s=0,\\ (2,1),&s=1.\end{cases}
+\]
+Send three explorers, one in each lift. Three floor intervals later exactly one stands in the hall. That explorer knows it. The other two can each eliminate their own car, yet neither can choose the next car from that sign alone. How many messages have reached a person waiting in the lobby? Under the convention that reports are exchanged in person on floor one, none.
+
+Let \(d_i\) be explorer \(i\)'s choice. A guaranteed first-trip arrival by at least one explorer is equivalent to \(\{d_i\}_i=\{0,1,2\}\), since any omitted car could serve the hall. To identify the right car once reports are pooled, two distinct cars suffice. Their signs determine the third sign and hence the entire permutation. If everyone rides the same car, two layouts in which that car misses the meeting room give the team identical reports. Covering three cars ensures \emph{discovery}, two readings at different addresses ensure \emph{identification}, and \emph{delivery} still takes an actual return trip.
+
+Suppose everyone must reach the hall, with a mandatory meeting on floor one unless all arrive on the first trip. The worst time is exactly nine floor intervals. Split up, return, and ride together in the right car, at cost \(3+3+3\). Two cars stand empty on the final trip. Conversely, under any initial assignment select one explorer and put the hall behind a different lift. Unanimous first arrival fails, making both further legs compulsory. Nine counts elapsed parallel time. The first arrival in the split strategy took place at the third interval.
+
+\section{Remembering every wrong door and still needing a third trip}
+
+A solo explorer remembers every sign. The second choice \(g\) may depend on the first reading. Let \(U\) be the layouts still possible at departure. After choosing \(d\) and seeing \(v\ne0\), retain
+\[
+ U_{d,v}=\{w\in U:r_w(d)=v\}.
+\]
+Guaranteed arrival in two visits is equivalent to the existence of a \(d\) such that for each nonzero \(v\) all members of \(U_{d,v}\) have the same \(a\). An empty class imposes no condition. For sufficiency put this common \(a\) into \(g(v)\). Necessity follows because one value of \(v\) permits only one retry.
+In the full set of six layouts, for any \(d\) consider
+\[
+ (d+1,s),\quad (d+2,1-s).
+\]
+They agree on the wrong sign at \(d\) and disagree on the hall. Before the second opening the policy must make the same choice in both worlds. One requires a third trip. Trying the three cars in order attains the bound. After two misses the explorer already \emph{knows} that the third car serves the hall, while still standing outside the second wrong door.
+
+\huedsection{mobius}{The Möbius exchange on returning to the same door}\label{sec:st-return}
+
+How many layouts must survive to force that third trip? Put \(T(a,s)=(a+1,1-s)\). Distinct layouts share a wrong reading precisely when adjacent on the six-cycle of \(T\). Colour an edge by the door giving this reading. The three colours repeat twice in order around the cycle. To obstruct every first choice one needs an intact edge of each colour. If a vertex is missing, cut the cycle there, leaving a path of five vertices. Without four consecutive retained vertices the runs of retained vertices have length at most three and span at most two edges in total. Conversely four consecutive vertices already span all three colours. A four-vertex arc is therefore the minimal obstruction. After three turns the door number returns and the orientation flips. Three more turns restore the layout.
+
+If the highest permitted transfer floor on the way down is \(r\), \(1\le r\le3\), the solo minimax elapsed time is
+\[
+        3+4(4-r).
+\]
+Each wrong door requires a descent and another ascent, adding at least \(2(4-r)\) floor intervals. The two layouts above force two misses on some run. Transferring at the highest permissible floor each time and trying all three cars attains the bound. For \(r=1,2,3\) the values are \(15,11,7\). Memory, freedom to transfer and physical travel are accounted for on one run.
+
+\section{Returning the public input to the explorer}
+
+Give the explorer a report \(f(w)\) before departure. The first choice may use that report and the second both the report and the room sign. A global two-visit policy exists exactly when every nonempty fibre \(f^{-1}(y)\) omits a four-vertex arc of the kind above. Restrict a global policy in one direction. In the other choose a policy on each fibre and combine them. A uniform efficient algorithm would also have to pay for computing the report and selecting the policy.
+
+The equal-length construction has \(2^6=64\) Boolean questions about the six layouts. The full report includes the common geometry and the exposed readings of all sixty-four questions. To force a third visit, four layouts must agree simultaneously on this joint report. Allowing a different quartet for each column could leave no edge in the intersection. For this concrete family the obstruction survives exactly for \(k\le2\). In general, we can choose one compiler and selector for which the existence, at each resolution, of some valid source word retaining a whole four-vertex arc is equivalent to \(\sepP\). What we need to bring back from the building is a reason why an entire arc survives after all the prescribed public readings have been granted.
+
+Write out the door numbers around the cycle. Let \(+\) stand for \(s=0\) and \(-\) for \(s=1\). Starting at \(0^+\), the first three moves are
+\[
+       0^+\longrightarrow 1^-\longrightarrow 2^+
+                      \longrightarrow 0^- .
+\]
+Each adjacent pair shares a wrong sign. The lifts producing those signs are \(2,0,1\), in order. To test the proposed identification of the two ends after three moves, choose lift 1 at each end. The meeting room has indeed stayed in place. Yet these doors open onto the auction on one visit and the restaurant on the other. This tests exactly what survives the first return.
+
+Carry the four positions over to an assignment tree. Use one bit for orientation and the other two for a fixed encoding of the door. In the following convention the first bit gives orientation.
+\[
+\begin{array}{c|cccc}
+ w&0^+&1^-&2^+&0^-\\ \hline
+ \text{three-bit continuation}&010&101&011&110
+\end{array}
+\]
+Take four parent prefixes at the same depth of one formula. Require each parent to be live and to admit exactly the indicated three-bit continuation. Realizing this table alone is easy. Name the four parents by two bits and use one three-literal clause for each name and each continuation bit, imposing its value whenever the name agrees. This also prints the continuation bits in the wiring. We have to give the four prefixes back to the program and ask what it already sees before its first choice.
+
+What is the cost of reporting early? Seeing the sign first lets us leave a single bit saying whether this is the right lift. A note left before learning which room will be requested has to serve every possible question. Take \(m\) such groups of lifts. Send a note of \(h\) bits before learning which group will be requested. Afterwards only the note and two attempts in that group are allowed. For one fixed note at most four layouts can occur in any one group, since five contain a four-vertex arc. Even a joint encoding of the groups leaves at most the product \(4^m\) of their projection sizes for each note. Thus
+\[
+                    6^m\le 2^h4^m.
+\]
+If the group is announced before the note is written, a single bit recording the orientation \(s=0\) or \(s=1\) of that layout suffices. Once it is known, an arbitrary first choice followed by a wrong sign determines the meeting room uniquely. The counting argument also loses its force if the recipient can reopen the entire report from which the note was written. We therefore turn to a physical input that may be reread.
+
+\section{Reconstructing both sides from the intermediate board}\label{sec:st-middle}
+
+Floor four supplied a natural barrier. Why should a solver have to ride a lift if the formula, partial assignment and wire names are already printed in front of it? One possibility was that the complete three-literal instance would not appear until the reverse weave was finished. Yet if the second printing stage is a polynomial-time map \(P\), the reader can run \(P\) on the intermediate board \(M\) and apply any allowed polynomial-time test \(g\) to the resulting board. Then \(g(P(M))\) remains a test of the same kind on the intermediate board. Whatever distinction survives must come from suppression itself. Printing order cannot prevent recomputation.
+
+For a formula \(F\), a prefix \(p\) and a list of two-bit addresses \(a_i\), put
+\[
+ S=\{b\in\{0,1\}:\Live(F,pb)\},\qquad
+ R_i(b)=[b\in S]\,[b=a_{i,0}\ \lor\ b=a_{i,1}].
+\]
+First retain \(S\), the list and a flag specifying whether the rows share a direction. Call this intermediate board \(M\). Both versions require \(S\ne\varnothing\). Their further requirements are
+\[
+             \forall i\ \exists b_i\,R_i(b_i),
+       \qquad \exists b\ \forall i\, R_i(b).
+\]
+Give each row its own variable or use the left variable throughout. Form a disjunction of the two allowed values and repeat the second literal to reach three. Unit constraints rule out unavailable directions. Both sides can now be generated backwards from \(M\). The left reconstructs the available directions, the right expands the selected quantifiers. Both programs can inspect all of \(M\). Producing this exact board, however, requires the extension answers for the two children. If the requests are yet to be chosen and all continuations are to be supported, the one-row requests \(00\) and \(11\) recover these two bits individually. Preparing the note has a cost.
+
+What has been forgotten? Let \(F_c\) force \(X_0=c,X_2=1\), repeating each unit literal three times, and let \(p=c\). The two sources have no common witness. But \(X_1\) remains free, so their boards \(M\) coincide bit for bit under the same requests and flag. No amount of waiting can turn \(M\) alone into a correct original witness for both. On the other hand, take rows \(00,11\). They are individually feasible and admit no common direction. The reader has to know which question it was asked.
+
+Restore all four addresses. When \(S=\{0,1\}\), each row passes on its own. Fix the actual left direction \(b\) and use the K15 junction of Chapter 3 to impose \(b=t\) on the right direction \(t\). Exactly one of the four rows is lost, namely \((1-b,1-b)\). Changing the left solution moves the failed address while preserving the count of four against three. The right side still has a genuine solution. What fails is a return shared with this left solution. To turn that failure into a fourth floor that every route must visit, we need two equally long public words of one decision problem with opposite correct answers.
+
+\huedsection{defense}{How equal-length prefixes retain a common reading}\label{sec:st-pins}
+
+Begin with a suffix posing a single equality question. Let the row and column be \(x,y\in\{0,1\}^E\). In a formula \(\Phi(x,y)\) the first half fixes each variable to \(x_i\) by repeating a literal three times. The second half fixes the same variables to \(y_i\). Satisfiability is exactly equality. With the actual printer for the old two-bit request, the input is
+\[
+ w(x,y)=\langle H_{\operatorname{enc}(\Phi(x,y))},01\rangle
+       =A(x)\,B(y).
+\]
+Each block has fixed length at a given scale. The comparison formula occupies \(6E^2+22E\) bits. With guards, auxiliaries, pairing and the prefix, the actual length is
+\begin{equation}\label{eq:size}
+ W(E)=96E^3+700E^2+404E+72.
+\end{equation}
+Probes receive the entire word, without separate row or column numbers. Here we deliberately return to the old \bits{01} experiment. The truth equivalence in Chapter 7 cannot substitute a different encoding.
+
+\sub{Allowing every positive clock exponent}
+Let \(\mathcal R(x,y)\) consist of the answers on \(w(x,y)\) of all one- and two-state probes at every positive exponent \(d\). The infinite record defines an equivalence relation. We make no assumption that a machine can list it at unit cost.
+
+\begin{theorem}[All binary clocks and a higher-level reader]\label{thm:blind}
+There is a fixed \(K>2\) such that for every \(U\) some \(u\ge U\) gives \(E=3u\) with
+\[
+ \forall x,x',y,\quad\mathcal R(x,y)=\mathcal R(x',y),\qquad
+ x\ne x'\ \Longrightarrow\
+ \Sig_K(w(x,x))\ne\Sig_K(w(x',x)).
+\]
+A fixed polynomial-time program decides the family correctly at every scale. The binary coincidence also holds for the eight rows at \(E=3\).
+\end{theorem}
+\begin{proof}[Proof outline]
+There are sixteen binary operations on two states, with the seeds quantified separately. These paired inputs have fixed length and a fixed first data symbol. A case analysis leaves only the adjacent-XOR parity signal and its affine transforms as possible sources of row dependence. In terms of a shift \(X\) over \(\F\), two reductions act as \(X^{-1}+X\). After \(2^a\) such steps the middle terms cancel, leaving \(X^{-2^a}+X^{2^a}\).
+
+Put \(l=W(3u)+2\). As \(l\) is even, for \(2^d>W\) the data-dependent part vanishes. To cover all remaining \(d\) at once, take \(a\ge64\) and the first \(u\) with \(l\ge2^a\). Equation \eqref{eq:size} gives \(u>100a\) and \(5a(l-2^a)\le2^a\). Thus for \(1\le d\le a\),
+\[
+        2^{ad}\le l^d\le\tfrac54\,2^{ad}.
+\]
+The row-dependent block has length at most \(W/2\). Splitting \(2^{ad}\) steps off the radius \(l^d\) leaves two outer intervals that miss this block, while the column suffix agrees. This covers all exponents simultaneously. At \(E=3\), \(W=10176\), the first thirteen interval inequalities are checked directly and doubling handles the rest.
+
+The higher-level reader scans the second literal of each printed clause and checks consistency of the signs of repeated data variables. The fixed part uses separate labels. This scan works uniformly across the family, so Theorem \ref{thm:level} supplies a fixed level separating all the relevant opposite inputs.
+\end{proof}
+
+\sub{The exact cost of committing early}
+With \(y\) known first, the sender can transmit the one-bit answer to \(x=y\). If a label \(\tau(x)\in\{0,1\}^b\) must be committed before the column and the record are given to the receiver, two rows sharing a label give a wrong answer in a column named by one of them. On the scales of Theorem \ref{thm:blind}, exactly \(E\) bits suffice and are necessary in advance. With the column known first, exactly one bit is necessary and sufficient.
+
+Now allow two different legal readers. Only the right reader's answers on the common requests of this family must factor through \((\tau(x),y,\mathcal R(x,y))\). Let \(S\) be the rows where the two answers differ on the positive diagonal. Both readers must still protect their respective batches on all source words.
+
+\begin{theorem}[Prescribing the disagreement set]\label{thm:mask}
+At a scale with coincident records, for a fixed legal anchor and layout, a specified \(S\) is realizable by two such strategies exactly when
+\[
+ |S|\ge d_b,\qquad d_b=
+ \begin{cases}
+  2^E-2^b+1,&b<E,\\
+  0,& b\ge E.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The left reader must accept each diagonal item. If \(x\ne x'\) share a label, the right reader must reject \((x',x)\), hence also \((x,x)\). Every row free of disagreement needs a private label. When labels are scarce, at least one is needed for the remaining rows, leaving at most \(2^b-1\) private labels. Conversely, give each row in \(S^c\) a private label and let \(S\) share the remaining label when needed. The right reader uses a finite list of positive diagonal boards on which to accept the first request. Elsewhere it falls back to the always-live middle item. Each listed request really is live, so protection extends to other source words as well. For \(S=\varnothing\) index all rows separately. A reader attaining this optimum may depend on the scale and the prescribed set.
+\end{proof}
+
+Put \(M=2^E\). At \(b=E-1\) at least \(M/2+1\) disagreements remain. Leaving exactly one anywhere in the full table requires the same advance capacity as eliminating them all. With eight rows and zero through three bits the minima are \(8,7,5,0\). Seeing one changed cell in an eight-position window does not count the changes outside the window.
+
+\section{Putting the fourth floor across every possible route}\label{sec:st-horizontal}
+
+A converse fact now matters. At a given address many prefixes can agree under one reading convention. Lift the restriction and the program may simply turn to another cell. Why did transferring on floor three fail to remove the barrier in the building? We never needed a particular lift to reach floor four. What every transfer policy had to do was cross from having no report to having one. Turning a vertical fibre across the routes means identifying the cut formed by such transitions in the space of legal histories.
+
+Fix an input \(x\) and equally long rivals \(y_\alpha\) with the opposite answer to the same decision question. Write
+\[
+ Z_\alpha=\{i:x_i\ne(y_\alpha)_i\}.
+\]
+For each \(\alpha\), a deterministic machine correct on these inputs has exactly one transition on \(x\) that \emph{first reads} \(Z_\alpha\). Otherwise replace \(x\) by \(y_\alpha\). Every reading, control state, tape content and next head position can be replayed up to the identical answer. Choosing each next move from the previous readings leaves the induction intact.
+
+For a fixed \(\alpha\), collect these first contacts across histories to obtain a transverse cut. The place and time can both move. With weights \(w_\alpha\ge0\) on the rivals and maximum cell load \(B=\max_i\sum_{\alpha:i\in Z_\alpha}w_\alpha\), a run of \(T\) reads satisfies
+\[
+                     \sum_\alpha w_\alpha\le TB .
+\]
+Charge a rival only when it is first excluded. This count has a low ceiling. A scan of all \(N\) cells meets every nonempty \(Z_\alpha\), so for \(B>0\) the ratio \(\sum w_\alpha/B\) is at most \(N\). To account for a return trip we must ask which message it brought back.
+
+\subsection{How a transfer changes the last site to reach the threshold}
+
+Test equality of two six-bit columns on an intermediate board. A crossing carries one bit to the other column. The return journey may be empty or carry the next bit back. Earlier readings may influence the next location. Use the 27 cuts following cells 34 through 60 between the columns. At each cut reduce the number of equal-column inputs compatible with the messages delivered so far from 64 to at most 4. Call the instant the last cut attains that threshold arrival on floor four. The following two equal-column inputs use the same adaptive rule. Times count transitions.
+\begin{center}\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Common column&Floor four&Last cut&Last exclusion&Halt\\\midrule
+\bits{000001}&308&60&508&511\\
+\bits{101010}&199&34&315&323\\\bottomrule
+\end{tabular}
+\end{center}
+Here each informative crossing halves the compatible set. Both runs reach floor four after \(27\cdot4=108\) informative crossings. By step 308 the second history has long since crossed this threshold. Looking only at cut 60 would miss its decisive move. We can specify the threshold before the run. The remaining quantities must come from one actual history.
+
+\subsection{Making the reverse junction the decision question}
+
+Take one public word \(Y\). Write the forward witness, reverse extensions and their compatibility at a common external address \(a\) as a test \(\operatorname{pass}(Y,a,v)\), including address validity and forward feasibility in the test. In the three-literal board format \(v\) can encode a request, a local assignment and the positions needed to check for a conflict. The closure question is
+\[
+ Y\in L_{\rm ring}\quad\Longleftrightarrow\quad
+ \exists a,\ |a|\le |Y|,\quad
+ \forall v,\ |v|\le |Y|+1\ \Longrightarrow\
+                      \operatorname{pass}(Y,a,v).
+\]
+One address must withstand every return. We need the following concrete family of this closure test. To produce opposite answers we preserve the straight path while changing the junction.
+
+Let \(u,v\) have \(m=k^3\) bits each, indexed by \((i,j,l)\in\{0,\ldots,k-1\}^3\). Print the two words in opposite halves of the formula. The straight phase disables three selectors and has a fixed legal solution. In the other phase each selector must choose exactly one item. The first two choose \(i,j\) and the third chooses \((l,b)\). Write the selection bits as \(A_i,B_j,C_{l,b}\). For each cell the left half contains
+\[
+       \neg A_i\lor\neg B_j\lor
+          \neg C_{l,1-u_{ijl}},
+\]
+while the right half forbids \(C_{l,v_{ijl}}\) together with \(A_i,B_j\). At the selected cell both \(b=u_{ijl}\) and \(b\ne v_{ijl}\) must hold. Conversely any difference supplies a legal choice. The second phase is feasible exactly when \(u\ne v\).
+
+The selectors themselves use three-literal clauses. With incoming flag \(t\), selection bit \(s\) and outgoing flag \(n\), require \(t\Rightarrow s\lor n,\ s\Rightarrow t,\ n\Rightarrow t,\ \neg(s\land n)\), and terminate with flag zero. An initial one selects exactly one cell and an initial zero selects none. Pair each data clause with a tautology containing the complementary index to cancel the variation in unary length with the data bit.
+
+Use the eight-corner junction and reserve common positions for the two address bits. Put an eight-bit candidate label and the address ahead of the formula, shifting its variables by ten. Fix the first two label directions to zero and identify the third with the selector switch. The label read at a corner pair \((i,j)\) is their XOR. At each of the four two-bit addresses the legal cells are therefore exactly
+\[
+                 j=i\quad\lor\quad
+          (j=i\oplus\bits{001}\ \land\ u\ne v).
+\]
+Equal columns give the identity. Unequal columns give two entries per column and destroy every odd column parity. The straight diagonal always exists, yet the exchanging phase prevents closure at every address. For the resulting public word \(Y_k(u,v)\) we obtain
+\begin{equation}\label{eq:st-wall}
+                    Y_k(u,v)\in L_{\rm ring}
+                          \quad\Longleftrightarrow\quad u=v .
+\end{equation}
+All four addresses belong to one input. This quantifier is what allows a later choice of cut to concern the original question.
+
+\subsection{Crossing records and splicing}
+
+Place the selector chains and common padding between the data blocks. The three chains have \(k,k,2k\) choices. Add \(k^3+1\) copies of a closing clause requiring a fresh variable of index \(8k+1\) to be true when the switch is on. It preserves the legal choices and costs \(32k+18\) bits per copy before shifting. Pairing prints each bit twice, leaving \(C_k=64k^4\) distinct cuts in the middle. The data contribute \(4k^3\) clauses, with another \(16k+3+k^3+1\) from the chains and the closing clauses. Each index costs \(O(k)\), and the fixed header and clock padding increase length by only a constant factor. Thus the actual length is \(N_k=\Theta(k^4)\). At any selected cut the left half of \(Y_k(u,u)\) joined to the right half of \(Y_k(v,v)\) is exactly \(Y_k(u,v)\), bit for bit.
+
+Fix a deterministic decider with one read-only input head moving at most one cell at a time, a fixed number of work tapes and a rereadable output tape. Allow arbitrary reversals and repeated reads. On the positive input \(Y_k(v,v)\) record, immediately after each crossing of cut \(i\), the control, all writable tapes and their head positions. Denote this sequence by \(f_i(v)\). The initial side and crossing count determine the direction and landing point of the input head.
+
+If \(f_i(u)\) is a prefix of \(f_i(v)\), follow the left and right segments of the two real computations alternately. The matching record at each crossing permits a switch to the other computation. Once the shorter record is exhausted, take its terminal segment on the side where it ended. Interchanging the two sources if necessary gives an acceptance of \(Y_k(u,v)\) or \(Y_k(v,u)\). For \(u\ne v\) this contradicts \eqref{eq:st-wall}. The complete records at each cut are therefore prefix-free. Only the messages carried across are compared. The machine may have read different original words on either side.
+
+\subsection{Fixing the information level before the route}
+
+Return to one positive run on \(Y_k(u,u)\). After step \(t\) the record at cut \(i\) is \(p_i(t)\). Put
+\begin{equation}\label{eq:st-progress}
+ \begin{aligned}
+ V_i(t)&=\{v:p_i(t)\preceq f_i(v)\},\\
+ D(t)&=\sum_{i=1}^{C_k}\bigl(m-\lceil\log_2 |V_i(t)|\rceil\bigr).
+ \end{aligned}
+\end{equation}
+Each set contains \(u\), starts with \(2^m\) elements and ends with one by prefix-freeness. Hence \(D\) increases weakly from zero to \(C_km=64k^7\). For every integer \(0\le d<64k^7\) specified in advance there is exactly one step with
+\[
+                        D(j)\le d<D(j+1).
+\]
+A single move crosses at most one cut, so only one cut \(i\) makes progress at this step. Take \(v\in V_i(j)\setminus V_i(j+1)\). It was compatible with all messages at that cut and now ceases to be so. Splicing its right half to the left half for \(u\) gives an equally long \(Y_k(u,v)\) disagreeing with \(Y_k(u,u)\) at all four legal addresses. The same rival has already been selected before we choose how to tour the four addresses. The fibre can move while the information threshold precedes the program.
+
+We cannot yet charge one step per level. A single message can exclude many rivals. Returning an entirely predictable message excludes none. We therefore replace the number of levels crossed by the actual cost of the indispensable part of the record.
+
+\begin{theorem}[Prefix cost of a single actual run]\label{thm:st-cost}
+There is a sequence of positive inputs \(Y_k(u_k,u_k)\) such that for every machine \(M\) of the above form correct on \(L_{\rm ring}\), at all sufficiently large scales depending on \(M\), every prefix \(t\) of its run satisfies
+\[
+ D(t)\le W_M(t)+C_k(\ell_k-1),\qquad
+ W_M(t)\le A_M\sum_{j<t}(s_j+1).
+\]
+Here \(\ell_k=6+5(1+\lfloor\log_2 k\rfloor)\), and \(s_j\) bounds the extent of writable tapes after transition \(j\) in the convention below. The cost \(W_M(t)\) charges only crossings that exclude rivals. The constant \(A_M\) is independent of the input and the time.
+\end{theorem}
+\begin{proof}
+In each tree of records, delete the next symbol at a node if every compatible input gives that symbol. A terminal leaf cannot also have successors. Retain symbols at branch points. Along an actual path each unbranched edge carries its entire set of candidates to the next node. Thus deletion preserves the compatible sets. Give each retained symbol a prefix-free binary encoding. Write \(b_i(t)\) for the bits emitted up to this time.
+
+Fix a cut and a machine. In general, let \(f(v)\) be a binary record and \(V(p)=\{v:p\preceq f(v)\}\). For any \(H\ge1\),
+\[
+ \left|\{v:\exists p\preceq f(v),\ |V(p)|\,2^{|p|}\le H\}\right|\le H .
+\]
+Take only the first qualifying prefix on each path where one exists. The distinct prefixes so obtained form an antichain. Each covers at most \(H2^{-|p|}\) inputs. Summing and applying Kraft's inequality proves the bound. A program may choose its crossing time without incurring a separate union over times.
+
+List the correct finite machine descriptions, allowing repetitions. This uses countability and requires no effective decision of correctness. At scale \(k\) take all \(C_k\) cuts for each of the first \(k\) machines, with \(H=2^{m-\ell_k}\). For large \(k\) the union of the exceptional sets has size at most \(64k^5H<2^m\). Choose \(u_k\) outside that union, choosing arbitrarily at small scales. For each fixed machine, eventually at every cut and every prefix,
+\[
+       2^{m-\ell_k}< |V_i(t)|2^{b_i(t)} .
+\]
+Rounding gives \(m-\lceil\log_2|V_i(t)|\rceil\le b_i(t)+\ell_k-1\). This is why a single input sequence can precede the quantifier over machines.
+
+Let there be \(q\) control states and \(b\) work tapes. Suppose each writable head lies at most at \(s+1\), with blank cells from \(s+2\) onwards. Use a unary header for the extent \(s\) and \(q\) indicator bits for the control. Each cell uses two bits for its ternary symbol and one head marker. Including the output tape, a retained crossing costs at most
+\[
+ c_M(s)=s+1+q+3(s+2)(b+1)
+        \le (q+6(b+1)+1)(s+1).
+\]
+One may encode the least sufficient extent, with any bound \(s_j\) valid at that step supplying an upper estimate. Sum \(c_M(s_j)\) over the retained crossings among the first \(t\) transitions to obtain \(W_M(t)\). Each step is charged at most once, so \(\sum_i b_i(t)\le W_M(t)\). Adding the bounds for the cuts proves the result with \(A_M=q+6(b+1)+1\).
+\end{proof}
+
+Stop the clock just after first crossing \(d\). The cost already incurred is at least \(d+1-C_k(\ell_k-1)\). At halting, with maximum writable extent \(S\) and time \(T\) on this run,
+\[
+       A_M(S+1)T\ge 64k^4(k^3-\ell_k+1)
+                     =\Omega(N_k^{7/4}).
+\]
+The prefix bound borrows no future space. The length \(N_k\) belongs to the closure boards, a different encoding from \eqref{eq:size}. Chapter \ref{sec:13} will calculate the corresponding product separately for the latter.
+
+\subsection{After the crossing has been paid for}
+
+We can now ask the question of a program that really crosses the cut. Checking the two data blocks for equality decides this family. A charge that we had hoped would keep every polynomial-time program below floor four can in fact be paid by a polynomial-time program transporting one bit at a time. A proof using only answers on this family has not yet used global correctness. We need a new legal input preserving the addresses and straight witnesses while defeating the particular control program on the return.
+
+Fix a formula \(F\) and increase all its variable indices by six to give \(\rho_6F\). Put
+\[
+ H_b(F)=(\neg x_3)\land(\neg x_4)\land x_5
+           \land[x_5=b]\land\rho_6F .
+\]
+Here \(H_b\) is a local constraint, distinct from the two-bit request construction preceding \eqref{eq:size}. Reserve \(x_0,x_1\) for the address. Put this formula on the switching branch, retain the straight branch, expand into three-literal form and pad as before. Denote the resulting board by \(B_b(F)\). The straight branch is feasible at all four addresses. The switch requires \(x_5=1=b\) and a satisfying assignment of \(F\). Thus
+\begin{equation}\label{eq:st-screen}
+ B_0(F)\in L_{\rm ring},\qquad
+ B_1(F)\in L_{\rm ring}\ \Longleftrightarrow\ F\notin\SAT .
+\end{equation}
+One particular control program for the preceding family tests a list of switch candidates of a prescribed form. The first slot value and the next flag are complementary, so at least one of positions 3 and 4 is one. The two new negative units exclude the entire list. The control declares both boards closed. For a satisfiable source it errs on the second one. A program able to cross the preceding cut has now supplied an actual counterexample on a new instance.
+
+The equally long boards agree on the first six clauses. Two literals of the seventh change polarity. Clause encoding and outer pairing each duplicate the sign bit once. Numbering from one, the entire difference set is
+\[
+             Z=\{633,634,635,636,693,694,695,696\}.
+\]
+On this pair alone, agreement on a set of positions \(J\) forces agreement of answers exactly when \(F\in\SAT\Rightarrow J\cap Z\ne\varnothing\). The least number of distinguishing positions is therefore \([F\in\SAT]\). But a program can always read cell 633 at an excess of at most one bit. It then knows \(b\). When \(b=1\) it still needs the closure verdict. Requiring it to compute the minimum charge before it is allowed to read the bit would change the task.
+
+The fourth floor can indeed cut across all routes. Once it is reached, however, the old rival is excluded. If it was the last rival, the difficulty disappears. We next let the very act of obtaining an old answer change the question that follows.

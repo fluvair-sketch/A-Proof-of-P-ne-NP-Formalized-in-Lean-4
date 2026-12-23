@@ -1,0 +1,125 @@
+{
+  "scope": "Finite computations only. K15 and the independent prefix boards have different inputs.",
+  "python": "3.13.2",
+  "runs": 21,
+  "all_passed": true,
+  "sha256": {
+    "question.json": "1a48f501ed27745533e313338efaf1bb9a1681f4be5e16503efbf836db5f103b",
+    "K15.json": "1f5d6aca25105d4008243b99ef724d1d555efd8ddf9d47f1be8e3e29b978700e",
+    "checks/loom/critical.bin": "f58b9d77cb2cab0e3fca5999e2dfc05918ef1cd59d9fcdeedfe485f5f80faee2"
+  },
+  "normalization": {
+    "positions": "zero-based, vertex 0 printed first",
+    "signed_gap": "(score of lifted return - score of lifted comparison) / delta",
+    "histogram_order": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "regenerated": {
+    "rows": 67,
+    "columns": 531441,
+    "domain": "14-bit prefixes in checks/loom/core.json",
+    "byte_count": 8901754
+  },
+  "checkpoints": {
+    "solver_first.py": [
+      "greedy 110000000000001 score 276010557434802304353 gap -908676355956735366 accepted 0",
+      "repair 100000101001001 score 276919233790759039719 gap 0 accepted 1"
+    ],
+    "source.py": [
+      "6EB D92 060 F69 D73 97C 498 4E6",
+      "100000101001001 bad rows []",
+      "bad rows [0, 3, 4] packed residuals 29A 000"
+    ],
+    "single.py": [
+      "15/15 edges, all 45 incidences",
+      "false positives under weight only 3002 distinct differences 32768"
+    ],
+    "reduction/regular.py": [
+      "all 131072 tested",
+      "(15, 60) (332, 256) 2304 1536 (23808, 23808)",
+      "0x4941 (5, 103, 7936) 71424"
+    ],
+    "switchboard.py": [
+      "nullity 3148 = 76 + 2 x 1536",
+      "regular rows/variables 68169 three row indices [2196, 2197, 2198]",
+      "target B has 1 preimage; target B+delta has 32767 preimages."
+    ],
+    "return_check.py": [
+      "greedy original failed rows [0, 5, 7, 8, 10, 11, 13, 14] packets 60B 97D",
+      "greedy signed gap histogram (-1,0,+1) [0, 32767, 1]",
+      "repair signed gap histogram (-1,0,+1) [32767, 1, 0]"
+    ],
+    "checks/check_board.py": [
+      "Nine points: 422 bits, 1 level-two type, free optimum 1, typed optimum 3."
+    ],
+    "checks/check_weaving.py": [
+      "63 nonzero pairs",
+      "23,224,320 complete tables per odd filling.",
+      "all 417,199 subspaces checked."
+    ],
+    "checks/check_inside_out.py": [
+      "256 distinct symbols",
+      "exact-one at zero twist 9 vs 10.",
+      "26406 ordered profile and translation cases."
+    ],
+    "checks/check_path.py": [
+      "equal coordinates 1026 of 1026",
+      "minimum switches on a single signature: 1"
+    ],
+    "checks/check_prefix_filter.py": [
+      "(generated, types, kept) [(2, 2, 2), (4, 1, 0)]",
+      "Toy mark-preservation and soundness checks: 6144"
+    ],
+    "checks/check_case_iv.py": [
+      "1275 representative runs, 331 losses",
+      "Verified-path survival checks across both searches: 10240"
+    ],
+    "checks/check_qbase.py": [
+      "Original board: 201 clauses; both 10366-bit words. All 64 completions checked.",
+      "Selected ternary: 36 equal. Extra splitter: 2/0."
+    ],
+    "checks/check_iv_q.py": [
+      "Compiled variables 948 clauses 1644 tautologies 54 prefix 624",
+      "same 9597950 bits and 1026 identical level-2 entries.",
+      "Witness, residual and clause checks: 1536"
+    ],
+    "checks/check_memory.py": [
+      "254 schedules x 4 seeds; 13320 uniform star laws",
+      "4096 cases, 2816 increments, 1280 unchanged."
+    ],
+    "local/run.py": [
+      "all 65535 prefix names: {'A': 32890, 'B': 32645}",
+      "unequal A/B coordinates 32",
+      "10 a=1 lanes 16 accepted 3 bins [6, 196606, 196602, 131074]",
+      "11 a=1 lanes 0 accepted 0 bins [0, 196608, 196608, 131072]",
+      "checked lanes: 16777216"
+    ],
+    "release/k15_board.py": [
+      "1088 visits; 1026 distinct deletion batches",
+      "First loss of the union: depth 6 prefix 100000",
+      "real program hits 32/1024",
+      "first complete scans [30, 31, 32]"
+    ],
+    "linked.py": [
+      "504 distinct nonzero lifted characters",
+      "-4101/32752 -4101/32752"
+    ],
+    "predict.py": [
+      "All sign entries evaluated: 16769024",
+      "decoded 100000101001001 signed correlation -4095/8188 original verifier 1"
+    ],
+    "checks/loom/replay.py": [
+      "5304 blocks with no one-read solver; every one of 531441 normalized first probes fails",
+      "exact 67-by-67 identity",
+      "optimal route: 67 -> [21, 3, 1]",
+      "upgrades at 2, 14, 67 only."
+    ],
+    "checks/check_q_rows.py": [
+      "16384 public rows, 524288 assignments, 1080 live rows.",
+      "101110 and 000001 excludes 6400 dead rows."
+    ]
+  }
+}

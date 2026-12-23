@@ -1,0 +1,12 @@
+Base: 4096 addresses, mutual pair; both diagonal no-loop tests pass.
+Star: 1 extra bit(s), 2 mutual pairs, 6 arrows; 4 in-star rules checked, canonical rules split 1.
+Star: 2 extra bit(s), 4 mutual pairs, 20 arrows; 256 in-star rules checked, canonical rules split 3.
+Readouts: all 8192 one-site multisets agree; window 0011 vs 0110, Walsh sum 0.
+Matching: canonical optimum checked on 4096 loopless four-label digraphs.
+Nominal 95: ab=00, lattice=False, small=True, peak=1/4096
+Nominal 95: ab=01, lattice=True, small=False, peak=1
+Nominal 95: ab=10, lattice=True, small=False, peak=1
+Nominal 95: ab=11, lattice=False, small=True, peak=1/4096
+Control 96: both precision tests pass.
+Mux: adaptive 2, nonadaptive 3; D* distance 2, disjoint cuts 2 -> 1 (256 subsets, 675 probe edges).
+All finite checks passed.

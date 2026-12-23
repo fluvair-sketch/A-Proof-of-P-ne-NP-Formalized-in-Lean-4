@@ -1,0 +1,52 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,oneside,openany]{report}
+\newif\ifzh \zhfalse
+\def\PaperTitle{Toward a Proof of P ≠ NP in Lean 4}
+\input{style}
+\begin{document}
+\pagenumbering{roman}
+\pdfbookmark[0]{\PaperTitle}{start}
+\cover
+\noindent
+Can a verifier reject a valid witness because a solver changed its choice of witness? We study this question through prefix search for 3-SAT, multiplicative complexity and arithmetic decompositions. The order of two operations matters. A program may select a different answer for each challenge, whereas a single witness must pass all challenges on its original input.
+
+We give exact bounds for several restricted models. On a board of 252 words two realizations use 163 and 164 product gates. For a fixed history, a joint price bound detects overlap between two paid linear maps. At equality the maps admit independent recombination. This yields a test that can be chosen after the decomposition has been fixed.
+
+We assemble three conditional outcomes in Chapter~18. A reliable gate discards a live ticket, the joint price exceeds its baseline, or a short circuit passes every check. An explicit hypothesis connects a local test to the third outcome. In the final two-row experiment, the refusal table changes from \(0000\) to \(0001\). We prove that the last rejection can be correct and that loss of a selected witness can coexist with a valid replacement. The proposed implication from a reverse test to rejection on the original question remains unproved. The Lean~4 development identifies its logical strength. The separation of \(\mathsf P\) and \(\mathsf{NP}\) remains open.
+
+\keyline{computational complexity, quantifier transfer, orthogonal weaving, observation fibres, multiplicative complexity, arithmetic tensors}
+
+\clearpage
+\begingroup
+\pagestyle{front}
+\linespread{1.085}\small\setlength{\parskip}{0pt}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents\clearpage
+\endgroup
+\pagenumbering{arabic}
+\input{en/ch01}
+\input{en/ch02}
+\input{en/ch03}
+\input{en/ch04}
+\input{en/ch05}
+\input{en/ch06}
+\input{en/ch07}
+\input{en/ch08}
+\input{en/ch09}
+\input{en/ch10}
+\input{en/ch11}
+\input{en/ch12}
+\input{en/ch13}
+\input{en/ch14}
+\input{en/ch15}
+\input{en/ch16}
+\input{en/ch17}
+\input{en/ch18}
+\input{en/ch19}
+\input{en/ch20}
+\appendix
+\runninghue{ink}
+\input{en/origins}
+\input{en/comparisons}
+\input{references}
+\end{document}

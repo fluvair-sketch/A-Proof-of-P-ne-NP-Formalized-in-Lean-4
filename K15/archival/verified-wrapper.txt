@@ -1,0 +1,5 @@
+253 words: projection, affine masks, all 63 single leaks and all 64 prefix ranks verified.
+64009 ordered pairs: both actual crossings, record involution, marked readback and recentering verified.
+252 words: projection, affine masks, all 63 single leaks and all 64 prefix ranks verified.
+63504 ordered pairs: both actual crossings, record involution, marked readback and recentering verified.
+PASS. Exact finite algebraic checks only; general pricing uses the proofs.

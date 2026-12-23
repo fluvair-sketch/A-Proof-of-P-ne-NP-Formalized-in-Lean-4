@@ -1,0 +1,11 @@
+Suppression FIRST: 165 -> 164. Original task held fixed.
+Solver: 164 ANDs; all 253 words of B3 and every r verified
+B* affine pairs: u=t=p_63 p_64; 29 varying shifts, 30 varying pivot replacements
+  Deleted 1 + 63 ANDs; all 100 ordered leg pairs and 64 W outputs match
+Deletion SECOND: 164 -> 100 -> 93; full inner inverse survives.
+The first 30 columns vanish under the tests; these are not 30 more physical deletions.
+Binary factorization: 34 outputs through 34 channels.
+Binary factorization: 8 outputs through 8 channels.
+Same F and Zhat; paid widths 1+7, heights 0, lattice error divisible by 4096, small error 0.
+Actual charge = 12*(1+7) = 96. No strict discount.
+PASS

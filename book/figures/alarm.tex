@@ -1,0 +1,44 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={font=\sffamily\fontsize{9.7}{11.5}\selectfont,inner sep=1.2pt,text=ink},
+ clkHead/.style={anchor=west,font=\sffamily\bfseries\fontsize{10.4}{12.5}\selectfont},
+ clkSub/.style={font=\sffamily\fontsize{9}{11}\selectfont,text=soft}]
+% Equal horizontal distances in panel A are equal durations.
+\node[clkHead] at (.02,6.05) {\textcolor{sea}{A}\quad\bi{跨过 2048 秒，刻度变宽}{The step size doubles at 2048 seconds}};
+\draw[ink,line width=.7pt,-{Stealth[length=2mm]}] (.32,4.64)--(14.69,4.64);
+\foreach \i in {1,...,8}{\draw[ink,line width=.67pt] ({7.4-.82*\i},4.51)--++(0,.26);}
+\foreach \i in {1,...,4}{\draw[ink,line width=.67pt] ({7.4+1.64*\i},4.51)--++(0,.26);}
+\draw[sea,line width=1.45pt] (7.4,4.39)--(7.4,5.02);
+\fill[sea] (7.4,4.64) circle(2pt);
+\node[anchor=north,text=sea] at (7.4,4.31){\(t_0=2048\,\mathrm{s}\)};
+\foreach \a/\b/\m/\val in {3.30/4.12/3.71/{2^{-13}\,\mathrm{s}\simeq122.07\,\mu\mathrm{s}},9.04/10.68/9.86/{2^{-12}\,\mathrm{s}\simeq244.14\,\mu\mathrm{s}}}{
+ \draw[sea!70,line width=.55pt] (\a,4.84)--(\a,5.29) (\b,4.84)--(\b,5.29);
+ \draw[sea,line width=.7pt,{Stealth[length=1.35mm]}-{Stealth[length=1.35mm]}] (\a,5.13)--(\b,5.13);
+ \node[anchor=south] at (\m,5.26){\(\val\)};}
+\node[clkSub] at (2.9,4.23){\bi{进位前}{Before the boundary}};
+\node[clkSub] at (11.46,4.23){\bi{进位后}{After the boundary}};
+\draw[wire!70,line width=.49pt] (.08,3.67)--(14.69,3.67);
+% A separate, magnified ruler at the end of the cast.
+\node[clkHead] at (.02,3.27){\textcolor{sea}{B}\quad\bi{从按键时刻起，再看读条的末段}{A closer look at the end of the cast}};
+\node[clkSub,anchor=east] at (14.7,3.27){\bi{单位为进位后的格数}{Ticks since \(t_0\)}};
+\fill[barrier!8] (5.4,.98) rectangle (6.2,2.25);
+\fill[sea!8] (6.2,.98) rectangle (9.4,2.25);
+\draw[ink,line width=.72pt,-{Stealth[length=2mm]}] (.29,1.09)--(14.69,1.09);
+\foreach \i/\xx in {818/1.4,819/5.4,820/9.4,821/13.4}{
+ \draw[ink,line width=.65pt] (\xx,.94)--(\xx,1.25);
+ \node[anchor=north] at (\xx,.87){\(\i\)};}
+\draw[barrier,line width=1pt] (5.4,1.1)--(5.4,1.86)--(4.86,1.86);
+\fill[barrier] (5.4,1.09) circle[radius=2.45pt];
+\node[anchor=east,text=barrier] at (4.76,1.86){\bi{闹钟到点}{Alarm rings}};
+\node[anchor=east,clkSub] at (4.76,1.39){\(0.199951171875\,\mathrm{s}\)};
+\draw[sea,line width=1pt] (9.4,1.1)--(9.4,1.86)--(9.94,1.86);
+\fill[sea] (9.4,1.09) ++(0,.106)--++(.106,-.106)--++(-.106,-.106)--++(-.106,.106)--cycle;
+\node[anchor=west,text=sea] at (10.04,1.86){\bi{秒表已满 0.2 秒}{Stopwatch reaches 0.2 s}};
+\node[anchor=west,clkSub] at (10.04,1.39){\(0.2001953125\,\mathrm{s}\)};
+\draw[densely dashed,ink,line width=.75pt] (6.2,.94)--(6.2,2.48);
+\node[anchor=south] at (6.2,2.48){\(0.2\,\mathrm{s}=819.2\)\,\bi{格}{ticks}};
+\draw[ink,line width=.65pt] (6.11,1.09)--(6.29,1.09);
+\end{tikzpicture}
+\figcap{alarm}{\bi{二进制单精度的时间刻度。上图在相同的时间尺度下比较进位前后的格距。下图放大读条末段。第 819 格离约定时刻最近，第 820 格才是首个不少于所需时长的刻度。}{The binary32 time grid. The upper scale compares the spacings on either side of the boundary. On the enlarged lower scale, tick 819 is nearest to the deadline. Tick 820 is the first to span the full duration.}}
+\end{figure}

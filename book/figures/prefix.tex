@@ -1,0 +1,50 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  wpMuted/.style={draw=soft!58,line width=.6pt},
+  wpStrong/.style={draw=sea,line width=1.25pt},
+  wpWord/.style={font=\ttfamily\fontsize{10.5}{11}\selectfont,fill=white,inner sep=2pt},
+  wpCap/.style={font=\sffamily\bfseries\fontsize{10}{11}\selectfont,inner sep=1pt}]
+\node[wpCap,anchor=west] at (0,5.48) {\bi{赋值树}{Assignment tree}};
+\node[wpCap,anchor=west] at (6.91,5.48) {\bi{固定前缀后的见证}{Witnesses at a fixed prefix}\quad \(p=\mathtt{01}\)};
+\draw[wire,line width=.6pt] (0,5.14)--(5.69,5.14) (6.91,5.14)--(15.02,5.14);
+\foreach \x/\lev in {.28/0,1.86/1,3.44/2,5.12/3}{
+  \node[tag] at (\x,4.80) {\(d=\lev\)};}
+\draw[wpMuted] (.28,2.29)--(1.86,1.13)--(3.44,.55)
+  (1.86,1.13)--(3.44,1.71)
+  (1.86,3.45)--(3.44,4.03);
+\foreach \ym in {4.03,1.71,.55}{
+  \draw[wpMuted] (5.12,\ym+.29)--(3.44,\ym)--(5.12,\ym-.29);}
+\draw[wpStrong] (.28,2.29)--(1.86,3.45)--(3.44,2.87)
+  (5.12,3.16)--(3.44,2.87)--(5.12,2.58);
+\foreach \x/\y/\word in {1.86/1.13/1,3.44/4.03/00,3.44/1.71/10,3.44/.55/11,
+   5.12/4.32/000,5.12/3.74/001,5.12/2.00/100,5.12/1.42/101,5.12/.84/110,5.12/.26/111}{
+  \node[wpWord,text=soft] at (\x,\y) {\word};}
+\node[fill=white,inner sep=2pt] at (.28,2.29) {\(\epsilon\)};
+\node[wpWord,text=sea] at (1.86,3.45) {0};
+\node[wpWord,fill=sea,text=white,inner xsep=4pt,inner ysep=3pt] at (3.44,2.87) {01};
+\node[wpWord,text=sea] at (5.12,3.16) {01\textbf{0}};
+\node[wpWord,text=sea] at (5.12,2.58) {01\textbf{1}};
+\draw[sea,line width=.76pt,-Stealth] (5.53,3.16)..controls (6.22,3.16) and (6.38,3.45)..(7.05,3.45);
+\draw[sea,line width=.76pt,-Stealth] (5.53,2.58)..controls (6.22,2.58) and (6.38,2.29)..(7.05,2.29);
+\foreach \x/\lab in {7.52/w,9.46/R,11.39/S,13.84/{R\wedge S}}{
+ \node at (\x,4.61) {\(\lab\)};}
+\draw[ink,line width=.7pt] (6.91,4.15)--(15.02,4.15) (6.91,1.60)--(15.02,1.60);
+\draw[wire,line width=.5pt] (8.47,4.15)--(8.47,1.60) (12.58,4.15)--(12.58,1.60);
+\fill[barrier!5] (12.61,1.64) rectangle (15.02,4.11);
+\foreach \y/\n/\a/\b in {3.45/0/9.46/11.39,2.29/1/11.39/9.46}{
+  \node[wpWord] at (7.52,\y) {\n};
+  \fill[sea] (\a,\y) circle[radius=.25];
+  \node[text=white] at (\a,\y) {\(1\)};
+  \node[text=soft] at (\b,\y) {\(0\)};
+  \node[text=barrier] at (13.84,\y) {\(0\)};
+}
+\node at (7.52,1.04) {\(\exists w\)};
+\foreach \x in {9.46,11.39}{\node[text=sea] at (\x,1.04) {\(\mathbf{1}\)};}
+\node[text=barrier] at (13.84,1.04) {\(\mathbf{0}\)};
+\draw[sea,line width=.7pt] (8.90,.85)--(8.90,.65)--(11.95,.65)--(11.95,.85);
+\node[tag,text=sea] at (10.42,.26) {\bi{各取一个见证}{Separate witnesses}};
+\node[tag,text=barrier] at (13.84,.26) {\bi{无共同见证}{No common witness}};
+\end{tikzpicture}
+\figcap{prefix}{\bi{在前缀 \bits{01} 下，两个子叶的末位分别为 \(0\) 和 \(1\)。逐列取存在量词，\(R\) 与 \(S\) 各有一行取真。先在同一行取合取，末列处处为零。}{The two leaves below \bits{01} end in \(0\) and \(1\). Quantifying down the columns gives a witness for each of \(R\) and \(S\). Taking the conjunction within a row first leaves the last column identically zero.}}
+\end{figure}

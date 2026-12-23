@@ -1,0 +1,171 @@
+{
+  "kernel": {
+    "odd_fillings": 128,
+    "scans": 32768,
+    "sum": 1
+  },
+  "four": [
+    {
+      "source": false,
+      "controls": 15,
+      "requests": {
+        "111100": 0,
+        "111010": 0,
+        "111000": 1,
+        "111110": 0
+      }
+    },
+    {
+      "source": true,
+      "controls": 16,
+      "requests": {
+        "111100": 1,
+        "111010": 0,
+        "111000": 1,
+        "111110": 0
+      }
+    }
+  ],
+  "labels": {
+    "partitions": 4140,
+    "bits_minimum_sets_first_second": [
+      [
+        0,
+        8,
+        1,
+        96,
+        0
+      ],
+      [
+        1,
+        7,
+        9,
+        84,
+        12
+      ],
+      [
+        2,
+        5,
+        93,
+        60,
+        36
+      ],
+      [
+        3,
+        0,
+        256,
+        0,
+        96
+      ]
+    ]
+  },
+  "clocks": {
+    "binary32_ticks": [
+      819,
+      820
+    ],
+    "seconds_apart": 0.000244140625,
+    "round_three_percent": [
+      53.125,
+      46.875
+    ]
+  },
+  "geometry": [
+    {
+      "E": 1,
+      "widths": 2,
+      "prices": [
+        12,
+        12,
+        8
+      ]
+    },
+    {
+      "E": 2,
+      "widths": 4,
+      "prices": [
+        56,
+        40,
+        32
+      ]
+    },
+    {
+      "E": 3,
+      "widths": 8,
+      "prices": [
+        180,
+        108,
+        96
+      ]
+    },
+    {
+      "E": 4,
+      "widths": 16,
+      "prices": [
+        496,
+        272,
+        256
+      ]
+    },
+    {
+      "E": 5,
+      "widths": 32,
+      "prices": [
+        1260,
+        660,
+        640
+      ]
+    },
+    {
+      "E": 6,
+      "widths": 64,
+      "prices": [
+        3048,
+        1560,
+        1536
+      ]
+    }
+  ],
+  "eight": {
+    "length": 10176,
+    "finite_checks": 13
+  },
+  "conditional_mana": {
+    "illustrative_opening": [
+      [
+        "two Counterfeit Coins",
+        3
+      ],
+      [
+        "Preparation + Passage",
+        3
+      ],
+      [
+        "Dancer + Coin",
+        2
+      ],
+      [
+        "Shadowstep + Dancer + Coin",
+        3
+      ],
+      [
+        "Preparation + Passage",
+        3
+      ],
+      [
+        "Brann",
+        0
+      ],
+      [
+        "Shadowstep + Dancer + Coins",
+        2
+      ],
+      [
+        "Pupil",
+        0
+      ]
+    ],
+    "before_ETC": 8,
+    "after_ETC_and_Enthusiast": 1
+  }
+}

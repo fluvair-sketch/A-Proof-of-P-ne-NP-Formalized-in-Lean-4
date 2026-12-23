@@ -1,0 +1,292 @@
+\sect[ink]{The final transfer of quantifiers}
+
+At the end of Chapter 14 two short codes each knew how to evade the current challenge. Alternating them let the failing row move indefinitely. We try to prevent this by choosing the code earlier. How early can the choice be made? First extend one observation across many rows, then extend the effect of an actual write across all times of the same type. Only then ask whether the local proofs for different types fit one original budget.
+
+\section{Which quantifiers can move once the observation is fixed?}\label{sec:fixed-observation}
+
+Fix the packet and an observation with $K$ labels. An assignment $a$ specifies the labels retained on the sea side. Write $R(r,a)$ for passing row $r$. We fix the coordinates of the guard. The solver can still read its own entire public input. For the three original kinds of rules we have
+\begin{equation}\label{eq:horn-small}
+ \bigl[\forall S,\ |S|\le K+1\Rightarrow
+ \exists a_S\ \forall r\in S,\ R(r,a_S)\bigr]
+ \quad\Longleftrightarrow\quad \exists a_*\ \forall r,\ R(r,a_*).
+\end{equation}
+
+Start with the empty set. Record an initial or KEEP row only when it forces a new label. At most $K$ rows are recorded, forming $S_0$. Induction in order of insertion shows that every assignment passing $S_0$ contains the resulting least positive closure $a_*$. This list is fixed before seeing the forbidden rows. For each forbidden row $r$ the left side permits a fresh assignment passing $S_0\cup\{r\}$. Shrinking it to $a_*$ preserves this prohibition. The same $a_*$ therefore passes every row. Restriction proves the converse.
+
+Two labels explain the extra row. Require acceptance of zero, acceptance of one whenever zero is accepted, and rejection of one. Any two requirements can hold, but all three cannot. For a finite menu of observations with $K_i$ labels, raise the bound to $\sum_i(K_i+1)$. Even allowing each small set of rows its own choice from the menu, one observation works globally. Otherwise combine the individual counterexamples. Finiteness concerns the \emph{observation schemes}. Adding arbitrary observations after a refutation invalidates this particular row bound.
+
+\section{From a counterfactual position to a fixed action}\label{sec:fixed-action}
+
+Add an unreachable transition to the empty-input example. In state 3 with all three heads reading blanks, write one on the output. The condition $A$ associating odd states with odd addresses excludes state 1 at input cell 2 but admits state 3 at cell 3. The condition $B$ forbidding two low state bits both equal to one does the reverse. Attaching $A\land B$ to the same output protection removes both counterexamples. State 1 at cell 3 still needs correctness on the empty input.
+
+On this new 40-bit calibration packet the three lengths are $24\,184$, $25\,225$ and $29\,761$ bits. The third code uses 29 gates and passes within $40^3=64\,000$ bits. Two insufficient proofs succeed together because they exclude different old premises while their other commitments survive conjunction. In general an initial fact admitted by all is admitted by their intersection. If that intersection accepts an entire group of old premises, every constituent accepts the whole group. A conclusion required of each constituent is therefore also in the intersection.
+
+Fix the machine $D$ under examination. One lookup uses only the key $k=(q,\sigma_{\rm in},\sigma_{\rm work},\sigma_{\rm out})$. If on a real negative input this key makes the last effective write to output cell 1 and that cell is never rewritten before submission, correctness on this input rules out writing one at the key. With four possibilities per read and a single halting state there are at most $64(|Q_D|-1)$ nonhalting keys. For every key having such a source one can therefore fix a source before choosing a packet and time to test. One input has only one final effective write and cannot supply different keys in this way. But one source can constrain all rows reusing its key.
+
+\subsection{The code must stay fixed within each type}
+
+Let $E_D$ consist of keys entering the halting state in one step and put $K_D=|E_D|$. Write $s=1$ for a last step overwriting output cell 1 and $s=0$ for retaining its earlier value. On packet $p$, a local circuit for type $(k,s)$ has to admit all required nonterminal initial facts, respect every KEEP row with a nonterminal successor and block dangerous halting steps of its own type. It need not block the other types of dangerous halts. Denote these requirements by $\mathcal L_{p,k,s}(C)$.
+
+\begin{theorem}[Assembly by halting type]\label{thm:exit-assembly}
+Suppose the native fields correspond row by row to the original checks, state decoding is reversible and initialization is safe. Put $N=|p|,\ w=2N+3,\ W=7w+6$ and
+\[
+     b_D=264(K_D+13)^2,\qquad a_D=2b_D .
+\]
+If $N\ge\max(27,450b_D)$, the following condition suffices to produce one code passing every check:
+\begin{equation}\label{eq:exit-budget}
+ \forall k\in E_D\ \forall s\in\{0,1\}\ \exists C_{k,s},\quad
+ \mathcal L_{p,k,s}(C_{k,s})\ \land\ a_D\ell(C_{k,s})\le N^3 .
+\end{equation}
+The assembled code has length at most $N^3$.
+\end{theorem}
+\begin{proof}
+On nonterminal states intersect the local acceptance sets. On halting states admit every record not exhibiting a one in output cell 1. The intersection argument gives initialization and nonterminal closure. If every premise of a dangerous halt were admitted, the local circuit responsible for its key and side would admit them all, contradicting its blocking requirement.
+
+Price the actual parent numbers. Remove gates not leading to the output, retaining input numbers and sharing. If a code of length at most $b$ retains $t$ gates, each nonoutput gate must be referenced at least once. The parent sum contains at least $0+\cdots+(t-2)$, giving $t^2\le2b$ with the gate fields. Conjunction of the two sides of a key uses at most $2\lfloor\sqrt{2b}\rfloor+1$ gates. Substitution in \eqref{eq:coast-fee} bounds its length by $32(b+W^2)$.
+
+If every merged key costs at most $B$, put $t=\lfloor\sqrt{2B}\rfloor$. Pruning and splicing uses at most $m=K_D(t+1)+64(w+1)+5$ gates including conjunctions and terminal tests. At a halt one compares the state, tape, cell and symbol fields with constants, using bit negations and conjunctions within the displayed allowance. By \eqref{eq:coast-fee} and $W+m+2\le(K_D+13)(t+W)$, the total length is at most
+\[
+ 2(W+m+2)^2\le 8(K_D+13)^2(B+W^2)
+       \le b_D(b+W^2)
+\]
+where the last step uses $B=32(b+W^2)$. Since $W\le15N$, $a_Db\le N^3$ and $N$ satisfies the stated lower bound, this is at most $N^3$.
+\end{proof}
+
+\subsection{Fixing the type before the scale}
+
+Fix $D$ and let the lengths of admissible packets grow. Suppose arbitrarily large packets admit no complete short code, for example because the loss of Chapter 14 occurs under one reduction for every candidate within budget. Then
+\begin{equation}\label{eq:exit-type}
+ \exists(k,s)\ \forall N_0\ \exists p,\quad |p|\ge N_0,\qquad
+ \forall C,\quad a_D\ell(C)\le |p|^3\ \Rightarrow\ \neg\mathcal L_{p,k,s}(C).
+\end{equation}
+Otherwise every type would have its own eventual threshold. Taking their finite maximum would allow simultaneous application of Theorem \ref{thm:exit-assembly}. The time and three head addresses of the dangerous step can still depend on the competing circuit satisfying initialization and all nonterminal rules. What is fixed is the state, the three symbols and the output side. For $s=1$ the key must write one and cannot come from the last effective write on an actual negative input. For $s=0$ we still have to trace the inherited one.
+
+We have replaced a moving location by a fixed type. A local proof for that type can still depend on the packet. Transferring evidence between packets calls for a separate reason why the transfer terminates.
+
+\section{From one certificate back to a program}\label{sec:coast-order}
+
+If every check passed by an old code could be passed on to its repair, finiteness would give an endpoint. Changing the code can bring back an earlier fault. To use repeated repairs in a proof, we must identify a quantity that strictly decreases at each step.
+
+Fix a program \(M\) and a family of self-packets \(p_i\) for the same compiled description. Each packet satisfies the stipulated clock and halting conditions. Put \(Q_i=[p_i\in Q]\) and let \(o_i\) indicate an actual output of one. Propagation of the initial projections along the real run gives
+\[
+                            o_i=1\ \Longrightarrow\ Q_i=0 .
+\]
+We have made no prior assumption of correctness of \(M\) on all inputs. Assign a natural number rank \(\rho_i\) to each index. Suppose that when \(M\) does not output one, a positive certificate on this packet implies the existence of a positive certificate on a lower-ranked packet. In symbols,
+\begin{equation}\label{eq:coast-down}
+ \forall i,\quad (o_i=0\land Q_i=1)
+       \ \Longrightarrow\ \exists j,\quad \rho_j<\rho_i\land Q_j=1 .
+\end{equation}
+
+\begin{lemma}[Ordered transfer]\label{lem:coast-down}
+Under the preceding conditions \eqref{eq:coast-down} implies that every \(Q_i\) is zero. The lower index need only exist and may depend on the original certificate.
+\end{lemma}
+\begin{proof}
+Choose a positive instance of least rank if any exists. Its actual output cannot be one. The transfer gives a positive instance of smaller rank, a contradiction.
+\end{proof}
+
+For example, order packets of one length. A program compares its packet with smaller partners, withholding output one if a comparison vetoes it and emitting one otherwise. Each veto of \(i\) need only ensure that \(Q_i=1\) implies \(Q_j=1\) for the corresponding partner. The sole truth combination on which a veto is forbidden is \((1,0)\). Remove strict descent and let two packets vouch for each other. The assignment \(o_1=o_2=0\), \(Q_1=Q_2=1\) satisfies both implications. This gives a direct comparison with the two-step return of the preceding chapter.
+
+One may replace the positive predicate in the lemma by a local challenge \(J_{B_i}(p_i)\). It requires a single code of length at most \(B_i\) that preserves the specified base rows and either passes a selected row or excludes a designated query. At \(B_i\ge |p_i|^3\) with a valid row label, \(Q_i=1\) implies a solution of the challenge. If the selected row and query are fixed by the projections forced by an actual output of one, that output precludes a solution. The argument needs only these one-sided implications. Budgets need not decrease with rank. Conversely, if a node with output other than one has such a local certificate while all its lower-ranked partners actually output one, transfer fails at this node. The choice of a lower partner needs an independent justification.
+
+\section{From edge compatibility to a common test}\label{sec:coast-marginal}
+
+Can we combine local agreements by putting a probability distribution on the replies allowed by each chart? Arrange four Boolean variables on a cycle. Require equal endpoints on the first three edges and distinct endpoints on the last. Each edge samples uniformly from its two legal assignments. The two marginals at every common vertex are uniform. Yet a single assignment to the four variables would propagate equality along the first three edges and force the last endpoints to be equal. Every global assignment therefore violates at least one edge. Each edge comparison admits a coupling that agrees at the overlap, while no legal global submission exists.
+
+More generally fix finitely many local problems with a nonempty reply set \(\mathcal A_x\) at each vertex \(x\). First choose a distribution \(\mu_x\) for every vertex, using it on all incident edges. Then sample an edge \(e=(x,y)\) with fixed weights and compare projections onto the same port. Retaining the edge index, denote the laws of \((e,P_e(a))\) and \((e,Q_e(b))\) by \(D_L(\mu),D_R(\mu)\), where \(a\sim\mu_x,\ b\sim\mu_y\). Put
+\[
+ \Delta=\min_\mu\frac12\sum_z|D_L(\mu)(z)-D_R(\mu)(z)|.
+\]
+Since \(z\) contains the edge index, the sum gives the weighted mean of the edge total variations. Dropping that index can cancel errors across edges.
+
+\begin{proposition}[A common score of unrestricted description length]\label{prop:coast-score}
+Allow every real function \(d\) on the whole output with values in \([-1,1]\). Then
+\[
+ \Delta=\max_d\min_\mu\frac12
+ \bigl(\mathbb E_{D_L(\mu)}d-\mathbb E_{D_R(\mu)}d\bigr).
+\]
+\end{proposition}
+\begin{proof}
+For fixed \(\mu\), take the sign of the mass difference at each \(z\) to obtain total variation. The feasible distributions form a finite product of simplices. The scores form a finite-dimensional cube. The payoff is linear in each argument, so the finite minimax theorem exchanges the minimum and maximum.
+\end{proof}
+
+One may therefore fix a common score before the replies are chosen. Its cost has yet to enter the calculation. Suppose that after a size bound \(s\) is specified we choose distributions hard to distinguish for all scores of that size. Write \(h_s\) for the description length of their samplers. Even a distinguishing procedure of cost at most \(C(h_s+1/\gamma+1)^a\) must fit within \(s\) to belong to the original family. If the procedure can achieve a distinction larger than the allowed error \(\gamma\), the necessary conclusion is \(C(h_s+1/\gamma+1)^a>s\). Changing \(s\) also changes the chosen distributions. This lower bound on cost supplies no upper bound at the same \(s\).
+
+\section{A cut must retain a set of possible handoffs}\label{sec:coast-cutset}
+
+Abstract the existential code and universal row to two finite words \(u,v\). For a deterministically clocked program \(A\), consider
+\[
+                   U=\exists u\ \forall v,\quad A(u,v)=1 .
+\]
+Group interleaved visits into \(k\) blocks. All visits to a block share its private workspace. The existential word consists of private parts \(u_i\) and shared bits \(\alpha\). The universal word has private parts \(v_i\). Collect its shared bits and all records passed between blocks in \(\tau\). Let \(B_i\) express consistency of block \(i\) with a rejecting run. Require for every fixed \(u\) that
+\begin{equation}\label{eq:coast-blocks}
+ \exists v\ [A(u,v)=0]\ \Longleftrightarrow\
+ \exists v_1,\ldots,v_k,\tau\
+     \bigwedge_{i=1}^k B_i(u_i,\alpha|_{A_i},v_i,\tau|_{T_i}).
+\end{equation}
+Here \(A_i,T_i\) are the respective sets of common coordinates used by the block. One sufficient condition is that each record passed between blocks have a unique earlier writer. Overwrites of an address require separate versions. A skipped write passes the old value on. Branch activation, return addresses and any remaining clock that affects later actions must be recorded or determined by public data and private state. In the forward direction, transcribe a rejecting run. Conversely, induct on the chronological order of all visits. Each incoming value has already been checked by its earlier writer, and private state connects successive visits to the same block. The blocks therefore reconstruct a genuine rejecting run together. We next eliminate variables in block order, which may differ from the order of visits.
+
+At cut \(j\) let \(F_j,D_j\) be the coordinates of \(\alpha,\tau\), respectively, used on both sides. A coordinate remains present between its first and last uses even if an intervening block omits it. Both endpoint cuts have no shared coordinates. A vertex of layer \(j\) has the form
+\[
+                 (\lambda,S),\qquad
+ \lambda\in\{0,1\}^{F_j},\quad S\subseteq\{0,1\}^{D_j}.
+\]
+The source is \((\epsilon,\{\epsilon\})\) and the sink is \((\epsilon,\varnothing)\). The empty word is one feasible assignment. The empty set permits none.
+
+Put \(I_i=F_{i-1}\cup A_i\cup F_i\), \(J_i=D_{i-1}\cup T_i\cup D_i\). An edge from \((\lambda,S)\) to \((\mu,T)\) requires one \(u_i\) and an assignment \(\nu\) on \(I_i\) satisfying
+\[
+ \nu|_{F_{i-1}}=\lambda,\qquad \nu|_{F_i}=\mu ,
+\]
+such that for every \(v_i\) and every assignment \(\xi\) on \(J_i\),
+\[
+ \xi|_{D_{i-1}}\in S\ \land\
+ B_i(u_i,\nu|_{A_i},v_i,\xi|_{T_i})
+       \quad\Longrightarrow\quad \xi|_{D_i}\in T .
+\]
+The one choice of \(u_i\) must work for every record in the incoming set.
+
+\begin{theorem}[One question per layer of a cut]\label{thm:coast-cutset}
+Under \eqref{eq:coast-blocks}, \(U\) is true exactly when there is a path from source to sink. If \(U\) is false, there are sets \(H_j\) of vertices, one per layer, containing the source and excluding the sink. It suffices to rule out a single event per layer, namely the existence of an edge from \(H_{j-1}\) to the complement of \(H_j\).
+\end{theorem}
+\begin{proof}
+Fix a winning \(u\). Let \(S_j\) be the projection onto \(D_j\) of all assignments satisfying the first \(j\) local conditions. Every hidden bit shared with the next block is present on the preceding cut, so matching projections can be joined, giving edges in turn. Winning means \(S_k=\varnothing\).
+
+Conversely, first fix a path and then choose the existential witnesses of each edge once. The shared bits agree along the path, yielding one global \(u\). Inductively, the actual feasible projection for the first \(j\) conditions lies within the set \(S\) displayed on the path. No rejecting run remains at the sink. Finally, if the sink is unreachable, take all vertices reachable from the source in each layer. Conversely, given such a cut, all paths from the source stay inside it and cannot reach the sink.
+\end{proof}
+
+Writing a vertex by a bit table costs \(|F_j|+2^{|D_j|}\) bits. If \(a=\lfloor\log_2 N\rfloor\) and this cost is at most \(C\lceil\log_2(a+2)\rceil\) at every cut, there are at most \(2^C(a+2)^C\) vertices per layer. For polynomially many blocks in \(a\), the entire cut table has polynomial length in \(a\). A single existential block can choose both endpoints and an edge witness in a layer before a universal check of local challenges. This avoids rewriting the long private word for each vertex. The saving concerns the representation of the cut. Uniform running costs of the local programs and translation of the whole proof into the original short code must still be charged.
+
+\subsection{Two opposite scans with every challenge indispensable}
+
+Let \(u=(s,u_1,\ldots,u_k)\) and \(v=(b,v_1,\ldots,v_k)\) each have length \(P\), with single bits \(s,b\) and corresponding blocks of equal widths. Arithmetic within a block is modulo two raised to that width. Write \(\operatorname{nz}(x)=[x\ne0]\). On the first scan, from left to right, compute
+\[
+ c_1=s,\qquad Z_i=u_i+v_i+c_i,\qquad
+ c_{i+1}=\operatorname{nz}(u_i)\oplus s .
+\]
+Scan back from right to left, starting with \(d_{k+1}=b\) and putting \(d_i=\operatorname{nz}(v_i)\oplus b\). Require \(s=b\) and \(Z_i=2u_i+2v_i+d_{i+1}\) for each block. Denote the joint condition by \(M(u,v)\). Rearranging gives
+\[
+ M(u,v)\ \Longleftrightarrow\
+ \bigl(s,(u_i-c_i)_i\bigr)=\bigl(b,(-v_i-d_{i+1})_i\bigr).
+\]
+The left encoding can be undone from left to right, and the right encoding from right to left. Both are bijections. Thus each row matches exactly one challenge, and each challenge matches exactly one row. Let the program output \(\neg M(u,v)\lor G(u)\). If \(G\) is identically false, the original statement is false, yet each row fails on a fraction only \(2^{-P}\) of the challenges. Drop any challenge and a row passes all that remain. If \(G\) is true on the all-ones row, that row is a common witness. An arbitrarily small failure fraction, indispensability of every check and a relation admitting a block description can coexist.
+
+\section{Putting the common choice before the input length}\label{sec:coast-prefix}
+
+Let \(p_0\) be a self-delimiting program description prefix. Write \(F(p_0,N)\) for the \(N\)-bit words that start with \(p_0\), have at least one bit after it and end in one. Consider
+\[
+        B(p_0,1^N)=1\quad\Longleftrightarrow\quad
+                  \exists x\in F(p_0,N),\quad x\in Q.
+\]
+Under \(\eqP\), elimination of a fixed number of quantifier blocks gives \(Q\in\Prob\), and existential quantification over the suffix then gives \(B\in\Prob\). The length is supplied in unary. We ask one question at each length.
+
+Fix a nonempty finite list of correct polynomial-time deciders \(V_1,\ldots,V_m\) for \(B\). Expand each clocked computation on \((p_0,1^N)\) as a gate graph, with facts \((z,0),(z,1)\) for the two possible values at gate \(z\). Give each source only its true value. For each assignment to distinct parents, include the corresponding forward rule, requiring repeated parents to take equal values. Topological induction gives just the true value at every gate in the least closure. A larger closed set may admit both values. Let \(S_i(p_0,N)\) be the least gate count of a circuit that, given a gate index and a value, decides membership in a set containing the true sources, preserving all rules and excluding output one. Set it to infinity if no such set exists.
+
+\begin{proposition}[One prefix for a finite list]\label{prop:coast-prefix}
+Suppose a forward inference program reads the description prefix of its current input, generates the rules of the graphs in parallel and takes the conjunction of their positive outputs as its root \(g\). For its own description prefix \(p_*\) and every sufficiently large \(N\), assume that \(F(p_*,N)\) is nonempty and consists of qualified self-packets. Assume the following two transfer properties.
+\begin{enumerate}[label=(\roman*)]
+\item Whenever \(x\in F(p_*,N)\) belongs to \(Q\), the root \(g\) is absent from the least closure.
+\item For a fixed \(\eta>0\), a reader of at most \(\eta N^{3/2}\) gates for a closed set of the combined graph containing the true sources and excluding \(g\) implies that this very packet \(x\) belongs to \(Q\). Connecting a reader for a single component to the conjunction root requires \(o(N^{3/2})\) extra gates.
+\end{enumerate}
+Then there is \(c>0\) such that for every sufficiently large \(N\),
+\[
+         B(p_*,1^N)=0,\qquad
+         cN^{3/2}<\min_i S_i(p_*,N)\le\operatorname{poly}(N).
+\]
+\end{proposition}
+\begin{proof}
+If any member were positive, all the correct deciders would output one, deriving the root contrary to the first property. Thus every member is negative and every decider actually rejects. Hardwiring its full polynomial-size gate table gives a finite upper bound. If one component had a sufficiently small exclusion table, retain it, admit all facts in the other components and exclude the positive outputs just along the conjunction path from that component to the root. Every rule deriving an excluded conclusion has an excluded premise, so the combined table is closed. Choose \(c<\eta\) and absorb the wiring cost. The second property makes the same packet positive, a contradiction.
+\end{proof}
+
+The program list comes first. A single combined program then determines \(p_*\), and only then does the length grow. Adding a special fast rejection case for this prefix afterwards changes the program and its description. The proposition separates two tasks. Answers on one fixed prefix may be eventually constant zero while certifying why the given program should reject still requires its internal rules to be preserved. To derive a common witness within the original budget one needs control of the combined cost of these rules. We now return the quantifiers to the checks of the original packet and compare repair on individual faces with repair of the whole.
+
+\sub{From every face to a single code}
+For the negative packet of Chapter 14 choose an inclusion-minimal set \(T\) of valid rows that cannot all be passed. The row length is fixed, so the universe is finite. This gives mathematical existence without an efficient enumeration of \(T\). Write \(C_p=\{c:|c|\le |p|^3\}\). Then
+\begin{align}
+ &\forall U\subsetneq T\ \exists c_U\in C_p\ \forall y\in U,\quad D(p,c_U,y),\label{eq:local}\\
+ &\neg\exists c\in C_p\ \forall y\in T,\quad D(p,c,y).\label{eq:global}
+\end{align}
+Each designated row \(y_i\) belongs to \(T\). Otherwise \(c_i\), which fails only there, would pass all of \(T\). Thus \(|T|\ge M\). A code passing \(T\setminus\{y\}\) fails exactly \(y\) when restricted to \(T\). The negative packet assumption was used to obtain \eqref{eq:global}. Recycling it as an independent reason to reject collapse would be circular.
+
+\sub{Which bit would suffice to paste two faces?}
+The native checks yield a finer criterion. For a self-packet satisfying the prescribed actual run condition with \(N\ge131072\), one can choose two native circuits first. For every minimal \(T\) there is then an initial row \(x\) and a time-zero retention row \(y\) in \(T\). Choose \(z\in T\setminus\{x,y\}\). Let \(c,d\) repair \(T\setminus\{x\}\) and \(T\setminus\{z\}\), respectively. Both pass \(y\). One actual query fact \(b\) expresses passage of the initial row \(x\). An independent derivation of
+\[
+                       b(d)\ \Longrightarrow\ b(c)
+\]
+would suffice. Since \(d\) passes \(x\), we would have \(b(d)\), so \(c\) too would pass \(x\). The same short code would now pass every row. This reasoning alone does not use the impossibility of repairing \(T\).
+
+When the actual minimality condition is restored, we obtain \(b(c)=0,\ b(d)=1\). Even if both repairs come from the same global selector and a single correct refuter identifies their failures, the two codes can pass the shared retention row while differing on this fact. A contradiction needs an independent reason for the displayed implication. A premise in a check does not automatically compel the implementing machine to read that memory cell explicitly.
+
+Two choices are at work. The repair code can change once a face has been chosen. Even a fixed program can read which face is currently requested. To go from an obstruction for a particular reader to an arbitrary fixed program, we cannot silently confine every program to the same finite table. Quantifying its possible preprocessing first tells us which coincidences can force a common reply.
+
+\sub{Putting all preprocessing inside the quantifiers}
+A short reformulation locates the distance from binary probes to general programs. Fix a two-state probe \(p_*\) of degree one. Its operation is XOR and its seed is one only on input symbol one. On a one-bit word \([b]\) it reports \(b\). Indeed the radius is three and the coefficient of the lone input bit at layer six is \(\binom64=15\).
+
+\begin{theorem}[A menu for one fixed probe]\label{thm:tap}
+\(\sepP\) is equivalent to the following assertion. For every finite set \(F\) of \(\FP\) preprocessing functions there are two equally long, syntactically valid 3-CNF encodings \(x,y\), one satisfiable and one unsatisfiable, such that
+\[
+                 \forall f\in F,\qquad p_*(f(x))=p_*(f(y)).
+\]
+\end{theorem}
+\begin{proof}
+Under collapse take the singleton menu containing a SAT decider that prints a one-bit word. The probe distinguishes the two answers. Conversely, suppose separation holds. For each \(f\), pull the level-two signature back to an input level using Theorem \ref{thm:level} and take the finite maximum. Under separation the equal-length reduction gives opposite 3-CNF formulas of equal encoded length agreeing at this level. This common pair survives every preprocessing function in the menu followed by the same probe.
+\end{proof}
+
+Thus the final quantifier can be placed on preprocessing. Chapter 11 allowed arbitrarily high clock degrees on a specific encoding. Here any fixed polynomial-time program can first recompute the input. A printer with a single output bit can carry the entire decision problem. This reformulation preserves the logical strength of the question.
+
+\section{How many opposite answers can occupy one observation fibre?}
+
+Theorem \ref{thm:tap} asks for one pair of words of equal length. A test chosen after the pair is known can store one word and compare the input with it. Thus no single pair can survive every later test. There is a different strengthening. Prescribe a finite family of observations and a desired multiplicity first. Can one fibre hold that many answers of each sign?
+
+For a finite set \(F\) of preprocessing programs in \(\FP\), put
+\[
+ \rho_F(w)=\bigl(p_*(f(w))\bigr)_{f\in F}\in\{0,1\}^{F}.
+\]
+For a length \(n\) and a report \(\alpha\), let \(Y_{n,\alpha}\) be the set of satisfiable 3-CNF encodings of that length with that report. Let \(Z_{n,\alpha}\) be the corresponding set of valid unsatisfiable encodings. Both sets count distinct words.
+
+\begin{proposition}[Arbitrary finite multiplicity in an equal-length mixed fibre]
+Separation \(\sepP\) is equivalent to
+\[
+ \forall F\ \forall m\ge1\ \forall n_0\ \exists n\ge n_0\ \exists\alpha,\qquad
+ \min\{|Y_{n,\alpha}|,|Z_{n,\alpha}|\}\ge m .
+\]
+Moreover, the \(m\) pairs can be obtained from one pair of source formulas. Within each pair the same string of tautological clauses is appended to both sources.
+\end{proposition}
+
+\begin{proof}
+Taking \(m=1\) gives the condition of Theorem \ref{thm:tap}. Conversely suppose separation holds. Set \(L=m2^{|F|}\). Prepare \(L\) different suffixes \(s_i\) of equal length. Represent zero and one by
+\[
+ (x_0\vee\neg x_0\vee x_0),\qquad
+ (x_0\vee\neg x_0\vee\neg x_0),
+\]
+respectively. These are legal tautological triples differing only in the fixed-width sign of the last literal. Use \(a\) clauses to represent an \(a\)-bit name. Choose \(2^a\ge L\) and increase \(a\) until each suffix has length at least \(n_0\). Once the names are fixed, \(P_i(w)=w\,s_i\) is a total polynomial-time printer. On valid inputs concatenation appends exactly this list of clauses.
+
+An old witness works unchanged in the forward direction. Given a new witness, drop the tautological clauses and truncate the witness at the old cap if necessary. All variable indices of the old formula are within the retained range. Every old clause keeps its value, which proves preservation in both directions.
+
+The crucial step is to enlarge the menu in advance. Apply Theorem \ref{thm:tap} once to
+\[
+ F'=\{f\circ P_i:f\in F,\ 1\le i\le L\}.
+\]
+It yields one pair \(x,y\) of equal-length source words with opposite truths. For each \(i\),
+\[
+ \rho_F(P_i(x))=\rho_F(P_i(y))=:\alpha_i.
+\]
+The index is the same on both sides. Reports at different indices may still differ. There are at most \(2^{|F|}\) reports, so at least \(m\) indices have the same \(\alpha\). On each side their words are distinct. All have the same length and retain the respective truth values. This gives the desired fibre.
+\end{proof}
+
+The multiplicity argument keeps the same source pair throughout. Applying the theorem separately for each suffix could give different lengths. Padding after choosing a pair could let the program use the suffix to separate reports that originally agreed. Composing first and choosing the pair once avoids both difficulties.
+
+\section{Choosing the next question after an answer}
+
+Consider a finite family of finite binary question trees. Each internal node carries a fixed program \(f_v\in\FP\). Its reply is \(p_*(f_v(w))\), which determines the next branch. Each tree uses a common root for all inputs. The node reached depends only on earlier replies. Include in \(F\) all the internal programs of all the trees, even at nodes a particular run may never visit. Take any two words in the common fibre of the proposition. They agree at the root and enter the same subtree. Induction to a leaf gives identical transcripts and endpoints in every tree.
+
+Label each leaf by a truth value. Each tree makes at least \(m\) errors among the selected \(2m\) words. More precisely, let \(\nu\) be uniform on those words and choose a tree at random independently of the input. Conditional on any tree, the answer is constant on the whole sample, so its error probability is exactly \(1/2\). The mixture has the same error. This distribution may depend on the entire family of trees. A family growing with input length need not have all its nodes in any fixed finite menu.
+
+There is a useful test in the other direction. Given \(n\) before the menu, simply print the bits at the first \(n\) positions individually. This separates all distinct words of length \(n\). Hence the following orders differ sharply,
+\[
+ \forall F\ \exists n\ \exists\text{ a mixed fibre}
+ \qquad\text{and}\qquad
+ \exists n\ \forall F\ \exists\text{ a mixed fibre}.
+\]
+With the length and syntax conditions in force, the first statement is the separation target. The second has a direct counterexample at every \(n\). Arbitrarily high multiplicity within a fibre still does not allow length to be fixed before the menu.
+
+The first quantifier transfer put different programs on one question. This time a single program faces many requests. If requests are identified using distinctions that this program actually misses, can the identification act at once along time and difficulty and along observation and freedom? Both faces owe a solution under the same observation. We therefore give them the observation–solution edge in common.
+

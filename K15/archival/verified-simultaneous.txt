@@ -1,0 +1,6 @@
+All 253 words: checker, solver and free 75-bit argument verified on honest records.
+Rows (t,u,b,E,G): [(0, 0, 1, 0, 0), (0, 1, 1, 1, 0), (1, 0, 0, 0, 1), (1, 1, 0, 0, 0)]
+Off-diagonal test matrix = I_2. Joint zero set: u=t.
+P163 : first outer product is pivot 1 ; deleted 63 ; identical 100-product residual with 64 outputs.
+NP164 : first outer product precedes pivot 1 ; deleted 64 ; identical 100-product residual with 64 outputs.
+Reverse-order failure: y=e62+e3, for every r. PASS

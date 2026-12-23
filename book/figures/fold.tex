@@ -1,0 +1,76 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ every node/.style={text=ink,font=\sffamily\fontsize{9.7}{11.4}\selectfont,inner sep=1pt},
+ fdHead/.style={anchor=west,font=\sffamily\bfseries\fontsize{10.1}{12}\selectfont},
+ fdNote/.style={font=\sffamily\fontsize{9.2}{11.2}\selectfont,text=soft,align=center},
+ fdFace/.pic={
+  \fill[white] (0,0) rectangle (4.13,3.76);
+  \foreach \j in {0,...,5}{
+    \pgfmathtruncatemacro{\id}{631+\j}
+    \pgfmathsetmacro{\y}{3.35-.58*\j}
+    \node[fdNote] at (.51,\y){\id};
+    \draw[wire!72,line width=.5pt] (.1,\y-.29)--(4.05,\y-.29);
+    \foreach \x in {1.34,1.96,2.58,3.2,3.82} {
+     \draw[wire,line width=.75pt] (\x-.13,\y)--++(.26,0);}}
+  \draw[wire,line width=.55pt] (1.04,.17)--(1.04,3.64);
+  \fill[barrier!10] (.08,1.91) rectangle (1.63,2.46);
+  \node[text=barrier,font=\sffamily\bfseries\fontsize{9.6}{11}\selectfont] at (.51,2.19){633};
+  \draw[barrier!70,line width=.62pt] (1.04,1.91)--(1.04,2.46);
+ }]
+\node[fdHead] at (.07,5.88){\textcolor{sea}{A}\quad\bi{直接读取}{Direct reading}};
+\node[fdHead] at (5.04,5.88){\textcolor{sea}{B}\quad\bi{折到背面}{On the reverse}};
+\node[fdHead] at (10.36,5.88){\textcolor{sea}{C}\quad\bi{保留的行为}{Retained behaviour}};
+\begin{scope}[shift={(.14,1.52)}]
+ \fill[wire!36] (.08,-.09) rectangle (4.21,3.67);
+ \pic{fdFace};
+ \draw[draw=ink!80,line width=.76pt] (0,0) rectangle (4.13,3.76);
+ \node[text=barrier] at (1.34,2.19){\(b\)};
+ \draw[soft,line width=.68pt,dash pattern=on 3pt off 2pt] (1.74,0)--(4.13,2.39);
+ \draw[defense,line width=.84pt,-{Stealth[length=2mm]}]
+  (3.84,.26) ..controls (3.32,.16) and (2.76,.8).. (2.79,1.54);
+ \node[fdNote,text=defense,anchor=west,fill=white] at (3.21,.92){\bi{折起}{Fold}};
+\end{scope}
+\begin{scope}[shift={(5.11,1.52)}]
+ \fill[wire!41] (.08,-.09)--(1.82,-.09)--(4.21,2.30)--(4.21,3.67)--(.08,3.67)--cycle;
+ \begin{scope}
+  \clip (0,0)--(1.74,0)--(4.13,2.39)--(4.13,3.76)--(0,3.76)--cycle;
+  \pic{fdFace};
+  \node[text=barrier] at (1.34,2.19){\(0\)};
+  \fill[soft!23] (1.74,0)..controls (1.87,.95) and (1.96,1.71)..(1.90,2.2)
+     ..controls (2.56,2.11) and (3.51,2.16)..(4.13,2.39)--cycle;
+ \end{scope}
+ \draw[ink!80,line width=.76pt] (1.74,0)--(0,0)--(0,3.76)--(4.13,3.76)--(4.13,2.39);
+ \draw[draw=defense,fill=defense!7,line width=.83pt] (1.74,0)
+  ..controls (1.74,.65) and (1.9,1.85)..(1.69,2.44)
+  ..controls (2.43,2.29) and (3.48,2.42)..(4.13,2.39)--cycle;
+ \draw[defense!65,densely dashed,line width=.61pt] (1.81,.23)--(3.9,2.32);
+ \foreach \x/\y in {2.02/1.03,3.07/2.03}{
+  \fill[defense] (\x,\y) circle[radius=2.1pt];}
+ \draw[defense!70,line width=.65pt,densely dotted] (2.02,1.03)--(3.07,2.03);
+ \node[text=defense] at (2.07,1.38){\(r\)};
+ \node[text=defense] at (2.48,2.04){\(r\oplus b\)};
+ \draw[defense,line width=.66pt] (2.77,1.4)--(3.78,.35)--(4.45,.35);
+ \node[fdNote,anchor=east,text=defense] at (4.47,.09){\bi{比较两点}{Compare}};
+\end{scope}
+% The third panel shows the bit that is preserved under compression.
+\begin{scope}[shift={(10.33,1.52)}]
+ \node[anchor=south] at (2.73,3.36){\(\operatorname{SAT}(\varphi)\)};
+ \foreach \x/\val in {1.81/0,3.38/1}{
+   \node at (\x,2.94){\(\val\)};}
+ \node at (.21,1.56){\(b\)};
+ \foreach \y/\val in {2.08/0,1.04/1}{
+   \node at (.73,\y){\(\val\)};}
+ \fill[mist] (1.04,.52) rectangle (4.17,2.60);
+ \fill[sea] (2.60,.52) rectangle (4.17,1.56);
+ \draw[white,line width=1.35pt] (1.04,1.56)--(4.17,1.56) (2.6,.52)--(2.6,2.60);
+ \draw[soft,line width=.71pt] (1.04,.52) rectangle (4.17,2.60);
+ \node at (1.81,2.08){\(0\)};\node at (3.38,2.08){\(0\)};
+ \node at (1.81,1.04){\(0\)};\node[text=white] at (3.38,1.04){\(1\)};
+ \node[fdNote] at (2.6,.14){\bi{表内为 \(s\)}{Entries give \(s\)}};
+\end{scope}
+\foreach \x/\v in {2.2/{Y_{633}=b},7.20/{r\oplus(r\oplus b)=b},12.63/{s=b\land\operatorname{SAT}(\varphi)}}{
+ \node at (\x,.77){\(\v\)};}
+\end{tikzpicture}
+\figcap{fold}{\bi{第 633 格的控制位与折后的读数。中图给出一个示意编码。把原格固定为零，仍可从背面两个记号的异或恢复 \(b\)。右表按闭合行为合并记录，只有 \(b=1\) 且源题可满足时才有 \(s=1\)。闭合答案为 \(\neg s\)。}{Cell 633 and the folded sheet. In the illustrative middle encoding, the old cell is fixed at zero but the two marks on the back still reveal \(b\) by XOR. In the table at right, \(s=1\) only when \(b=1\) and the source is satisfiable. The closure answer is \(\neg s\).}}
+\end{figure}

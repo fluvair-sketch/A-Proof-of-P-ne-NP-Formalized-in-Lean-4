@@ -1,0 +1,56 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,
+  every node/.style={text=ink,inner sep=0pt,font=\sffamily\fontsize{9.4}{11.3}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (15.28,7.07);
+\foreach \bcstart/\bct/\bcw/\bcbase/\bch in {0.11/0/1/12/84,5.42/3/4/48/48,10.73/7/8/96/0}{
+ \begin{scope}[shift={(\bcstart,0)}]
+ \node[font=\sffamily\small] at (2.22,6.85) {\(w=\bcw\qquad t=\bct\)};
+ % A coloured cell contains the integer exponent of its nonzero entry.
+ \begin{scope}[shift={(0,6.35)},x=.555cm,y=-.555cm]
+ \foreach \i in {0,...,7}{
+   \foreach \j in {0,...,7}{
+     \ifnum\i=\j
+       \fill[sea] (\j,\i) rectangle ++(1,1);
+       \node[text=white,font=\sffamily\bfseries\fontsize{9.6}{11}\selectfont] at (\j+.5,\i+.5) {0};
+     \else
+       \ifnum\i<\bct\else\ifnum\j<\bct\else
+         \pgfmathtruncatemacro{\bcexp}{\i-\j}
+         \pgfmathtruncatemacro{\bctone}{8+4*abs(\bcexp)}
+         \ifnum\bcexp<0
+           \fill[self!\bctone] (\j,\i) rectangle ++(1,1);
+           \node at (\j+.5,\i+.5) {\(\bcexp\)};
+         \else
+           \fill[amber!\bctone] (\j,\i) rectangle ++(1,1);
+           \node at (\j+.5,\i+.5) {\(+\bcexp\)};
+         \fi
+       \fi\fi
+     \fi
+   }
+ }
+ \foreach \r in {1,...,7}{
+   \draw[white,line width=.56pt] (\r,0)--(\r,8) (0,\r)--(8,\r);
+ }
+ \draw[wire,line width=.56pt] (0,0) rectangle (8,8);
+ \ifnum\bct>0
+   \draw[soft,line width=.65pt] (\bct,0)--(\bct,8) (0,\bct)--(8,\bct);
+ \fi
+ \draw[ink,line width=.83pt] (\bct,\bct) rectangle (8,8);
+ \end{scope}
+ % Common price scale. Every segment between ticks costs q.
+ \pgfmathsetmacro{\bcwidth}{.555*\bcw}
+ \fill[sea] (0,1.48) rectangle (\bcwidth,1.12);
+ \ifnum\bch>0
+    \fill[amber!82] (\bcwidth,1.48) rectangle (4.44,1.12);
+ \fi
+ \foreach \r in {1,...,7}{\draw[white,line width=.75pt] (.555*\r,1.12)--(.555*\r,1.48);}
+ \node[font=\sffamily\small] at (2.22,.75) {\(\textcolor{sea}{\bcbase}+\textcolor{amber}{\bch}=96\)};
+ \end{scope}
+}
+\fill[sea] (2.22,.07) rectangle ++(.4,.21);
+\node[anchor=west] at (2.81,.18){\bi{宽度费}{Width cost}\quad \(qw\)};
+\fill[amber!82] (8.67,.07) rectangle ++(.4,.21);
+\node[anchor=west] at (9.26,.18){\bi{高度费}{Height cost}\quad \(H\)};
+\end{tikzpicture}
+\figcap{charge}{\bi{同价分解的实付矩阵 \(P+C\)，其中 \(M=8\)，\(q=12\)。空格表示零，数字 \(a\) 表示 \(2^{12a}\)，因而对角格的 \(0\) 代表单位元。细黑框标出秩一尾块。其严格上三角与严格下三角分别由 \(L\) 与 \(G\) 抵消。每减少一列，宽度费减少 \(12\)，清除分母所需的高度费增加 \(12\)。}{Paid matrices \(P+C\) at \(M=8\) and \(q=12\). Blanks denote zero. An entry labelled \(a\) has value \(2^{12a}\), so diagonal labels \(0\) denote ones. The outline encloses the rank-one tail. Its strictly upper and strictly lower triangles are cancelled by \(L\) and \(G\), respectively. Each column saved reduces the width cost by \(12\) and adds \(12\) to the cost of clearing denominators.}}
+\end{figure}

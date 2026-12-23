@@ -1,0 +1,8 @@
+253 Cauchy words: 127 base + 126 extensions; both face matrices I_63.
+Ranks: affine 64, quadratic 190, quadratic plus decoder 253.
+63 full-board circuits with 64 products; 252 one-point omissions with 63 products.
+All 252 x 253 = 63756 vector comparisons passed; error matrix on nonzero words I_252.
+Deleting zero alone does not cancel the first-product obstruction: the residual pair form is sum Q_j.
+Punctured board: all 33 selected coupling coordinates remain independent modulo affine.
+Attained threshold: 55 pivot eliminations; width 8, price 96. No price-84 witness.
+PASS

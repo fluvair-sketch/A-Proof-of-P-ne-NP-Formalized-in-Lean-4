@@ -1,0 +1,8 @@
+formula length 78 start 0 first possible accepted word 0001
+trial, public pair length, live bit, signature index, next required bit, ternary d=1 output
+00 160 1 0 0 0
+000 161 1 1 0 2
+0000 162 0 0 1 1
+equal coordinates 1026 of 1026
+minimum switches on a single signature: 1
+PASS

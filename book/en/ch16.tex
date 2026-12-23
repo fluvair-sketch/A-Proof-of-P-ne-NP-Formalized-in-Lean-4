@@ -1,0 +1,207 @@
+\sect[ink]{Cubic weaving and a cube that cannot be restored}
+
+\sub{Two squares}\label{sec:marked-squares}
+
+Why seek another right angle after finding three directions? In Chapter 6 we sought a direction orthogonal to persistence in time and arrived at observation and freedom. Their existence criteria at complete resolution turned out to imply each other. Moving the quantifier to the actual choice in Chapter 7 gave a further axis. Denote time and difficulty, observation and freedom, and observation and solution by $T,F,S$. We now have to join
+\[
+                        T\times S,\qquad F\times S .
+\]
+On the first square take an actual history $h$. Compare the available actions before and after a further observation along one extendible answer. If we are preserving an origin, after advancing we must still identify the record that came from that origin. On the second square hold $h$ fixed, replace the representatives indistinguishable under that observation and ask whether the same action passes the original check on each. With $A(r)$ the legal actions of record $r$, the test is $a\in\bigcap_{r:\,O(r)=h} A(r)$. The two squares must agree on the action $a$ along their shared edge. A separate action for each face could still give opposite answers there.
+
+This is where two legal weaves might conflict. One square permits an advance in time and the other a change of representative. Suppose advancing and then replacing reaches the same observation as replacing and then advancing. Can the prepared action serve both? The upper cube of Figure \ref{fig:cube} recalls the three strands of Chapter 8. Below, after passing through one defence net, the two weaves must answer for the same return.
+
+\includefig{cube}
+Follow the dashed axis downwards. The arcs from the time and space sides meet a single transverse net. Its openings admit the fibres. After the four fibres pass through, can their attachments still form a cube compatible with the upper one? The dot marks the common handover.
+
+Look at the upper front right corner of the lower cube. In the order top, front, right, the other pieces give the face colours yellow, blue, red. At this corner the same order gives red, yellow, blue. The piece has stayed in position and all three colours are present. What changed is their assignment to the three faces. The three readings on one piece must move together. Orienting each face independently would hide the obstruction to joining the local data.
+
+For the physical puzzle there is a precise invariant. In the standard corner orientation convention let $\omega_v\in\mathbb Z/3\mathbb Z$ be the twist of corner $v$. A top or bottom turn preserves each twist. On a quarter turn of a side face two corners gain one unit and two lose one. Starting from the solved state, every legal turn therefore preserves
+\[
+                     \sum_{v\ \text{a corner}}\omega_v=0\pmod 3 .
+\]
+Twisting this corner alone violates the equation. The picture shows how local records can endure while their global correspondence changes. We now return to the verification relation and derive its own consistency test and mod-two invariant.
+
+\section{Compatibility of horizontal and vertical weaving}\label{sec:cubic-join}
+Enlarge one intersection in the figure. Fix the packet $p$, a physical time $t$ in an actual run and the public reading history $h$ up to that instant. Let $\mathcal C_t(h)$ consist of the short codes within the original budget that honour those replies. To attach a new check $y$ put
+\[
+         \mathcal C_t(h;y)=\{c\in\mathcal C_t(h):D(p,c,y)\}.
+\]
+Moving horizontally to a set $S$ of checks takes the intersection $\bigcap_{y\in S}\mathcal C_t(h;y)$. Extending $h$ vertically to $h'$ while keeping the same code intersects this set with $\mathcal C_{t+1}(h')$. In this reference case the two orders agree.
+
+Now permit a code change at the handover. Write $L\subseteq C_p\times C_p$ for the actual relation of permitted changes and $L[A]=\{c':\exists c\in A,\ (c,c')\in L\}$. The projection problem of Chapter 1 reappears exactly here:
+\begin{equation}\label{eq:handover-square}
+        L\Bigl[\bigcap_{y\in S} A_y\Bigr]
+               \ \subseteq\ \bigcap_{y\in S}L[A_y].
+\end{equation}
+Fix $c'$ on the right. It belongs to the left precisely when $L^{-1}[\{c'\}]\cap\bigcap_{y\in S}A_y$ is nonempty. Expand the existential quantifier in the image to see why. The predecessors supplied by separate rows may differ. If each reachable $c'$ has only one predecessor and $S$ is nonempty, these predecessors must coincide. With just two predecessors, two rows each accepting the opposite predecessor already suffice for strict inclusion.
+
+Consider the two repairs of Chapter \ref{sec:15}. Both pass the shared KEEP row, yet the same initial fact has opposite values in the two codes. A handover recording only that the row passed can map them to one reading. Carrying the initial fact used by the row immediately prevents this identification. The question is which fact was jointly committed to by the actual returns, as distinct from facts we can verify on each code afterwards.
+
+\section{Weaving the two squares into a cube}\label{sec:third-cube}
+The time–difficulty axis extends $h$ to $h'$. The observation–freedom axis specifies which representatives can replace one another at fixed $h$. The observation–solution axis asks for an action that remains jointly available after the replacements. The first two directions bring points to one public reading. The third intersects the sets of legal actions at those points. Choosing actions separately and projecting onto readings afterwards would risk using \eqref{eq:handover-square} backwards.
+
+The dot in the figure therefore specifies one run, one time, one handover and one check together. We first fix these data and count the candidates left by the transverse net. We then let the actual refuter change codes and examine whether exchanging sheets forces the charge away from equality.
+
+\subsection{Which right angle survives turning the bag inside out?}\label{sec:angle-history}
+
+Mark an edge on each square. At common history $h$ write $D_h$ for the pairs of left and right readings jointly realized by legal records. The third right angle survives if
+\begin{equation}\label{eq:angle-cross}
+ (a,b),(a',b')\in D_h\quad\Longrightarrow\quad
+                    (a,b'),(a',b)\in D_h .
+\end{equation}
+Here a right angle means that two marked directions may be crossed independently. For a nonempty fibre, \eqref{eq:angle-cross} is equivalent to $D_h=\pi_1D_h\times\pi_2D_h$. Suppose turning the bag is a bijection respecting history classes, with separate relabellings of the edges in each class or an exchange of the two sides. It carries all four corners together. Its inverse carries them back, proving preservation in both directions. Invertibility of the bag as a whole leaves the transport of the markings unspecified.
+
+Now add the same read on both sides of the turn. Even if $a,b$ were independent choices, reading $a+b=0$ leaves only $00,11$. Crossing them to form $01$ rewrites the past. Yet any two of the three bits $a,b,a+b$ had all four possible pairs. Pairwise crossing and crossing after the past has been fixed are distinct requirements.
+
+\begin{lemma}[The first reading that breaks crossing]\label{lem:first-mixed}
+Let $D_h=A\times B$ be nonempty. Suppose the next bit is a function $f_h(a,b)$ of the current pair. Both reply sets are closed under crossing exactly when at fixed $h$ the bit depends on at most one side.
+\end{lemma}
+\begin{proof}
+In the nonconstant case the zero set must be a nonempty product $U\times V$. If $U,V$ omit $a',b'$ respectively, take $a\in U,b\in V$. The points $(a',b),(a,b')$ both read one, while the crossing $(a,b)$ reads zero. Thus $U=A$ or $V=B$. The converse is immediate, and constant readings and empty branches cause no exception.
+\end{proof}
+
+We can test this directly on the old equal-length two-block encoding $w(i,j)=U_iV_j$ of Chapter 11. Two runs with the same past at the same instant have visited the same positions by determinism. A current symbol in the first block depends on the row alone and one in the second on the column alone. The crossed words therefore preserve the history even with rereading. If it still permits two distinct rows, the head cannot have traversed the whole first block, for it would have encountered a difference. Any column can then be appended. The argument uses the physical arrangement on the input tape. Printing the same predicate on a different board can preserve all truth values while requiring a new proof about read order.
+
+\subsection{A right angle can survive on a single point}
+
+There is another degeneration. Read $a$ and then $b$. Every history leaves a product, but its size drops from $2\times2$ to $1\times2$ to $1\times1$. The function $a\lor b$ has odd weight on the original square and can still be computed exactly. To derive a conflict from a sign change, both choices must remain nontrivial when the common answer is committed, and a common output constraint is needed. For example $p(a)+q(b)$ has zero XOR on every square because every term occurs twice. We shall ask whether equality of the original prices can force such a constraint.
+
+In the following count the letter \(h\) denotes the number of Boolean replies, while the history is fixed separately.
+
+\sub{The exact capacity of a horizontal cut}
+Among \(M\) single-failure codes a retained row set \(U\) eliminates at most \(|U|\). Suppose a dialogue faithfully returns the native refuter's answer on the surviving codes. It may interleave \(r\) direct probes of the specified kind with \(h\) Boolean context queries. Then
+\begin{equation}\label{eq:pressure}
+                  M\le |U|+2^h(r+1).
+\end{equation}
+For this special family of codes a direct address singles out at most one candidate from the common branch. With no context queries, following that branch allows at most \(r+1\) candidates to be distinguished. A Boolean query can at most double the remaining capacity. Induct on the dialogue tree and add the candidates already eliminated by retained rows to obtain \eqref{eq:pressure}. Here \(h\) counts replies. Computing those replies may have an additional cost.
+
+\sub{Equality can coexist with a negative circuit}
+On the designated board, if \(M=2^h(r+1)\) and \(E>0\), there exists a balanced correct reading strategy. On receiving \(y_i\), switch to \(c_{i+1\bmod M}\), the code failing only the next row. It passes the current row and the reader faithfully returns the next one. This realizes a negative feedback circuit at capacity equality. The construction depends on the board. It refutes the proposed universal local incompatibility between equality and twist.
+
+Write a simple negative circuit as \((v_j,s_j)\) with the last coordinate equal to the first and the final polarity reversed. A relabelling \(g\) must be used consistently at every occurrence of a coordinate. Then
+\[
+    \bigoplus_{j<l}\big((s_j\oplus g(v_j))\oplus(s_{j+1}\oplus g(v_{j+1}))\big)=1 .
+\]
+The interior terms cancel. Since coordinates before the return are distinct, any specified edge can carry the sole sign change, yet all changes cannot be eliminated. In the conditional joint construction, \(4w(p)k<M\) allows \(k\) negative circuits with pairwise disjoint failure supports. If the records of several circuits are combined by XOR, an even number of contributions may cancel. No mod-three law for physical cube corners is used.
+
+\sub{Three readings of a kernel}
+Write \(G_{ij}=\br{i\ne b(j)}\) when check \(j\) excludes exactly the code \(b(j)\). Each column contains seven ones, so the prescribed fold reads one. After transposition it reads one exactly when no single one of the eight selected codes passes every check. If \(b\) omits a code, that code passes the entire original panel, making an all-one column after transposition. If \(b\) is onto, it is a permutation. This proves the transposition criterion.
+
+If \(|T|>8\), any eight rows chosen from \(T\) lie in a proper subset. A fresh short code can make the restricted test read one on that selection. Conversely, if one code made every eight-row selection read one, repeating any one row eight times would show that the code passes that row. It would then pass all of \(T\), contradicting \eqref{eq:global}. The bound stays \(N^3\) throughout. Only the quantifier on the code moves.
+
+A separate native fold satisfies \(\operatorname{out}(\operatorname{fold}(p,c))=1\) exactly when \(c\) passes every check. Under the specified anchoring and separation conditions, two panels differ at just one pivot and their twelve-bit outputs have XOR \(\mathtt{0xD92}\). One pivot records passage. The other records the existence of a failure. Opposite readings are consistent with the encodings. On a fixed negative packet extraction can keep returning \(\mathtt{0xD93}\).
+
+\subsection{Separating position from origin on the same clock}\label{sec:odd-return}
+
+Return to the two legal repairs of Chapter 14. Label the actual failing row $a$ by one and the other row $y$ by zero. Under the fixed two-code response rule, repairing $a$ makes the refuter name $y$, and repairing $y$ makes it name $a$ again. Thus the induced transition is $\sigma(b)=1-b$. The code at step $n$ may differ from the original. A return to a row name need not reproduce its code bit for bit.
+
+Use the Chapter 5 controls $F_{ij}(0)=[i=j]$ and $F_{ij}(1)=[z\in\SAT]$. Close the supported origins under the actual transition. One origin suffices to reach both sides within one step. With no origin neither is reachable. Hence the least closed support is precisely the existential projection $\bigvee_b F_{ij}(b)$ on both sides. Instead of closure now take exactly $n$ steps. The test for arrival at $s$ is
+\[
+             H_n(s)=\bigvee_{\sigma^n(b)=s} F_{ij}(b)
+                    = F_{ij}(\sigma^n(s)).
+\]
+Off the diagonal on a positive source, $F_{ij}(1)=1,F_{ij}(0)=0$. At one and the same $n=2k+1$ this gives
+\[
+                  H_n(0)=1,\qquad H_n(\sigma^n(0))=0 .
+\]
+The first test asks about the position originally labelled zero. The second follows the position reached from origin zero in the same number of steps. Transport the condition along with the origin and every step preserves the original answer. Keeping the position but losing the time can confuse these readings. One parity bit suffices for recovery. Here the two clocks of Chapter 10 even agree on time. What differs is the object tested at the endpoint.
+
+For example, at fixed old code $c$, the predicate $\neg D(p,c,\cdot)$ may hold only at $a$. It is exact for that code and fails to be closed under code changes. The actual return thus supplies an existential projection. To test its discrepancy against one verification obligation, the origin, code and reading convention have to travel together.
+
+\sub{When is a twist recorded on the actual panel?}
+Let \(\tau_i\) be the archived times of failure, \(i_*\) the unique latest row and \(S_t=\{i:t\le\tau_i+1\}\). Moving the threshold back one step from \(\tau_{i_*}+2\) changes the released set from empty to \(\{i_*\}\). This scans already recorded times in reverse. Choose an injection \(e\) of the eight corners with \(e(000)=i_*\). Under the original positive-source and injectivity assumptions,
+\[
+ D_S(i,j)=\br{i\in S\lor i=j},\qquad
+ K_S(a,b)=\br{a\ne b\lor e(a)\in S}.
+\]
+The former is a full comparison matrix. The latter is an eight-position passage panel. Their diagonal conventions differ.
+\includefig{panels}
+
+Start with a passing panel and flip one cell at each change of sign, permitting repeated addresses. A single negative circuit contributes an odd number of flips, so all column parities cannot survive. The specified time slice also realizes the first single-cell flip. Along this particular sequence every nonempty released set contains the latest row, producing an all-one column. Hence the fold reads one exactly when \(S_t=\varnothing\). These are readings of successive panels. There is still no independent requirement that the twisted panel pass the original test.
+
+\section{Equality controls one more input}
+
+The horizontal count concerns a family of single-failure codes. What happens when we insert a word vertically that took no part in the count? Start at equality in the horizontal bound. Let \(b\) be the base word and let \(c_i\) differ from it only at the marked site \(a_i\), with distinct sites for distinct indices. The unique failed row of \(c_i\) on the native packet is \(y_i\). The site \(a_i\) in the data word and the row name \(y_i\) of the verifier belong to different sets.
+
+Let \(S\) be the surviving indices. Take a deterministic dialogue tree \(\mathcal D\) permitting at most \(r\) direct reads and \(h\) Boolean questions in any order. A Boolean question may examine the entire word. A direct read beyond the end returns a special blank symbol. Suppose
+\[
+ |S|=2^h(r+1),\qquad \mathcal D(c_i)=y_i\quad(i\in S).
+\]
+For a new word \(z\) require only
+\[
+                         z[a_i]=b[a_i]\qquad(i\in S).
+\]
+Outside these sites \(z\) can differ from the base in arbitrarily many places.
+
+\begin{lemma}[A saturated tree sends a new word to an old row]
+Under these conditions \(\mathcal D(z)\in\{y_i:i\in S\}\). The Boolean replies on \(z\) and \(b\) may differ.
+\end{lemma}
+\begin{proof}
+Follow \(z\) while maintaining equality between the number of remaining indices and the remaining capacity. At a Boolean question each subtree holds at most \(2^{h-1}(r+1)\) indices. Since the sum attains its upper bound, both subtrees are full. Either answer from \(z\) allows us to continue.
+
+At a direct read the branch corresponding to the base answer retains at least \(|S|-1\) indices and has capacity at most \(2^hr\). Thus
+\[
+                 2^h(r+1)-1\le 2^hr,\qquad 2^h\le 1.
+\]
+All Boolean questions must already have been used. Exactly one index \(i\) must be removed, or the base branch would overflow. The site read must therefore be \(a_i\). At that site \(z\) follows the base branch and the remaining \(r\) indices fill its subtree. The site equalities persist for the remaining indices. At a leaf at least one old code has reached the same leaf, whose fixed output is its row name.
+\end{proof}
+
+For example, \(h=1,r=3\) accommodates exactly eight codes. A direct read at the root sends at least seven codes to the same side. Two reads and one question can accommodate only six. The first step must be a question splitting the codes four to four. Even if the new word answers that question differently from the base, the four-code subtree it enters still has no room for a fresh answer.
+
+\section{From horizontal identification to vertical acceptance}
+
+Let \(R(p,\cdot)\) be a correct total refuter. Whenever the input code fails a row, the refuter must return an actual failure. If all rows pass, it need not exhibit a failure. Keep the packet and the tree fixed and also require
+\[
+ \begin{aligned}
+ &\mathcal D(c_i)=R(p,c_i) &&(i\in S),\\
+ &\mathcal D(z)=R(p,z),\qquad |z|\le N^3,\\
+ &D(p,z,y_i) &&(i\in S).
+ \end{aligned}
+\]
+By uniqueness of each failure, the first line gives precisely the correctness condition of the previous section. The first equality on the second line connects the vertical test to the very same implementation.
+
+\begin{proposition}[Recovery of a common code at the original price]
+Assume agreement at the marked sites, equality in the capacity bound and the three conditions above. Then \(z\) itself passes every valid row of \(p\), so \(p\in Q\).
+\end{proposition}
+\begin{proof}
+If any row still failed, \(R(p,z)\) would have to report an actual failure. The lemma and the common implementation identify that answer with some \(y_i\), a row that \(z\) passes. This contradiction proves that the same \(z\) passes all rows, with its length bound unchanged.
+\end{proof}
+
+This implication does not use a negative packet. Now suppose a minimal obstruction exists. Put \(S=\{i:y_i\notin U\}\), retaining agreement at the marked sites and all three conditions above. Then
+\[
+                 M\le |U|+|S|<|U|+2^h(r+1).
+\]
+This removes just the equality case of \eqref{eq:pressure}, yet it locates a specific failure. Take \(U=\varnothing\). Suppose the base passes all designated rows on a negative packet. A tree correct and saturated on the eight codes must name a row the base passes when run on the base. The original refuter must name a different row. They diverge on this explicit input. Recovery requires fitting the behaviour of a single refuter on all these inputs into one saturated dialogue tree.
+
+\section{The least number of flips on one panel}
+
+On an eight-by-eight panel required to pass both horizontally and after transposition, the fold gives more information than total parity. The following is a finite matrix deduction from the original acceptance criterion. Count a cell toggle as one step, allowing arbitrary toggles for now. For a panel \(G\) write
+\[
+  R_G=\{i:\bigoplus_jG_{ij}=0\},\qquad
+  C_G=\{j:\bigoplus_iG_{ij}=0\}.
+\]
+Both orientations pass exactly when both sets are empty. Since the panel has eight rows and eight columns, the parities of \(|R_G|\) and \(|C_G|\) both equal the XOR of the whole panel.
+
+\begin{proposition}[Exact distance to acceptance in both directions]
+The minimum number of cell flips from \(G\) to a panel passing both ways is
+\[
+                          \max\{|R_G|,|C_G|\}.
+\]
+\end{proposition}
+\begin{proof}
+Each flip repairs at most one bad row and one bad column. If there are more bad rows, or equally many, match each bad column with a different bad row and flip their intersections. An even number of bad rows remain. Pair them and for each pair flip both entries in one fixed column. This preserves column parity and repairs each remaining bad row once. The total equals the original number of bad rows. Transpose the procedure if there are more bad columns.
+\end{proof}
+
+For example, start with ones off the diagonal and zeros on it. Mark a two-by-two rectangle. Flipping the two corners of one column preserves the original test and causes two failures after transposition. Flipping a diagonal pair of corners instead causes failures in both orientations. Flipping all four preserves both tests despite changing four cells. All three changes have zero total XOR. A single negative circuit, starting here, leaves total XOR one, hence at least one bad row and one bad column.
+
+Return to the actual slice \(K_S\). Put \(J_S=\{a:e(a)\in S\}\). Relative to the closed panel only the diagonal cells at \(a\in J_S\) flip, so
+\[
+                 R_{K_S}=C_{K_S}=J_S,\qquad
+                 \operatorname{dist}(K_S)=|J_S|.
+\]
+Releasing two additional rows within the embedding increases the distance by two even when total parity agrees at both times. This distance counts cells. If every repair must come from one native short code, the permitted changes also have to satisfy the original verifier. The minimum above gives a lower bound in cell flips. An arbitrary rectangle operation need not have a code realizing it.
+
+The two faces can each be legal while crossing fails. We can therefore approach one conclusion from two directions. If the marked right angle disappears after the history is fixed, can its lost corner be located on a live ticket that ought to pass? If the angle survives, must the two faces jointly inherit the change of sign at that corner? These questions ask respectively about the rejection of a ticket and the price of a shared answer.
+
+In the first four-corner construction an available $t$ removed two defects together. Now a single step backwards on the same clock releases the last row and twists just one corner. If repair requires an independent computation, the saving may be spent preparing it. We seek a refund bridge by which the action that completes one return also restores the conditions for the next.
+

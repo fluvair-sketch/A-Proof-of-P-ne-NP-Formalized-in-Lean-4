@@ -1,0 +1,73 @@
+\sect{量词比较与两个低维算例}
+以 \(s\) 表示合法供给，\(u\) 表示使用其核的原双账对象，
+\begin{align}
+\Rone:\quad &\operatorname{Nonempty}(\Supply)\ \Longrightarrow\nonumber\\
+ &\exists s:\Supply,\ \exists n,q,\ \exists u:\operatorname{Joint}(s,n),\quad
+ n>0\land q\ge12n\land\Acc_q(u)\land\Cost_q(u)<q\,2^{3n}.\label{eq:r1}
+\end{align}
+后件记作 \(\mathsf{Discounted}\)。原命题只要求后件存在一个供给，并未要求对每个传入的供给逐一给出算法。我们在同一给定供给上得到的等号比这种存在性更具体，仍然没有达到严格不等式。
+
+由 \eqref{eq:lower} 已有 \(\neg\mathsf{Discounted}\)，因而
+\[
+ \Rone\ \Longleftrightarrow\ \neg\operatorname{Nonempty}(\Supply)
+       \ \Longleftrightarrow\ \sepP .
+\]
+第二个等价的一边来自反设给出固定读者，另一边来自固定读者判定 NP 完全的前缀语言。
+
+\sub{十个公开变换下的共同输入对}
+取十个固定的公开变换组成 \(\mathcal F\)。一个打印第 7 章的新中间板，一个打印旧的原始 \bits{01} 请求，另外八个是两个方向各自打印四种六位请求。固定任意合法布局和锚表。等价目标可写为
+\begin{equation}\label{eq:ports}
+ \forall B\ \exists k\ge B\ \exists x,y,\quad
+ \begin{aligned}
+ &|x|=|y|,\quad x\in\SAT,\quad y\notin\SAT,\\
+ &\forall f\in\mathcal F,\quad\Sig_k(f(x))=\Sig_k(f(y)).
+ \end{aligned}
+\end{equation}
+若先假设分离，有限次使用定理 \ref{thm:level} 并拉回同一对等长源题，即得 \eqref{eq:ports}。反向若已有供给，取 \(B\) 为其读者层级，仅旧的 \bits{01} 请求便会区分两侧。这一结论的加强形式还同时指定两批的强制应答，并要求第 7 章已泄露答案的旧完整板在该层可分。这与旧原始请求同签名并不冲突，两者是不同的输入字。
+
+\section{把最后的蕴涵拆成同一对象上的两句断言}
+把整条论证压缩到一份报价上。仍用原来的供给、规模、精度和两笔费用。用 $C^{(1)},C^{(2)}$ 表示这份报价的两笔实付矩阵。给定 $s,n,q,u$，记
+\[
+\begin{aligned}
+ B(u)&:\quad \Cost_q(u)<qM+q,\\
+ X(u)&:\quad \rk(C^{(1)}+C^{(2)})<
+                    \rk C^{(1)}+\rk C^{(2)} .
+\end{aligned}
+\]
+根据第 \ref{thm:rankprice} 定理，合格的双账不能同时满足 $B$ 与 $X$。原来的严格折价目标可以改写成一次对共同见证的要求。
+
+\begin{proposition}[两项必须交给同一份报价]\label{thm:lastpair}
+在原定义下，下列两句等价。
+\begin{enumerate}[label=(\roman*)]
+\item $\Rone$ 成立。
+\item 如果存在供给，则存在供给 $s$、正整数 $n$、$q\ge12n$ 和准确的 $u:\operatorname{Joint}(s,n)$，在 $M=2^{3n}$ 时同时满足 $B(u)$ 与 $X(u)$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+由 (ii)，存在供给将违反联合秩下界，所以不存在供给，式 \eqref{eq:r1} 成立。反过来，由 (i) 和 $\neg\mathsf{Discounted}$ 排除供给，因而 (ii) 的前件为假。反向证明没有构造报价。两个命题等价的理由在于两者的后件各自都不可能。
+\end{proof}
+
+\section{\bi{可以手算的两行例子}{A two-row check by hand}}
+\noindent\bi{取 \(E=1,M=2,q=4\)，令两段历史相同，即 \(D=0\)。这个最小例子只使用 \bi{独立的矩阵模型}{standalone matrix model}。原 \bi{联合模型}{joint model} 要求 \(E=3n\)，其首个正规模是八行。}{Set \(E=1,M=2,q=4\) and use identical histories, so \(D=0\). This smallest example concerns \bi{独立的矩阵模型}{standalone matrix model}. The original \bi{联合模型}{joint model} requires \(E=3n\) and its first positive scale has eight rows.}
+\[
+ \underbrace{\begin{pmatrix}1\\16\end{pmatrix}
+   \begin{pmatrix}1&1/16\end{pmatrix}}_{C}
+ +\underbrace{\begin{pmatrix}0&0\\-16&0\end{pmatrix}}_{G}
+ +\underbrace{\begin{pmatrix}0&-1/16\\0&0\end{pmatrix}}_{L}
+ =\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+\bi{第一笔取图示分解，第二笔为空。左下角的 16 被大误差消去，右上角的 \(1/16\) 被小误差消去。把 \(C\) 乘以 16 才能清掉分母，故宽度一的价格是 \((4+4)\cdot1=8\)。直接支付单位阵的价格也是 \((4+0)\cdot2=8\)。当小误差界改成 \(1/32\) 时，图中分解失效。定理 \ref{thm:spectrum} 还排除了所有别的一列等价分解。}{Use the displayed decomposition for the first bill and an empty second bill. The large error cancels the lower-left 16. The small error cancels the upper-right \(1/16\). Clearing denominators of \(C\) needs a factor of 16, so the one-column price is \((4+4)\cdot1=8\). Paying for the identity directly also costs \((4+0)\cdot2=8\). At a small-error limit of \(1/32\) the displayed decomposition fails. Theorem \ref{thm:spectrum} also rules out every other one-column optimum.}
+
+\par\smallskip
+\noindent\bi{作为另一个快速检查，取 \(E=3,q=12\)。总宽度为 \(w=1,\ldots,8\) 时，旧精度等号处必须支付的高度费如下。第二行加第三行恒为 96。}{As a second quick check let \(E=3,q=12\). At the original accuracy an optimum of width \(w=1,\ldots,8\) must pay the following height cost. The last two rows always sum to 96.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(w\)&1&2&3&4&5&6&7&8\\
+\midrule
+\(qw\)&12&24&36&48&60&72&84&96\\
+\(H=q(M-w)\)&84&72&60&48&36&24&12&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+

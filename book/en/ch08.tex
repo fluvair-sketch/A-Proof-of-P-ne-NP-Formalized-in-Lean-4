@@ -1,0 +1,380 @@
+\sect[barrier]{Cubic weaving and the three barriers to separation}
+\label{d:ch:ports}
+
+Theorem \ref{thm:seam} concentrates a global choice requirement at the shared first request. Each batch alone has a simple strategy. Together they ask for the same reply at one position in two contexts. This is the geometric question of Proposition \ref{prop:faces} again. Can we make the shared position a coordinate of two faces and use a third, external test to force agreement?
+
+This brings us back to the three barriers. We first met them when asking what survives a change of representation. We now have the observation, the representatives that can replace one another and the actual choice of a solution. If these three directions act on one board, could the tests that exposed an invalid argument also force a relation the solver cannot meet?
+
+\includefig{firstcube}
+
+\section{From the middle board to eight public corners}
+Two objects here are called the input. Let $I_\rho=P_\rho(M)$ be the entire formula printed from the middle board. The program $\Pi$ may inspect every bit of $I_\rho$. Including the printer, what runs on the board is
+\[
+       \widehat\Pi(M,\rho)=\Pi(P_\rho(M)).
+\]
+Identical boards printed with identical public parameters give identical replies. Agreement of two boards under a weaker report leaves $\Pi$ free to separate their prints. An eight-corner experiment may start with an arbitrary complete formula $I$. To carry a counterexample back to the preceding chapter, we must either produce it among the prints from one $M$ or translate it back into that image while preserving verification.
+
+Fix one print and let the program answer the original request. Read the eight-corner relation inside the solution and expose it to three external tests. A way back from external failure to incompatible requirements on the submitted record would bind the first two directions by the third. We examine that reverse implication in turn.
+
+\sub{Stating a proposed exit as an implication}
+Relativization, natural proofs and algebrization concern the behaviour of arguments under changes of oracle, requirements on largeness and constructivity, and access to algebraic extensions \cite{bgs,rr,aw}. There are oracles giving equality and others giving separation. The natural proofs barrier concerns specified circuit lower-bound methods under an additional hardness assumption. Algebrization changes which extensions are available. None of these results says that equality of the classes forces a particular finite table to read zero.
+
+We now give the kernel a fixed meaning in all three comparisons. The specific K15 filling \(f\) is one exactly at corners \bits{001}, \bits{011} and \bits{100}. It therefore has the odd parity required in Chapter 3. Use the same twelve-bit fold \(K\) in different experiments and state the allowed access in each. Write \(\mathcal P_K(L)\) for representation of \(L\) by the specified stack with fixed uniform public rules and two polynomial length parameters. This representation satisfies
+\[
+    \mathcal P_K(L)\ \Longleftrightarrow\ L\in\Sigma_2^{\rm P}.
+\]
+In the usual polynomial hierarchy the second level has an existential block followed by a universal block. The level comes from the quantifiers and length bounds. Merely drawing a round trip contributes no alternation. Under \(\eqP\) the public form describes precisely P.
+
+\sub{Three access experiments}
+\begin{enumerate}[label=\arabic*.]
+\item \inline{Relativization.} Write \(\operatorname{Export}(U)\) for the specified transfer to relative worlds preserving an oracle slice. It demands a fast return for every admissible representation, with even a freely chosen ordinary PH side language available. For every \(U\), \(\neg\operatorname{Export}(U)\) is proved. Hence
+\((\eqP\Rightarrow\operatorname{Export}(U))\Longleftrightarrow\sepP\).
+Using this exit requires an independent proof of the entire implication on the left.
+\item \inline{Natural proofs.} For polynomially bounded \(m=m(n)\), the fraction of designated good tables is eventually less than \(2^{-c(m+n+6)}\) for every constant \(c\). The property accepts a family of elementary equality and zero tests. Sparsity in this space of tables alone yields no general circuit lower bound.
+\item \inline{Algebrization.} The formal extension-query trees for full tables and a specified sparse family have exact worst-case depths \(2^{m+n+6}\) and \((2^m+7)8\,2^n\), respectively. In a separate same-length family of codes on positive packets, the explicit input admits a uniform P test. A hidden table and an arbitrary admissible extension of individual degree at most two need \(2^{4N+6}\) queries. A specified multilinear extension over \(\mathbb F_3\) needs one. The obligations of the oracles differ.
+\end{enumerate}
+
+The first object fixed in this argument is still $\Pi$. The private marking, the legal lift and the arithmetic checks of Section~\ref{d:ch:inside} are not its output. We move the Cauchy test outside: run the program on the original input, then compare its actual word with a proposed legal record. A computation on the proof side is not a charge to the solver.
+
+The three barriers of Section~\ref{d:sec:barriers} suggest three different ways of shortening a proof obligation. First keep track of access: look for new positive receipts rather than certify a negative instance. Second change what is counted: recover an assignment from an inverse-polynomial bias rather than insist on exact decoding of a particular answer. Third keep verification in the original Boolean problem: exhibit an inconsistency among a short list of local rules rather than test every reader. We give exact criteria in all three cases. A shortcut here is a reduction in what has to be exhibited or checked. It is not an assertion that a barrier theorem has been overturned.
+
+\section{K15\quad Do not change the first quantifier}\label{d:sec:K-ten}
+
+Fix $\Pi$ before choosing a packet. In this chapter the source may always be taken from the NP-complete family of Theorem~\ref{d:thm:K-hard}. We write $F=F_I$ for its public expansion \eqref{d:eq:K-cnf} and use the original $n$ marking bits, not the ignored padding, as the source word. At full length these bits determine the original integer test. Algorithms may recover the public graph and its canonical constants, and may inspect the entire original input. Their running times include every conversion. A derived prefix query is a new public input, not an extra obligation imposed on $\Pi$.
+
+Before any of the three searches, run $\Pi(I)$ and verify it. If it passes, the comparison equation \eqref{d:eq:K-after} is empty. If it fails, the case is undecided: the source itself might be unsatisfiable. On an independently checked marking $w$, the signed test is \eqref{d:eq:K-oriented}. Constructing $L_F(w)$ is the forward part of the argument. Comparing it with $L_F(\Pi(I))$ is the reverse part. No challenge constructed here is sent back as an extra input to $\Pi$.
+
+In particular when counting the three kinds of failures below, require also that this initial attempt fail on the same original source. This added condition makes the fixed-program reading explicit. It preserves the necessity arguments: for each finite choice of parameters, prepend the fixed attempt to the stated search and check all answers. If failures on satisfiable packets were bounded, hardwire the finite exceptions and use the reduction of Theorem~\ref{d:thm:K-hard}. When the choice ranges over all $\Pi$, this argument never supplies a common standard packet against all programs.
+
+\section{The location of the kernel}\label{d:sec:port-out}
+
+Restrict \eqref{d:eq:obs-plate} to a finite set of indices. Let $D$ have the signed difference rows and let $J$ have the checked first-hit columns restricted to the same set of public queries. Then $DJ=I$. This integer identity comes before the choice of the new coefficients. For a matrix $B$ on the index set,
+\begin{equation}\label{d:eq:port-out}
+ D(JB)=(DJ)B=B.
+\end{equation}
+The observation is elementary; the order of operations matters. The entries of $J$ must be recomputed from the actual returns. An array on a sheet that was not returned, or the identity matrix drawn without the underlying queries, cannot be used to certify the pairing. The finite identity needs no limiting anomaly. An unlimited supply of strips in Theorem~\ref{d:thm:obs-plate} had a contact hypothesis; we do not invoke that hypothesis to prove existence of the first strip.
+
+Write $V=\mathbb F_2^3$ in the binary coordinates of Section~\ref{d:sec:eight}, $E=\mathbb F_{4096}$ and $K$ for the eight by eight matrix of \eqref{d:eq:kernel}. On a binary word $b$ write
+\begin{equation}\label{d:eq:port-gamma}
+ \gamma(b)=(Kb)_0=\sum_{v\in V}\kappa(v)b_v.
+\end{equation}
+Use blocks of eight indices and pad only unused data slots, not missing witnesses. The matrix is symmetric, $K^2=I$ and $K\mathbf 1=\mathbf 1$. Indeed an off-diagonal product sum cancels in pairs by translation through the difference of the two row names. A diagonal sum is $(\sum_v\kappa(v))^2=1$. By Lemma~\ref{d:lem:odd} each row separately encodes eight binary inputs injectively. This last assertion does not hold for eight arbitrary field inputs.
+
+\begin{proposition}[Exact exterior readout]\label{d:prop:port-read}
+For eight ordered pairs of actual inputs let $d_i(g)=g(q_i^+)\oplus g(q_i^-)$ for a Boolean column $g$. The single field word $\gamma(d(g))$ is zero exactly when all eight differences vanish. It is one exactly when all eight differ. For a joint report $r$ the following are equivalent:
+\[
+ \gamma(d(a\circ r))=0\text{ for every Boolean table }a
+ \quad\Longleftrightarrow\quad r(q_i^+)=r(q_i^-)\text{ for every }i.
+\]
+If these hold and $\gamma(d(T))\ne0$, a mixed cell occurs on this board.
+\end{proposition}
+\begin{proof}
+Use injectivity at the zero and all-ones words and take indicators of individual joint report values. A nonzero truth word has a coordinate equal to one. Retain the actual endpoints at that coordinate.
+\end{proof}
+
+The two signs of an integer difference are not distinguished in characteristic two. In particular $-I$ reduces to the same matrix as $I$. The orientation has to be checked separately if a directed certificate is required. Nor may one reduce the real normalization $2/m_*$ in \eqref{d:eq:obs-walsh} modulo two. We first extract actual bits or integral differences. We never divide by the size of a binary cube inside $E$.
+
+\subsection{A falsification test on the two looms}
+
+On the four K15 strips of Section~\ref{d:sec:obs-plate} there are 32 actual queries. Re-evaluate their answers to four fixed attempts and take the first-hit increments. With $B=\operatorname{diag}(K,K)$, the supplement checks $D(JB)=B$ and $B^2=I_{16}$. Splitting the sixteen positions into four strips gives three eight-position restrictions sharing the first strip. In their common-first ordering each diagonal pairing is $I_8$ but each off-diagonal pairing is $\operatorname{diag}(I_4,0)$. The shared face is paid for once, not three times.
+
+Switch the order of the first two legal attempts. The final hit set is unchanged. In the first block the index permutation is translation by the element numbered four, so the altered block still squares to the identity. Yet all 128 comparisons of an odd filling with itself fail the old anchored test. They pass instead against its translate. Reversing the orientations of all pairs is another control: it is seen before reduction to characteristic two and not afterward. Thus the involution alone cannot certify the chronology or the origin of the entries.
+
+\section{A real Cauchy rotation that retains the truth}\label{d:sec:port-real}
+
+There is also a way to keep the integer orientation and the Euclidean geometry of Section~\ref{d:ch:observation}. This uses a real kernel and is not a claim about an embedding of $E$ into the reals. Suppose $m$ distinct pair differences on disjoint supports have $DT=\mathbf 1$, $DM=0$ for a common report matrix $M$, and $DJ=I_m$. On successive strips the common report means a report already absorbed on all strips in use, not all their future refinements.
+
+Choose distinct real poles $x_i$ and $c>0$. Let $y_1,\ldots,y_m$ solve
+\begin{equation}\label{d:eq:port-poles}
+ R(y)=\sum_i\frac1{y-x_i}=c.
+\end{equation}
+There is one solution between each pair of consecutive poles and one above the greatest pole, by strict decrease and the one-sided limits. Define
+\[
+ b_j=\left(\sum_i(y_j-x_i)^{-2}\right)^{-1},\qquad
+ U_{ij}=\frac{\sqrt{b_j}}{y_j-x_i}.
+\]
+
+\begin{theorem}[Orthogonal directions with no silent row]\label{d:thm:port-rotation}
+The matrix $U$ is orthogonal. The rows of $U^\top D$ remain mutually orthogonal, annihilate $M$, and have truth readings $c\sqrt{b_j}>0$. Their dual columns are $JU$. Normalizing row $j$ by its truth reading gives the actual signed certificate
+\begin{equation}\label{d:eq:port-norm}
+ \lambda'_j=\frac1c\sum_i\frac{\lambda_i}{y_j-x_i}.
+\end{equation}
+Any nonzero change supported on $s$ input coordinates alters at least $m-s+1$ of the transformed coordinates.
+\end{theorem}
+\begin{proof}
+Subtract \eqref{d:eq:port-poles} at two different roots and divide by their difference. This gives zero for the inner product of the two unnormalized columns. The diagonal normalization gives one. Now $DD^\top=2I_m$, $U^\top DJU=I_m$ and the sum of column $j$ is $c\sqrt{b_j}$. The support bound follows by multiplying a nonzero sum of $s$ simple fractions by the common denominator. The numerator has degree at most $s-1$ and is not identically zero, as seen at a pole of a nonzero summand.
+\end{proof}
+
+For $i=0,\ldots,m-1$ take $x_i=-2^i$ and $c=\sum_i2^{-i}$. The outermost root is exactly zero. The normalized row there uses positive weights $2^{m-1-i}/(2^m-1)$. On any binary column of misses this rational reading recovers the whole column, including leading zeros. On the sixteen actual positions the five successive numerators in hexadecimal are $\mathrm{FFFF},\mathrm{0FFF},\mathrm{00FF},\mathrm{000F},\mathrm{0000}$. This is a sixteen-bit message, not one bit. For general $m$ the bit cost grows with $m$.
+
+A dense rotation can also hide how much freedom remains. Suppose one new report distinguishes just the first of $m$ isolated mixed pairs. Every row in \eqref{d:eq:port-norm} then has a nonzero response to that new coordinate, yet the other $m-1$ original differences remain invisible. Full support is not a new lower bound. In particular the external kernel cannot turn a zero truth residual into a nonzero one.
+
+\section{Positive receipts without a negative oracle}\label{d:sec:port-receipt}
+
+We use the warning from relativization to keep a single verifier and a single account of who can check an answer. Fix once and for all an enumeration of clocked total FP attempts on prefix queries, normalizing every return. Freeze the first verified answer. Its label is the next three bits after the public prefix, padded with zeros if necessary. Let $X_s(q)=0$ if none of the first $s$ attempts verified, and let $X_s(q)=e_v$ otherwise, where $e_v$ denotes the singleton filling with label $v$. Put
+\begin{equation}\label{d:eq:port-incr}
+ D_{k,n}(q)=X_n(q)+X_k(q),\qquad n>k,
+\end{equation}
+with binary addition. These are not differences of two independently chosen solutions. At each fixed cutoff every bit is public and in P. The map taking an arbitrary cutoff as an input is not asserted to have a fixed polynomial clock.
+
+\begin{theorem}[Eight new receipts certified by one equality]\label{d:thm:port-late}
+On eight actual queries write $D_i=D_{k,n}(q_i)$. For any one common odd filling $f$,
+\begin{equation}\label{d:eq:port-receipt}
+ \sum_{i=1}^8 D_i^\top K f=1
+\end{equation}
+holds exactly when all eight first acceptances occur in $(k,n]$ and their labels are a permutation of $V$. One may even substitute an actual increment $D_o$ for $f$, using one of the eight positions as the common anchor.
+\end{theorem}
+\begin{proof}
+Locking makes every increment either zero or a singleton at a new acceptance. Hence at most eight terms of the independent family $H_f(v)$ are added. Their total can be one only if every label occurs an odd number of times, so all occur once and there is no absent row. Conversely the full permutation sums to one. If the chosen anchor is zero, its sum cannot be one; otherwise it is an odd filling. This proves both forms.
+\end{proof}
+
+Neither the older nor the newer scan has to decide in advance which queries have no solutions. Both use completed runs. Without locking, exchanging an earlier answer for a later representative could manufacture a difference. Checking the last available answers alone could give a permutation even when all eight rows had already been solved.
+
+\subsection{All three faces, with a single real anchor}
+
+Take sixteen distinct queries indexed by $(w,z)\in\mathbb F_2^2\times\mathbb F_2^2$. Use $o=(0,0)$ and impose \eqref{d:eq:port-receipt} with $D_o$ on each $Q_d$ of Section~\ref{d:sec:common}. The four common positions are the same four queries with the same first returns. The three equalities force sixteen genuinely new acceptances. If their labels are $T(a)$, the individual star readings are
+\[
+ D_a^\top K D_o=\kappa(T(a)+T(o)).
+\]
+They determine all relative labels. The unknown origin cancels from each of the two four-term sums in \eqref{d:eq:defect}. The resulting direction is nonzero by Theorem~\ref{d:thm:directions}. No direction is passed to any of the attempts.
+
+This is an exact finite search test. In any pool of distinct queries with a common formula, depth and old report let $N_v$ count new receipts of label $v$. If there are no further restrictions on which rows can be combined, the three-face test is realizable precisely when
+\begin{equation}\label{d:eq:port-quota}
+ \min_v N_v\ge1,\qquad |\{v:N_v\ge3\}|\ge4.
+\end{equation}
+The four labels on the shared face are spent once each; the other four are spent on every outer face. Conversely choose any four labels with the larger multiplicity for the outer faces. Thus the earliest closing time is the larger of the last first arrival and the fourth smallest third arrival, with missing times infinite. This counting test is not a certificate of the provenance of an arbitrary pool.
+
+\begin{theorem}[Receipt criterion]\label{d:thm:port-R}
+The following condition R is equivalent to \eqref{d:eq:goal}. For every initially fixed $\Pi$, every $k$ and every lower bound on the source length, there is a solvable packet $I$ above that bound, missed by $\Pi$, whose source $F_I$ has a five-bit deletion experiment failing as in Section~\ref{d:sec:obs-first}. From that run one can take sixteen different compiled parents with one formula, one public depth and one level-$k$ report, and a finite $n>k$ passing the three anchored tests. It suffices in the direction towards separation to provide such passing parents at unbounded $k$, without any deletion provenance or supplied negative row.
+\end{theorem}
+\begin{proof}
+If a correct FP selector existed, it would occur at a fixed index and no live query could have its first acceptance later. By Theorem~\ref{d:thm:port-late} the proposed tests would then be impossible.
+
+For the converse include the level-$k$ parent report and the old locked receipt $X_k$ in the pre-action report. For fixed $k$ this is an actual polynomial-time deletion algorithm, preceded by the verified call to $\Pi$. If there were no arbitrarily large live sources where it failed, one could hardwire the finitely many exceptional packets and decide the complete problem by verification. Thus \eqref{d:eq:goal} supplies an actual failure. By Theorem~\ref{d:thm:obs-first} a single report bears all 32 sole live labels. Each actual compiled parent is live and its five bits are compulsory. The common old receipt cannot be nonzero: different compulsory three-bit prefixes occur in this class. Choose $n$ to cover the finite set, using the individual hardwiring of standard answers.
+
+Given any admissible table $T$ of Chapter~\ref{d:ch:cauchy}, take for position $(w,z)$ the actual parent whose forced five-bit word is $T(w,z)$ followed by $w$. Within a face the three-bit labels are distinct, and between faces the two-bit suffix distinguishes the rows. This realizes the test on real histories. In particular all 63 nonzero directions can be obtained by different selections from one pool. They are not 63 obligations paid for by a single computation.
+\end{proof}
+
+There is an effective variant of a finite audit. After the tested initial menu, the proof can append one explicit lookup attempt holding the sixteen verified words. On these rows its checks cost only the time to read and verify the displayed data. This version certifies misses of the original menu, not the numerical stage of the lookup in the fixed enumeration. The forced labels make the tests valid at a sufficiently late stage of that enumeration as well.
+
+For the finite instance use the five-bit history of Section~\ref{d:sec:K-nine}. There is one failed early submission, followed by 32 fixed slot attempts. Each reads the public instance, computes the first marking by exhaustive evaluation on this fixed fifteen-bit example and submits that marking with its own slot and deterministic gates. One may totalize these programs by a default at other widths. There are 32 real acceptances among 1,024 returns. Their marking fields all project to $x^*$. In the order of the four faces the selected batch indices are
+\[
+ \begin{array}{c|rrrr}
+ 0&0&4&8&12\\
+ 1&17&21&25&29\\
+ 2&18&22&26&30\\
+ 3&19&23&27&31
+ \end{array}
+\]
+The three sums close at attempts 30, 31 and 32, not counting the early rejection. Their common direction is $(0,4)$ in integer names. This measures the first verified receipt on the derived parents. It does not turn a later success on a parent into a failure of the original program. On the original packet, the separate actual rejection in \eqref{d:eq:K-calls} holds for the greedy program but not for the repair.
+
+\subsection{What has and has not been relativized}
+
+This route preserves the actual verifier--selector projection. With a common oracle and the corresponding clocked universal verification problem, its finite logic can be repeated with the same oracle rights. In the TQBF world a complete selector exists and stops the supply of new receipts. The field identities persist there. This is exactly why an argument using the identities alone would fail the test of Baker, Gill and Solovay \cite{bgs}. The shortcut is the replacement of a negative oracle by a statement about verified positive events, not a nonrelativizing proof that the events must keep occurring.
+
+\section{The sufficiency of a detectable bias}\label{d:sec:port-code}
+
+The natural-proofs warning asks what population we are counting and against which class the test is useful \cite{rr}. Here we count addresses in the external code of an answer. We prove a recovery theorem against uniform predictions. The prediction need not itself be a codeword, and the method must tolerate all possible correct answers. We do not ask the solver to choose a circuit description, let alone prove a property of all small circuits.
+
+For the $n$-vertex source take a word of $n$ effective bits. Set $t=\lceil n/8\rceil$ and $t_*=\max\{1,t-1\}$. Split $w$ into blocks of eight, padding only the last block by known zeros, and apply \eqref{d:eq:port-gamma} to each. Let the resulting symbols be $c_1,\ldots,c_t$. Given a polynomial-time computable rational $0<\varepsilon\le1$ with polynomially bounded inverse, choose a binary field containing $E$ of size $q$ such that
+\begin{equation}\label{d:eq:port-size}
+ Z=q-t>100t_*\varepsilon^{-4}.
+\end{equation}
+Take the first adequate size in $4096,4096^2,4096^4,\ldots$. It is at most the larger of 4096 and $(t+100t_*\varepsilon^{-4})^2$. Arithmetic can be constructed by a tower of quadratic extensions: over each field choose $u$ outside the image of $z\mapsto z^2+z$ by enumeration. The image has half the field size and $X^2+X+u$ has no root. We use the original twelve binary coordinates on $E$ and the resulting tower basis. All enumerations here have polynomial size for a fixed inverse-polynomial threshold.
+
+Choose distinct public field poles $p_j$ (not the integer primes of the packet). At each nonpole $x$ and each binary mask $a$ on a field symbol, define
+\begin{equation}\label{d:eq:port-code}
+ H_w(x)=\sum_{j=1}^t\frac{c_j}{x-p_j},\qquad
+ C_w(x,a)=(-1)^{a\cdot H_w(x)}.
+\end{equation}
+The dot product uses binary coordinates. The address is external; $C_w$ is computed from the submitted word. With $D(X)=\prod_j(X-p_j)$ put
+\[
+ P_w(X)=\sum_j c_j\prod_{i\ne j}(X-p_i).
+\]
+This polynomial has degree less than $t$, and $P_w(x)=D(x)H_w(x)$ on the tested domain. Evaluation at $p_j$ gives $c_j=P_w(p_j)/D'(p_j)$. No rational function is evaluated at a pole. In particular two different words have normalized correlation at most $(t-1)/Z$: character orthogonality gives exactly the fraction of nonpoles where the two numerators agree.
+
+\begin{theorem}[Recovery from an arbitrary table]\label{d:thm:port-list}
+Given any sign table $y(x,a)$, in deterministic polynomial time one can list all $w$ with
+\begin{equation}\label{d:eq:port-bias}
+ |\rho(y,C_w)|\ge\varepsilon,\qquad
+ \rho(y,C_w)=\frac1{Zq}\sum_{x,a}y(x,a)C_w(x,a).
+\end{equation}
+One may filter the list by the original verifier. No accepted word is needed as input to the recovery algorithm.
+\end{theorem}
+\begin{proof}
+For each $x$ keep every $\beta$ with
+\[
+ \left|q^{-1}\sum_a y(x,a)(-1)^{a\cdot\beta}\right|\ge\varepsilon/2.
+\]
+By Parseval at most $4/\varepsilon^2$ symbols survive there. For a word satisfying \eqref{d:eq:port-bias}, let $u$ be the fraction of nonpoles where $H_w(x)$ survives. Then $\varepsilon\le u+(1-u)\varepsilon/2$, so at least $\varepsilon Z/2$ nonpoles retain the correct symbol. The absolute value permits negative bias.
+
+We give the interpolation and root steps to specify the uniform cost; compare polynomial list decoding \cite{sudan,roth}. For every retained symbol prescribe a zero of a bivariate polynomial $Q$ at $(x,D(x)\beta)$. Choose degree bounds
+\[
+ A=\lfloor\varepsilon Z/5\rfloor,\qquad B=\lfloor\varepsilon Z/(5t_*)\rfloor.
+\]
+There is a nonzero solution by homogeneous elimination, since $(A+1)(B+1)>\varepsilon^2Z^2/(25t_*)>4Z/\varepsilon^2$. For a qualifying word the polynomial $Q(X,P_w(X))$ has degree at most $A+(t-1)B\le 2\varepsilon Z/5$ and more roots than this. It is identically zero.
+
+Remove the highest common power of $X$ from $Q$. For each root $b$ of the nonzero polynomial $Q(0,Y)$, substitute $Y=b+XY'$ and again remove the highest common power of $X$. This branches on the next coefficient of $P_w$, not on an assignment bit chosen by a solver. If $b$ has multiplicity $r$, the coefficient of $X^r(Y')^r$ before removal is nonzero. Thus the power removed is some $s\le r$. Each term of degree $j$ in $Y'$ carried at least $X^j$, so the new polynomial at $X=0$ has degree at most $s$. Hence the sum of the branching budgets at each depth is at most $B$. No qualifying polynomial is lost by the division. The degree in $X$ stays at most $A+tB$, and roots of the univariate slices can be found by running through the field. After $t$ levels test substitution exactly, recover the residues at the poles, test membership in the 256-element binary block image and check padding, correlation and the original verifier as required. The whole process is polynomial.
+\end{proof}
+
+\begin{theorem}[Uniform prediction criterion]\label{d:thm:port-N}
+The following condition N is equivalent to \eqref{d:eq:goal}. For every fixed initial $\Pi$, every positive integer $d$, every fixed uniform polynomial-time procedure printing a polynomial-size list of sign tables at threshold $\varepsilon=(n+2)^{-d}$, and every lower bound on $n$, there is a solvable packet with source $F=F_I$ above that bound, missed by $\Pi$, such that
+\begin{equation}\label{d:eq:port-N}
+ \forall y\text{ printed on }F\quad \forall w\text{ satisfying }F:
+ \quad |\rho(y,C_w)|<\varepsilon.
+\end{equation}
+The printer may read the entire packet, or its ordered formula presentation. Tables may be generated by evaluating a uniform prediction algorithm on the polynomially many addresses. Malformed records contribute no table.
+\end{theorem}
+\begin{proof}
+A selector that solves all packets already precludes the stated failure. Conversely if the condition fails for fixed parameters, on every sufficiently large solvable source either $\Pi$ succeeds or the list has the required bias with a valid codeword. Try $\Pi$, then use Theorem~\ref{d:thm:port-list} on the printed tables and return the first verified assignment. Hardwire the finitely many small exceptions. This solves the original complete problem. A printer may also append the exact code of any actual answer, successful or not.
+\end{proof}
+
+This gives a finite way of certifying \eqref{d:eq:port-N}: rerun the fixed printer and the complete threshold decoder and check that none of the qualifying words passes. The existence of a correct answer is established separately by a positive witness. It is unnecessary to enumerate all true answers. For example the external code of a wrong yet very close assignment need not be close to a legal code; the numerator comparison already bounds their correlation.
+
+\subsection{Why this is not a large useful property of truth tables}
+
+Pick a fixed nonzero basis symbol $b$ and output just $(-1)^{a\cdot b}$, ignoring the formula and the other address. Its correlation with $C_w$ is the fraction of zeros of $P_w-bD$ in the tested domain. The latter polynomial has degree $t$, since $b\ne0$. The fraction is at most $t/Z$, less than $\varepsilon$. Thus the property that one prediction is almost orthogonal to every legal code includes a single input-bit character. It does not exclude even elementary circuits. The burden of N lies in the order of quantifiers over the uniform printers and the satisfiable source. This is not a claim about $\mathsf P/\mathrm{poly}$ or a violation of the natural-proofs barrier.
+
+For K15, first relax every slot to odd parity and compute the eight words in \eqref{d:eq:K-relax}. The negative majority of their eight code signs, with ties sent to minus one, has correlation $-4101/32752$ with the true code. This fails the example threshold $7/16$. Now restore the exact control at just the first four public rows. That leaves three words, of indices $000,001,100$ in the table. Use the negative majority of these three signs, without selecting a preferred word or reading the remaining eleven tests. This is an experiment at fixed width, not a fast algorithm for all parity lists.
+
+The numeric parameters are $t=2$, $q=4096$, $Z=4094$. All 16,769,024 signs are evaluated. There are 16,367 interpolation points; a smaller box of 25 coefficients already has rank 24 and the same root-count guarantee. Four words decode. The three voters have the same correlation $-4095/8188$; the fourth has $4091/8188$. Only the original verifier distinguishes index $100$ as correct. Indeed for three signs $a,b,c$ the negative majority equals $(-a-b-c+abc)/2$. Since the character code respects XOR of words, the fourth word is the XOR of the three voters. The vote did not identify which candidate was true.
+
+This recovery is a repair, not a lower bound. The absolute correlation in \eqref{d:eq:port-bias} is suitable for finding candidates. Taking an absolute value in \eqref{d:eq:K-oriented} instead would misclassify the successful program. The two comparisons have different jobs.
+
+\section{Local refutation on the reader’s own variables}\label{d:sec:port-algebra}
+
+The warning from algebrization is that testing an off-cube value could add power to the verifier \cite{aw}. We use no extension oracle at all. In this section the polynomial variables represent proposed values of a single public table. An exterior calculation can refute those values; it may not force a solver to compute a kernel coordinate internally.
+
+Fix $k$. Use the full level-$k$ signature of a packed prefix query and let $a_k$ bound the number of names. For one formula $F$, attach a variable $Y_s$ to each used name $s$. The intended meaning is one for dead, zero for live. Use the following rules on real prefixes, retaining each supporting word in the proof.
+
+\textbf{Leaf.} At the length cap, test the full marking itself. On rejection record $Y_s+1=0$.
+
+\textbf{Fork.} At a nonterminal prefix with children of names $u,v$ the rule is $Y_s+Y_uY_v=0$. In the version allowing short witnesses, check the current word first and use a fork only when that check fails.
+
+\textbf{Positive anchor.} A true assignment extending the root gives $Y_{s_*}=0$. It need not be produced by the reader. The anchor in the criterion below is the empty prefix of this very formula.
+
+A seal is an ordered list of leaf and fork rules. Each left name is new; both right names of a fork have already been sealed. The last left name is the anchor name. A reference between rules identifies a report, not a hidden assignment. Each cited leaf can be checked by direct substitution. No test that a partial assignment has no solution occurs in the definition.
+
+\begin{theorem}[Local criterion]\label{d:thm:port-A}
+The following condition A is equivalent to \eqref{d:eq:goal}. For each $\Pi,k$ there are arbitrarily large solvable packets missed by $\Pi$, with their source formulas having a positive root witness and a seal with at most $a_k$ rules. The positive anchor is one additional equation. The rules and anchor can all be checked on the same formula.
+\end{theorem}
+\begin{proof}
+A correct reader would set the dead variables consistently. Induction forces every sealed name to one, contradicting the anchor. Under equality a fixed prefix reader exists, so condition A is impossible.
+
+Conversely use the following fixed search at level $k$. Initially no name is sealed. Starting at the root, descend into the first unsealed child whenever possible. If both children are sealed, record the fork and restart. At the cap test the actual word, return it on success, and otherwise seal its name and restart. Stop with a failure if the root name is sealed. Each unsuccessful traversal adds a new name and has length at most the cap plus one. A new traversal never descends into an already sealed name. Precede it by the original call to $\Pi$. This is an FP search for fixed $k$, using no oracle for the truth of a prefix. If it succeeds on all but finitely many solvable packets, a finite repair gives a selector. Otherwise its failures on solvable packets give precisely the claimed witnesses and seals.
+\end{proof}
+
+In particular the positive witness can be put into the solution space by the constructor from the start. The nontrivial requirement is that the root be sealed on the very same public instance. A single wrong proposed word is not a terminal proof for a shorter prefix.
+
+\subsection{The exterior coordinates are independent without further assumptions}
+
+Number the recorded rules in order, with left variables $Y_1,\ldots,Y_s$. Each residual has the form $r_j=Y_j+g_j(Y_{<j})$. On Boolean tables the map $Y\mapsto r$ is a permutation of the cube: solve for each $Y_j$ in order. In particular one may prescribe the zero vector, or a single nonzero residual and zero on all later lines. Evaluate the original residuals on these tables and subtract the zero response. This gives an exact identity matrix on the proof side without assuming an infinite supply of plates. The anchor is \emph{not} a new independent residual. It tests what the solved triangular system forces.
+
+Pack the rules and anchor in blocks of at most eight, using zero padding only at the end. On each block submit the polynomial
+\begin{equation}\label{d:eq:port-pack}
+ B=\sum_{i=0}^7 \kappa(i)r_i.
+\end{equation}
+On Boolean tables $B=0$ exactly when every residual in that block vanishes. This is one field equation per block, not a license to sum different blocks with the same coefficients. Separate block errors in the same slot could cancel in such a sum.
+
+\begin{theorem}[Bounded degree with reuse]\label{d:thm:port-pc}
+Work over $E$ with the Boolean axioms $Y_i^2+Y_i=0$. A seal plus its positive anchor has a polynomial calculus refutation of degree at most two before packing and at most four after packing. The number of derived lines is linear in the number of rules with an absolute constant. The degree bound concerns the listed equations, not the size or difficulty of finding a seal.
+\end{theorem}
+\begin{proof}
+Use linear combination of previous lines and multiplication by a variable, with previously obtained lines reusable, as in polynomial calculus \cite{cei}. In the unpacked proof derive $Y_j+1$ at each step. A fork uses
+\[
+ (Y_s+Y_uY_v)+Y_v(Y_u+1)+(Y_v+1)=Y_s+1.
+\]
+The anchor finishes the refutation. Repeated child names are allowed.
+
+For a packed block derive the eight lines $B_j=\sum_i\kappa(i)^{2^j}r_i$ for $0\le j<8$, starting from $B_0=B$. Given $B_j$, multiply that line separately by each of its own monomials, using at most two successive variable multiplications per monomial. Combining with its coefficients yields $B_j^2$ in degree at most four. Use Boolean axioms to reduce the square of each binary monomial to itself, again within degree four. The result is $B_{j+1}$ because every $r_i$ has binary coefficients. If a fork uses a repeated child, reduce its square consistently or restore the original representative by a Boolean axiom. All block sizes are constant.
+
+The coefficient matrix has rows $(\kappa(i)^{2^j})_i$. A row dependence would give a nonzero polynomial $\sum_{j<8} a_j Z^{2^j}$ of degree at most 128 vanishing on the eight independent symbols and hence on their entire binary span of size 256. This is impossible. Invert the matrix to recover the individual rules and finish by the first argument. No value of an unspecified polynomial extension has been queried.
+\end{proof}
+
+The conclusion is deliberately local. General SAT contradictions need not have low-degree refutations. The proof above uses a list already ordered so that each right side is determined by earlier equations. The field calculations do not find that list.
+
+\section{A sharp degree comparison on the same rules}\label{d:sec:port-degree}
+
+To see the effect of reuse separately from the field operation, consider a full binary tree of height $h$ with one variable per node. Leaves obey $Y_v+1=0$, internal vertices obey $Y_v+Y_lY_r=0$, and the root obeys $Y_{\rm root}=0$. A static certificate writes one as a sum of polynomial multiples of the equations and Boolean axioms. Its degree is the largest degree of a product before Boolean reduction. This differs from the maximum degree of a line when derived lines may be used again. The following argument uses a graph on monomials; for related proof-degree connections with pebbling see \cite{peb}.
+
+\begin{proposition}[Exact static degree]\label{d:prop:port-static}
+For these unpacked equations the minimum static degree is $h+1$. For the height-two tree, pack the positive anchor first and the other seven equations in breadth-first order into a single field equation \eqref{d:eq:port-pack}. With the indicated field representation the static degree is nine and the minimum polynomial calculus degree is four.
+\end{proposition}
+\begin{proof}
+Reduce monomials by the Boolean axioms and index the result by sets of vertices. A monomial multiple of a fork identifies two sets, one including the parent, the other including its two children, with an arbitrary unchanged common context. Both cover exactly the same set of descendant leaves. A leaf multiple can add or remove one leaf. A root multiple joins a set containing the root to a separate zero vertex. At degree $d$ retain only multiples of degree at most $d$ before reduction. If the empty monomial were disconnected from zero, summing coefficients over its component would annihilate every allowed multiple but take value one at the empty monomial. Thus a static certificate requires a path.
+
+Before its first full leaf cover a path must cover all but one leaf, since a fork preserves the cover and a leaf step changes the size by at most one. The maximal covered subtrees are disjoint and their sizes are powers of two. Covering $2^h-1$ leaves requires at least $h$ of them by binary expansion. The last addition must therefore use degree at least $h+1$. Conversely construct the left subtree root, keep it while constructing the right subtree root, and combine them by the fork. Starting with the leaf bound one, this uses degree at most $h+1$ and gives a path to the root, then zero. The sum along this path is the certificate.
+
+For height two let $B$ denote the one packed polynomial on seven variables. Its quadratic part consists of three disjoint pairs with nonzero coefficients. In the Boolean quotient, the degree-three part of $\ell B$ for a homogeneous linear $\ell$ determines each coefficient of $\ell$: for that variable use a disjoint pair, the only complete pair in the resulting triple. Thus the subspace spanned by $B$ and the variable multiples $Y_iB$ has no new line of degree at most two except scalar multiples of $B$. In a degree-three derivation the only lines eligible for another multiplication have degree at most two. Induction in this quotient excludes one, even with Boolean reductions allowed. Theorem~\ref{d:thm:port-pc} supplies degree four.
+
+For static degree, $B$ is nonzero on every Boolean input. The multiplier in any certificate must equal $1/B$ on this cube. The coefficient of the full square-free monomial in its unique multilinear representative is
+\[
+ \sum_{b\in\{0,1\}^7}B(b)^{-1}=\mathrm{C84}\ne0
+\]
+using the hexadecimal convention of Section~\ref{d:ch:inside}, with the anchor in slot zero. To reproduce the computation, for each seven-bit word list the root bit, then its three fork residuals in breadth-first order, then the four leaf bits complemented. XOR the corresponding eight coefficients of \eqref{d:eq:port-gamma}; raise the nonzero result to 4094 and XOR the 128 results. The supplement also computes the entire inverse by subset differences. The multiplier needs degree seven, so its product with $B$ needs nine before reduction. The multilinear inverse attains the bound, since reducing that product to one by Boolean axioms does not increase degree.
+\end{proof}
+
+For the height-two check keep $F_{15}$. Use the first thirteen bits of $x^*$ and of the one-bit control $x^-$, namely $1000001010010$ and $1100001010010$. For suffixes $\epsilon,0,1,00,01,10,11$ the two bare level-two lists of names are both $AAABABA$. Their truth columns are $1100100$ and $0000000$. To test exactly the seven-variable tree, refine the report by $r=(|p|+2)\bmod 3$ and an extra field. At $r=0$ the field is empty; otherwise use the bit at index 1 followed by the final $r$ bits, with padding for short words. The two roots still agree but each tree now has seven different names. This is the stated refinement, not the bare level-two report. The positive anchor is at the positive thirteen-bit prefix for this degree calculation only. We next use the empty root for the unrefined criterion.
+
+\subsection{Where algebraic access ends}
+
+Packing uses an elementary extension of the coefficient field on the proof side. The verifier still checks the original Boolean formula. The argument would change if the verifier could query an unspecified low-degree extension of an oracle while the solver could only query the Boolean oracle. The example in Section~\ref{d:sec:barriers} already separates those permissions. In the terminology of Aaronson and Wigderson \cite{aw}, the algebraizing separation would require $\mathsf{NP}^{\widetilde O}\not\subseteq\mathsf P^O$ for all allowed oracle pairs. The local criterion makes no such assertion. It asks for a conflict supported by actual Boolean instances and the original observation map.
+
+\section{One source for all three tests}\label{d:sec:port-meet}
+
+We can now specify what is common to the three routes. Fix the initial $\Pi$, a resolution, the old finite menu and the public history tests for the deletion experiment. Also fix a finite collection of uniform prediction procedures and their inverse-polynomial thresholds. All are chosen before the source formula. On one packet $I$ with source $F=F_I$ run the following deterministic procedure.
+
+Check $\Pi(I)$ and return it on success. Otherwise run the five-bit deletion experiment. Return any verified assignment it finds. Next run the list recovery procedures of Theorem~\ref{d:thm:port-list} and verify their outputs against $F$. Finally run the local sealing search of Theorem~\ref{d:thm:port-A}. Reject only after all three have failed. Any other fixed finite batch of original attempts may be tried as well. All copy costs, checking and reconstruction are included; the algorithm is polynomial time for the fixed parameters. The same formula is reused. The compiled parents of the first experiment are derived instances, not the literal input to the second and third algorithms.
+
+\begin{theorem}[Simultaneous alternative]\label{d:thm:port-common}
+On every satisfiable source, either this procedure returns an original solution, or the initial return is rejected and one source supports all three certificates: a common-face packet of new verified receipts on its derived parents, absence of the specified prediction biases for every original solution, and a packed local contradiction at the original root. For fixed parameters the second branch has a polynomially checkable presentation using one original solution and the finite replays. For the first part one can use the finite lookup variant instead of running an unbounded clock.
+
+Each of R, N and A alone is equivalent to \eqref{d:eq:goal}. So is the existence, for every such fixed choice of parameters, of arbitrarily large satisfiable sources on which the combined procedure takes the second branch.
+\end{theorem}
+\begin{proof}
+A failure of the first procedure gives the spectrum of sole live losses by Theorem~\ref{d:thm:obs-first}. To exhibit its common-face packet, we need not locate a last live deletion using a death oracle. For fixed parameters the list of all batches actually visited is polynomial in the source length. A certificate can name sixteen among them, give their verified answers, and have the proof check the old reports, old misses and three sums. The spectrum proves the existence of this certificate. Its finite check does not assert that a supplied assignment is the only assignment. The original assignment is never supplied to the deletion rule.
+
+Failure of the second procedure excludes all qualifying legal words, because the decoder lists every one of them and tests the original verifier and correlation threshold. Failure of the final search supplies the ordered rules. The original assignment is used to certify the live root. These three implications hold on the same run, with no assumption that three separately constructed sets of hard inputs intersect.
+
+If \eqref{d:eq:goal} holds, the combined procedure cannot be repaired by hardwiring finitely many exceptions. Thus there are arbitrarily large common failures. Conversely, under equality a correct selector has a fixed index, its answer has a perfect external code, and some fixed resolution admits a correct prefix reader. Each of the three assertions is then excluded by its own argument. This proves the claim.
+\end{proof}
+
+On the bare level-two report of $F_{15}$, only two names have to be sealed. The word $0^{15}$ is a rejected full marking of name $B$. The actual prefix $001$ has name $A$ and its two children both have name $B$. The empty prefix has name $A$ as well. In the dead-bit convention this gives
+\[
+ Y_B+1=0,\qquad Y_A+Y_B^2=0,\qquad Y_A=0.
+\]
+The last equation comes from $x^*$. The first two force $Y_A=1$. For $(Y_A,Y_B)=00,01,10,11$, the packed word in rule order takes the values $\mathrm{081},\mathrm{0FE},\mathrm{D65},\mathrm{D1A}$ respectively; none vanishes. The same two-name proof is checked independently at cap 3,578 with the padded anchor. At the two caps the searches visit 19 and 3,582 distinct prefixes respectively.
+
+The exact finite alternative is instructive. With the initial greedy call, the stated finite deletion rule fails, the eight-voter prediction falls below the stated threshold, and the sealing search fails. The positive marking is supplied independently. With four slots restored in the predictor the combined procedure instead succeeds. Prepending the repair of Chapter~\ref{d:ch:projection} also stops the test, even if every old diagnostic is left in place. Neither the positive witness nor the Cauchy identities have changed. A simultaneous failure must be renewed after the actual repairs have been absorbed.
+
+\subsection{The order of the remaining quantifiers}
+
+For clarity, choose nested lists of the first $k$ clocked attempts and prediction procedures, using thresholds with exponents at most $k$. At resolution $k$ require every challenge through $k$ to be met on the same source. Include the first $k$ direct attempts on the source. Let $W(k,N)$ be one if a satisfiable source of length at most $N$ defeats that combined procedure, zero otherwise. The list of procedures is cumulative, not just the latest search. Then
+\begin{equation}\label{d:eq:ports-order}
+ \lim_k\lim_N W(k,N)=\mathbf 1_{\mathsf P\ne\mathsf{NP}},\qquad
+ \lim_N\lim_k W(k,N)=0.
+\end{equation}
+Indeed the first equality is Theorem~\ref{d:thm:port-common} together with eventual inclusion of any fixed selector. At every fixed size the finitely many live inputs have hardwired legal answers, giving the second equality. The two orders do not turn the first equality into a proof that the indicated bit is one.
+
+The kernel is now outside in a verifiable sense. Its inputs are locked receipts, proposed answer tables, or local equations supported on actual words. The first route needs no negative oracle. The second permits arbitrary predictions with very small advantage and any legal answer. The third can be checked with bounded-degree reusable lines. What remains open is producing a successful obstruction at unbounded complete resolutions in any of the three formulations. An invertible external operation cannot supply that missing existence statement by itself.
+
+\subsection{A final check of direction}
+
+The three procedures can be used one at a time with a finite menu of original programs. In R, protect the actual legal returns by the slot marks of Theorem~\ref{d:thm:obs-first}. In N, append the codes of the actual returns to the list of predictions: an accepted marking would give correlation one. In A, augment the report by the bits saying that a prefix extends along a verified menu answer, meaning that the prefix is an initial segment of that answer. A marked name cannot be sealed. It cannot be a rejected leaf; at a marked fork at least one child is marked, so induction applies. All three modifications are public for a fixed menu. These are alternative implementations of the initial verification check, not assumptions that the old report already contained those bits.
+
+For each implementation, obtaining the indicated failure together with a positive anchor implies $G_\Pi=+1$ for each protected program on that same source. The reverse implication is not pointwise: one missed answer need not defeat a stronger repair. This is where the forward and reverse constructions cease to be interchangeable. The chapter supplies no proof that the reverse existential question has a positive answer after every fixed choice of program.
+
+\huedsection{barrier}{Why the three barriers do not close the argument}
+Widen the three observation windows in turn. Fix an enumeration $\Pi_1,\Pi_2,\ldots$ of the programs to be protected. Form the conjunction that a positive anchor exists and that all the nominated programs in the three windows fail. Every extra test adds a conjunct. Having a board of failures for each window separately leaves open whether that conjunction has a witness.
+
+When a window asks only for finitely many \emph{actual submissions}, the following merging principle puts the three windows on one board. For $j=1,2,3$ let $F_j$ be a finite family of total polynomial-time candidate programs using the same relation $R$. Build $D$ by running the three lists in order, checking each submission with the original verifier and returning the first legal answer, with a fixed default word on exhaustion. A finite sum of polynomial bounds suffices. On a solvable input $x$ we have
+\[
+ \neg R(x,D(x))
+ \quad\Longrightarrow\quad
+ \bigwedge_{j=1}^3\ \bigwedge_{\Pi\in F_j}\neg R(x,\Pi(x)).
+\]
+A counterexample for every such combined program would therefore produce simultaneous failure. Separate inputs $x_j$ leave no common value to substitute into the premise.
+
+The qualification “actual submissions” is essential. Oracle answers, bias of a candidate function and certificates of inconsistency of local equations first have to be converted into effective checks on the agreed input for a common verifier to evaluate them. Writing the three observations with the same kernel gives a common format. To close the argument, the kernel would have to force opposing answers on the same program and the same public input. In the next chapter we draw that identity as a seam.
+
+What is easiest to erase on the outward journey is the route taken by the witness. A return from $i$ to $i$ and a crossing from $i$ to $Ji$ both give one after existential projection if either route is available. Comparing the two routes separately asks whether every return on the first has a partner on the second. This locates the cut, immediately before the first disjunction.

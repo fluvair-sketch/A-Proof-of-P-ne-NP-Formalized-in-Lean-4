@@ -1,0 +1,52 @@
+{
+  "manifest": "SHA256SUMS.txt",
+  "sha256": "1f66ab54c8074e7c36b55f511ccd813ecd891870173c69c22bdd516e5db76757",
+  "byte_length": 551,
+  "ca_bundle_sha256": "7cef540c6af3bf0a3c7d0070bd3fd7aae34f8aa805b408d1c27a01c8aeb305df",
+  "digicert": {
+    "request_and_signed_sha256_match": true,
+    "nonce_match": true,
+    "cms_signature_only": true,
+    "rfc3161_chain_at_gen_time": true,
+    "rfc3161_chain_at_verifier_time": true,
+    "signer_valid_at_gen_time": true,
+    "gen_time_utc": "2026-12-23T06:00:23Z",
+    "policy_oid": "2.16.840.1.114412.7.1",
+    "serial": "157655450474660923261557352888872841809",
+    "signer": "DigiCert SHA256 RSA4096 Timestamp Responder 2026 1",
+    "signer_cert_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+    "signer_valid_from_utc": "2026-08-05T00:00:00Z",
+    "signer_valid_until_utc": "2037-11-04T23:59:59Z",
+    "cms_digest": "sha256",
+    "revocation_checked": false
+  },
+  "sectigo": {
+    "request_and_signed_sha256_match": true,
+    "nonce_match": true,
+    "cms_signature_only": true,
+    "rfc3161_chain_at_gen_time": true,
+    "rfc3161_chain_at_verifier_time": true,
+    "signer_valid_at_gen_time": true,
+    "gen_time_utc": "2026-12-23T06:00:26Z",
+    "policy_oid": "1.3.6.1.4.1.6449.2.1.1",
+    "serial": "1058294686693078644302914585611512313031958673923",
+    "signer": "Sectigo Public Time Stamping Signer R37",
+    "signer_cert_sha256": "d14751ba71cd8883e560166406cf62cd229a5fe91e308d301976feb23ea90156",
+    "signer_valid_from_utc": "2026-03-25T00:00:00Z",
+    "signer_valid_until_utc": "2037-06-24T23:59:59Z",
+    "cms_digest": "sha384",
+    "revocation_checked": false
+  },
+  "opentimestamps": {
+    "file_sha256_match": true,
+    "operations_parsed": true,
+    "pending_calendar_uris": [
+      "https://alice.btc.calendar.opentimestamps.org",
+      "https://bob.btc.calendar.opentimestamps.org",
+      "https://finney.calendar.eternitywall.com"
+    ],
+    "bitcoin_block_verified": false,
+    "status": "pending_only"
+  },
+  "rfc3161_verified_and_ots_pending_receipt_present": true
+}

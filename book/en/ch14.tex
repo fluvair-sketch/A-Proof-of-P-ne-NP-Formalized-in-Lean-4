@@ -1,0 +1,340 @@
+\sect[self]{Breaking through the net by reusing a positive answer}
+
+Eventually the whole sheet can be copied. Before the last distinguishing read, two questions with the same past still called for opposite answers. After it, at least one could no longer explain what had happened. Until now we have sought to preserve a distinction of this kind. Turn the question round. If the putative solver can make the last distinction, can we use it on the proof side to exclude a possibility as well?
+
+In Chapter 4, as soon as the constructor put a new test on the public side, the equality hypothesis made it available for choosing the next solution. Now the hypothesis has exhibited a capability first. It can cross the net. If that capability can be carried back into the original short certificate, we can redraw the boundary of the local facts to be excluded. This is how the positive construction strengthens itself. Measuring what it inherits takes us back to an earlier question. How many actions does one binary split cost?
+
+\section{The day the hunter waits}\label{sec:hunter}
+
+A rabbit moves to a neighbouring hole every night. The hunter can inspect one hole per day. Number holes and days by integers and write $i_t$ for the rabbit's position on day $t$. Whichever way it moves, the parity of $i_t+t$ is invariant. A hunter inspecting three consecutive holes in order also advances one step per day. All three inspections address the same class of paths. Waiting an extra day before the next scheduled inspection, at the same intended hole, reverses the parity tested by that inspection.
+
+For example, on holes $1,\ldots,5$ inspect $2,3,4$ from day zero. A rabbit starting at an even hole and evading the first inspection must be at 4. If it then avoids 3 on day one, it must have moved to 5 and must return to 4 the next day. Three misses exclude every path with an even starting point. The three inspections together answer one binary question. Counting inspections gives this split a rate of three. Waiting also takes calendar time. If a whole sweep is restarted, the first day and first hole of the new sweep determine its phase. The mere presence of a wait between sweeps does not determine whether they cover opposite classes.
+
+An inspection of one hole tests every possible history that could pass through it. This suggests a stronger experiment. Could the first three actions leave every candidate location in play while making future questions cheaper at every one of them? Counting only surviving locations would miss all three actions.
+
+\subsection{Three questions without eliminating a location}\label{sec:no-pruning}
+
+Take the two orders $P=12345678$ and $Q=15372648$ and accumulate the XOR of the same eight source bits along the two rows. Each update is an equation to be checked:
+\[
+ A_{i-1}+x_{P_i}+A_i=0,\qquad B_{i-1}+x_{Q_i}+B_i=0
+ \quad (1\le i\le8).
+\]
+The endpoints $A_0=B_0=A_8=0,\ B_8=1$ are given. Arithmetic here is binary. The sum of the left sides is one, so there is an error. We must exhibit a particular failing row with all its bits read. A bit costs one read and remains available thereafter.
+
+Denote the equations using $x_j$ by $a_j,b_j$. On these sixteen vertices the fourteen internal prefix bits join consecutive equations, while the eight source bits join pairs with the same label. The twenty-two edges are precisely the unknown bits. Prescribe exactly one erroneous vertex and move the given endpoints to the right. The resulting incidence map has rank one less than the number of vertices on a connected graph. Choose the non-tree edge values, solve the tree from leaves to root and use total parity for the last equation. Each error position therefore has $2^{22-15}=128$ completions.
+
+Read $A_5,B_3,x_2,x_4$ in order. On deleting the four edges the two connected components are
+\[
+ \{a_1,a_2,a_3,a_4,a_5,b_1,b_3,b_5\},
+ \quad\{a_6,a_7,a_8,b_2,b_4,b_6,b_7,b_8\}.
+\]
+Each deleted edge joined the two blocks. As long as even one remains, the graph stays connected and every reply sequence allows a unique error at every location. After the fourth read the sum of residuals on the left is $A_5+B_3+x_2+x_4$. It determines which half contains the error. There are $16-2$ independent constraints on the two components. For every sequence of replies the counts on the single-error family are
+\[
+\begin{array}{c|rrrrr}
+ \text{Bits read}&0&1&2&3&4\\ \hline
+ \text{Possible sites}&16&16&16&16&8\\
+ \text{Completions per site}&128&64&32&16&16
+\end{array}
+\]
+For example, in the left block the joint parity of $a_1,b_1,b_3,b_5$ needs just three new reads, $A_1,x_3,x_5$, because $B_3$ is at hand. Storing only the outcome of the first split would lose this reuse.
+
+This choice has an exact price. For a connected graph $H$ write $d(H)$ for the optimal worst-case number of new reads to locate a failed row under odd total bias. An isolated vertex costs zero. Enumerating first cuts with both sides nonempty and connected, and writing $\delta U$ for the crossing edges, gives
+\[
+ d(H)=\min_U\{|\delta U|+\max(d(H[U]),d(H[U^c]))\}.
+\]
+After reading the cut follow the side of odd residual bias. Conversely follow a strategy to the first disconnection. Until the last crossing edge is answered either side can carry the unique error, so it can be placed on the more expensive side. Internal edges read there in advance can be read on entry at their prepaid cost. More precisely, for any predetermined set of prepaid edges the worst remaining cost is the maximum over the components left after deletion. The adversary uses a tree completion to leave the sole error in the most expensive component. Fixed edge flips interchange any two bias vectors of the same total parity. Applying induction on each side of the first cut gives the lower bound.
+
+Evaluating subsets by size on the sixteen vertices, counting complementary cuts once, gives $6,20,38$ connected splits at first-cut sizes two, three and four. Their best total costs are $11,11,9$. The minimum over the whole table is nine, with successive new costs $4,3,1,1$ for the choice above. Requiring a location to be eliminated in the first three questions costs at least eleven. The four reads are paid once along a single path. Savings on mutually exclusive reply branches cannot be added.
+
+\subsection{Carrying the last split back to the original task}
+
+At a fixed interface, if every possible continuation gives the same replies on two opposite facts, the rate of the last split there is infinite. The program in Chapter 13 can extend its old history by reading a new cell. Can we turn that reading together with the shared past on which it relies into one test acting simultaneously on all dangerous records? If every preceding step of the machine must be encoded afresh, the price of a call can be far removed from the price of its one-bit result.
+
+Returning to the coastline, retain the existing guard and count the wires, gates and decoding added to incorporate the new distinction. On the same packet the required comparison is
+\[
+ \ell_{\rm retained}+\ell_{\rm extra}+\ell_{\rm wiring}\le N^3 .
+\]
+Each part is priced at its gate numbers after assembly. Several earlier actions may leave every forbidden outcome in play. A change in the internal possibilities of each outcome is already reason to ask how their effects can be retained jointly.
+
+\section{What fixes the scale of a coastline?}\label{sec:coast-origin}
+
+A surveyor can walk the coast and record every turn. Suppose the only question is whether a vessel can reach the harbour from the open sea. A chart showing a shoal across the whole channel and where it meets the two banks may suffice. Conversely, two surveys may each trace the shoal to the edge of their own chart. If their endpoints fail to meet when the sheets are laid side by side, both local surveys can be correct while the conclusion about passage is wrong.
+
+In a computation, a point on the chart represents a local fact. Excluded facts lie on land. Provisionally admitted facts lie at sea. Admitting some of the undecided points moves the coastline. Three rules limit the movement. The starting points must lie at sea. Whenever all the old facts required by a legal transition lie at sea, its conclusion must also lie at sea. A forbidden terminal fact must lie on land. A proof can admit many extra intermediate states, provided it accounts for every transition thereby activated.
+
+\subsection{A short packet, a long computation and the price of one lookup}
+
+Fix the compiled description of a program and a padding length. Write \(n\) for the length of the long input. A short packet \(p\) retains the description and binary length information. Put \(N=|p|\). The packet fixes the initial checkpoint, deadline, address width and verification rules. A guard is a Boolean circuit. Given the encoding of a local fact, it returns one to admit the fact and zero to exclude it. Many facts can share the circuit. Whenever two rules refer to the same fact, they must receive the same reply.
+
+We write \(Q_{N^3}\) for the decision problem with a cubic bound on the length of the code and abbreviate it to \(Q\) below. The \(N\) in the subscript is always the length of the short packet being decided. Even if the long computation has time to check every cell, the circuit submitted for the short packet must fit in \(N^3\) bits. A different circuit may be chosen for each packet. An existence proof need not give an efficient way of finding it.
+
+Consider the encoding with two observation slots. Each numerical field uses \(w\) bits. The time, control state number and three head positions take five fields. A slot adds a tape bit, a \(w\)-bit address and two symbol bits. Thus the input width is
+\[
+                    I=5w+2(w+3)=7w+6 .
+\]
+Here \(w\) is a field width. We use \(w(p)\) below for the length of an entire check row. Number the gates from zero in topological order. If gate \(j\) has parent indices \(u_j,v_j\), then \(u_j,v_j<I+j\). The unary encoding of absolute parent indices has length
+\begin{equation}\label{eq:coast-fee}
+ \begin{aligned}
+ \ell(C)&=1+6g+\sum_{j=0}^{g-1}(u_j+v_j)\\
+ &\le 1+6g+2\sum_{j=0}^{g-1}(I+j-1)
+   =1+g^2+(2I+3)g .
+ \end{aligned}
+\end{equation}
+For a fixed description with \(I=O(N)\), the condition \(g\le N^{3/2}/2\) therefore suffices for \(\ell(C)\le N^3\) at all sufficiently large \(N\). This is a sufficient test obtained from an upper bound. The first line charges the actual parent indices. When joining local charts, one must include the new wiring, selectors and renumbering in that line. Circuits tried during the search and no longer referenced in the final description incur no charge.
+
+\subsection{Two old readings from the same version}
+
+Let \(m\) record the state and head positions. A two-slot fact at time \(t\) is written
+\[
+                  (t,m;a_0,\sigma_0;a_1,\sigma_1)
+\]
+where \(a_0,a_1\) are distinct physical addresses and \(\sigma_i\) their symbols. A physical address includes the tape identity. To update this pair of addresses, place them alongside the old locations of the work and output heads,
+\[
+                         (a_0,a_1,W_t,O_t).
+\]
+Assign old readings to these four positions, requiring equal readings at coincident addresses. Query the two-slot fact for each ordered pair of positions with distinct physical addresses. Only if all these tests pass on the same assignment must the circuit admit the target pair produced at the next step. Even when \(a_0=W_t\), the distinct pair formed by \(a_1\) and \(O_t\) must still be checked.
+
+Write \(I_0\) for the required initial facts. Write every active preservation rule as \(P_e\Rightarrow z_e\), where \(P_e\) is the entire set of premises. Let \(F\) contain the forbidden halting facts in which a slot reports one at output cell one. The set \(A\) admitted by a guard must satisfy
+\begin{equation}\label{eq:coast-horn}
+ \underbrace{I_0\subseteq A}_{\mathrm{INIT}},\qquad
+ \underbrace{\forall e\ (P_e\subseteq A\Rightarrow z_e\in A)}_{\mathrm{KEEP}},
+ \qquad \underbrace{F\cap A=\varnothing}_{\mathrm{FORBID}} .
+\end{equation}
+These are the semantic conditions for the prescribed packet format. Packet and circuit syntax must also pass verification. The index \(e\) ranges over all legal old readings, including combinations never reached during the actual run.
+
+\begin{proposition}[Forward closure and backward exclusion]\label{prop:coast-dual}
+Let \(L\) be the least closed set obtained from \(I_0\) by repeatedly adding the conclusions of rules whose premises are all present. Disregard code length for the moment. A set \(A\) satisfying \eqref{eq:coast-horn} exists if and only if \(L\cap F=\varnothing\). In terms of the complement \(B\) of \(A\) in the fact domain, the equivalent backward conditions are
+\[
+ I_0\cap B=\varnothing,\qquad F\subseteq B,\qquad
+ \forall e\ \bigl(z_e\in B\Rightarrow
+                  \exists u\in P_e,\ u\in B\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Induction on the closure construction shows that every \(A\) satisfying the first two requirements contains \(L\). If \(L\) avoids \(F\), take \(A=L\). Taking the contrapositive of each preservation rule gives the backward formulation. Every rule producing an excluded conclusion must have an excluded premise. Different rules may be stopped by different premises.
+\end{proof}
+
+This explains the one-sided diagonal argument. All actual initial projections are admitted. If all actual old projections are admitted, substituting the actual readings forces all actual new projections. Hence a genuine halt with output one is incompatible with \eqref{eq:coast-horn}. Conversely, for a run halting on time with output other than one, keep the actual two-slot projections at every instant and use the empty set after the halt. This gives a set-theoretic solution. Both the old target pair and the old head pair are premises, so any rule activated by this table has the true target and head values. This argument covers counterfactual rules as well. To turn the solution into a witness for \(Q\) still requires an encoding within budget. A larger closed set may be cheaper to encode.
+
+\subsection{Cutting many derivations with one action}\label{sec:branch-investment}
+
+Replace an error location by a forbidden fact, and each internal completion of that location by a tree purporting to derive the fact. Given a group of observations $O$, let $K_O$ be the least set of labels containing all initial labels and closed under the image of every original rule. When two facts have the same label, a conclusion at one step can stand in for a premise of another. Can a guard work from $O$ alone?
+
+\begin{proposition}[Investing at a seam]\label{prop:invest-seams}
+Ignoring length, such a guard exists exactly when every finite derivation tree from initial facts to a forbidden fact has at least one seam whose endpoints $O$ distinguishes. A seam may substitute one fact for another. The individual rules remain unchanged.
+\end{proposition}
+\begin{proof}
+If no seam of a tree is distinguished, induction on its height puts the root label in $K_O$. Conversely trace a label back to its first insertion in $K_O$, attach earlier trees at all its premises and join equal labels. If a forbidden label enters, this gives an undistinguished tree. Otherwise $1_{K_O}\circ O$ itself is a guard.
+\end{proof}
+
+For example take the initial four-bit facts $\{0000,0011,0101,1001\}$, allow any two to imply their XOR and forbid all odd words. The three nonzero initial words span the even subspace. On any set of at most three observed bits an odd word can be made even by changing an unobserved bit. Thus the labels of all eight forbidden facts remain in the closure. Reading all four bits excludes all eight together. A single total parity, if available, does the same. A new observation can sever many old seams even while each forbidden fact has another derivation. In the actual price both the observation and the guard decoder must be in the same code.
+
+\section{What is lost when the same value is recomputed?}\label{sec:coast-versions}
+
+Consider five registers. The initial pair \(x,y\) ranges over the four two-bit words, and \(h,z,d\) start at zero. Each step reads two registers and overwrites one. Retain only the possible values of each ordered pair of distinct registers. To update a target pair, take the union of the targets and the two read ports. Assign values to the distinct registers in the union and require every distinct pair to occur in the old table. Perform the write and project onto the new target pair. An unused second read port reads \(x\).
+
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Step & Retain the old \(h\) & Erase and recompute \(h\)\\\midrule
+1, 2 & \multicolumn{2}{c}{\(h\gets x\land y,\qquad z\gets\neg h\)}\\
+3 & \(h\gets h\) & \(h\gets0\)\\
+4 & \multicolumn{2}{c}{\(d\gets x\land y\)}\\
+5 & \(h\gets h\) & \(h\gets x\land y\)\\
+6, 7 & \multicolumn{2}{c}{\(d\gets d\land h,\qquad d\gets d\land z\)}\\\bottomrule
+\end{tabular}
+\end{center}
+
+After step five both actual programs have \(d=h=x\land y\) and \(z=\neg h\). The final value is always zero. The two-slot tables give different conclusions.
+
+\begin{example}[Three individually genuine sources]\label{ex:coast-three}
+In the retaining program the only pairs \((h,z)\) after step five are \(01,10\), since the complement relation written at step two remains in the table. To produce \(d=1\) at step six the old \(h\) must equal one, forcing \(z=0\). The last step cannot produce one.
+
+The other program clears \(h\) at step three. To produce \((h,z)=11\) at step five, it needs the old triple \(x=y=z=1\). The sources of the three pair projections are
+\[
+\begin{array}{c|ccc}
+\text{input }xy & 11&10&01\\ \hline
+\text{available old pair} & xy=11&xz=11&yz=11 .
+\end{array}
+\]
+Each projection occurs in an actual run. No one run supplies all three. The old \(h\) is zero, so the pairs involving it pass as well. This admits \((h,z)=11\) at step five. Step four already admitted \((d,z)=11\) for the same reason, and \((d,h)=11\) is available from the actual input \(11\). Step six can therefore use \(d=h=z=1\) together. The pair \((d,z)=11\) survives to the last step and produces a spurious one.
+\end{example}
+
+The three inputs \(11,10,01\) suffice. Removing \(11\) loses \(xy=11\). Removing \(10\) or \(01\) loses \(xz=11\) or \(yz=11\), respectively. Thus exactly two of the fifteen nonempty initial sets yield this error, namely the given triple and the full set. The model varies the initial state to isolate a loss under pair projection. On a deterministic self-packet one still has to determine which old facts the same guard can admit simultaneously. Equality of the Boolean functions at two writes does not answer that question.
+
+\section{Tracing a bad conclusion through all its premises}\label{sec:coast-prune}
+
+Call \(A\) a weak guard if it satisfies the initial and preservation conditions. Put
+\[
+ H(S)=I_0\cup\{z_e:P_e\subseteq S\},\qquad H^0(A)=A .
+\]
+Since \(H(A)\subseteq A\) and \(H\) is monotone, \(H^{j+1}(A)\subseteq H^j(A)\). Membership in \(H^j(A)\) means that a support tree can be unfolded backwards from the fact. Each internal node chooses one entire rule and continues through all its premises. An initial fact ends a branch. At depth exhaustion a leaf need only belong to \(A\). Define the lifetime of a fact to be the greatest depth at which it remains present, with \(\infty\) for permanent membership and \(-1\) for absence from \(A\). For \(z\in A\setminus I_0\) with a producing rule,
+\[
+              \lambda_A(z)=1+\max_{e:z_e=z}\min_{u\in P_e}\lambda_A(u).
+\]
+The lifetime is zero if no rule produces it. An empty minimum is \(\infty\). The inner minimum requires every premise of one rule. The outer maximum allows any one surviving source.
+
+\begin{lemma}[Local pruning preserves closure]\label{lem:coast-region}
+Fix a depth \(h\) and regions \(R_0,\ldots,R_h\). For \(k<h\), whenever \(P_e\subseteq A\) and \(z_e\in R_{k+1}\), require \(P_e\subseteq R_k\). Put
+\[
+ A'=\{z\in A:\ \forall k\le h,\quad z\in R_k\Rightarrow z\in H^k(A)\}.
+\]
+Then \(A'\) is a weak guard.
+\end{lemma}
+\begin{proof}
+Initial facts survive every layer. If \(P_e\subseteq A'\), then \(P_e\subseteq A\), so \(z_e\in A\). This gives the depth-zero condition. Whenever \(z_e\in R_{k+1}\), the regional condition puts each premise in \(R_k\). By the definition of \(A'\) they all belong to \(H^k(A)\). Hence \(z_e\in H^{k+1}(A)\). Taking these conditions together proves the result.
+\end{proof}
+
+It suffices for \(R_h\) to cover all forbidden facts still admitted by \(A\). If all their lifetimes are below \(h\), then \(A'\) passes every check. When the rules under consideration have only nonhalting conclusions, the lemma gives closure only for those rules. Terminal transitions must be checked separately. This qualification matters when pruning across time windows. The regions must include every source the original table could activate, and all windows ultimately require one reader within budget. Different branches of a support tree may still use different histories. A deep tree alone implies no corresponding actual run.
+
+\section{Taking the short code across the defence net}\label{sec:coast-packetcut}
+
+We can now connect the cut in Chapter 13 to the coastline. Fix \(p\) and a short code \(c\). Write \(D(p,c,y)\) for passage of row \(y\) under the original check. Suppose the required row length \(w(p)\) is bounded by a polynomial \(q(N)\) and rows of the wrong length pass automatically on a valid packet. Let \(f_{p,c}\) be a satisfiability instance for
+\[
+          \exists y,\quad |y|=w(p)\ \land\ \neg D(p,c,y).
+\]
+Since a single row can be checked in polynomial time, one fixed polynomial-time reduction preserves truth for every \((p,c)\). The argument does not require that an arbitrary satisfying assignment of the resulting formula directly encode an original failing row.
+
+Print the main board \(X_c\) and the control board \(X'_c\) of Chapter 13 for \(f_{p,c}\). Write \(L_c\) for their common length. With positions numbered from one, their bits at \(L_c-63\) are one and zero, respectively. Let \(T\) be the one-cell test reporting closure on a zero. Write \(\mathcal C\) for the set of genuinely closed boards. The two boards give the following table.
+\[
+\begin{array}{c|cc|cc}
+ & T(X_c)&T(X'_c)&[X_c\in\mathcal C]&[X'_c\in\mathcal C]\\ \hline
+ \exists y\ \neg D(p,c,y)&0&1&0&1\\
+ \forall y\ D(p,c,y)&0&1&1&1
+\end{array}
+\]
+The row variable here ranges over the prescribed length. The control board is always closed. The main board is closed exactly when \(f_{p,c}\) is unsatisfiable. Thus for every valid packet
+\begin{equation}\label{eq:coast-error}
+ p\in Q\ \Longleftrightarrow\
+ \exists c,\quad |c|\le N^3\ \land\
+ T(X_c)\ne [X_c\in\mathcal C].
+\end{equation}
+If the body of the original check includes packet validity so that passage of any row entails validity, first extend the row quantifier to all words of length at most \(q(|\langle p,c\rangle|)\). In the forward direction use automatic passage at other lengths. Conversely use the empty word to obtain validity, then specialize to the required length. This also handles malformed inputs.
+
+On a negative packet every affordable \(c\) is in the first row of the table. Any deterministic machine \(M\) deciding closure correctly on its entire domain must reach this cut. The two boards yield the same observations up to that point. If the machine were already halted on arrival it would still give the same answer on both. Thus the first arrival requires a genuine transition. Denote that instant by \(j(M,c)\). There is a unique first arrival for each \(c\) and each such \(M\). Neither the position \(L_c-63\) nor the instant \(j(M,c)\) supplies the code required in \eqref{eq:coast-error}. Indeed, it is precisely when the boards force different answers that the present code is defective. The evidence obtained by the reverse test must be returned to the choice of code.
+
+\section{Lending a correct answer to a branch never taken}\label{sec:borrow-transition}
+
+Apply the preceding argument to a write. Let $A$ be an upstream predicate satisfying initialization and transition closure. Let $z(t,m)$ be a protection bit, where $m$ includes control and the three head positions. At fixed $t,m$ the bit cannot vary with the two slots being tested. Require protection at halt and a clean initial output if protection starts enabled. Use the guard
+\[
+ A(t,m,a,v)\land
+ \bigl(\neg z(t,m)\lor
+    \bigwedge_{\nu=0,1}
+      [a_\nu\text{ on output tape}\Rightarrow v_\nu\ne{\rm ONE}]\bigr).
+\]
+This protects every output cell while enabled, a stronger condition than testing cell 1 only at halt. A failure must involve a KEEP rule with all old premises accepted and a one in a protected output cell of its conclusion. Either the one was just written or it survived in an untouched cell as protection came into force. The first case tests a write key, the second the seam at activation. Both use the ordered old readings required by that very rule.
+
+Obtain $A,z$ from wires $h,g$ in one upstream graph $C$. With $m_C$ gates already present and field width $w$, attaching the seven binary gates for the two slots gives, in the absolute-parent encoding of \eqref{eq:coast-fee},
+\[
+        \ell(C)+81w+6m_C+h+g+108 .
+\]
+This charges for attaching knowledge already acquired. The next two calibrations both use packets of length 16 and a budget of $4096$ bits.
+
+\subsection{An entire class excluded by one old bit}
+
+The first machine follows $0\to2\to4$ and after two steps outputs zero with a one in work cell 1. Its description also contains a write of one from state 1. The checker must consider that rule even though the run never enters state 1. Take output cell 1 and work cell 1 as targets. The two mandatory old reads coincide with them. All old symbols are blank and four of the six ordered pairs have distinct addresses. On this packet the two guards give
+\[
+\begin{array}{c|ccc}
+ \text{Bits}&\text{Four old pairs}&\text{Write-one conclusion}&\text{All checks}\\\hline
+ 3458&\text{accept all}&\text{reject}&\text{fail}\\
+ 3596&\text{reject all}&\text{reject}&\text{pass}
+\end{array}
+\]
+The extra 138 bits let the circuit read the low state bit. The even states still contain the initial state and are closed under the relevant transitions. No longer are all premises of the counterfactual rule admitted. On both corresponding boards the reader may reach the cut. The first loses its last opposite alternative there. The second already has none before the read. Reaching the same place does not preserve the same reason for exclusion.
+
+\subsection{How the empty input determines a KEEP row elsewhere}
+
+The second example needs more than the low state bit. The language asks whether the first input bit is one and rejects the empty input. Take two machines with identical step-by-step runs on every nonempty input and change only the answer on the empty input. A first bit selects the machine in two equal-length packets. Keep the checker and the $3644$-bit code fixed, and examine the long input $01$.
+
+The actual input head reads zero in cell 1. A KEEP row can propose a one in cell 2 or a blank in cell 3. Requiring an odd input address in state 1 excludes the old premise at cell 2 but still admits cell 3. Now give the empty input to \emph{the same machine}. It really sees a blank in cell 1. The state, input symbol, work symbol and output symbol used in its table lookup coincide with those of the counterfactual query in cell 3. The write is to output cell 1 and the machine halts immediately. Correctness on the empty input excludes a write of one at this key and hence excludes the proposed counterfactual write. The machine giving the wrong answer on the empty input has the same actual run on $01$, yet the very same code fails at the KEEP row for cell 3. The other checks agree, so full acceptance of this code turns exactly on the answer to the empty input.
+
+What travels is a restriction on one table lookup. The head addresses and entire histories need not coincide. It rules out at once all dangerous writes of this kind using that key. For an arbitrary program we must distinguish keys with such a source from those the guard has to exclude by itself.
+
+\sub{What counts as bringing back a short witness?}
+The earlier manuscripts called a changing collection of verification lines a coastline. With the native verifier retained, the condition is precise. For a valid packet \(p\), let \(N=|p|\), let \(w(p)\) be the required row length and write \(D(p,c,y)\) for the original check. Then
+\begin{equation}\label{eq:shore}
+ p\in Q\ \Longleftrightarrow\
+ \exists c,\ |c|\le N^3,\quad \forall y\in\{0,1\}^{w(p)},\ D(p,c,y).
+\end{equation}
+The full definition also checks domain validity. This language has an existential short code and a universal row test. Calling it an NP language on the strength of the code alone would drop the second block. Its encoding puts it within the second level of the polynomial hierarchy. Under collapse, decision at this level and bitwise witness recovery supply the corresponding uniform programs.
+
+Tracking only completed replies gives a local form of this reinforcement. Let \(A\) give a short code for a repairable set of rows and let \(R\) return a failed row for a bad code. The new code may repair the previous failure and face a new challenge. Both programs can be globally correct while codes cycle through different rows.
+
+\sub{Why a particular self-packet can be negative}
+The negative conclusion uses a specific self-packet. The machine description, native compiler, padding and clock must match. Let \(p=\operatorname{page}(A,\mathrm{pad})\), let \(M\) be the corresponding compiled machine and take \(x\) to be its self-description with the specified zero padding. Require that \(M\) halt on \(x\) in at most \((|x|+1)^2\) steps and that its designated output cell contain one exactly when the self-packet belongs to \(Q\). The exclusion of self-acceptance for this construction then gives \(p\notin Q\). A constructed NP instance can perfectly well have a solution. An exceptional fibre alone never authorizes a negative answer. In fact the incoming instances of Chapter 7 are always satisfiable.
+
+Under the same collapse assumption, the joint construction first fixes a machine, choice and refutation programs and a constant \(J>0\). For each \(n\) it then produces a qualified self-packet and a board with
+\[
+           N=J2^n,\qquad M=2^{3n},\qquad p\notin Q .
+\]
+There are \(M\) distinct designated rows \(y_i\) and \(M\) short codes \(c_i\), each failing precisely its own row. Since \(M=(N/J)^3\), the number of designated indices is polynomial in the actual packet length. A lower bound against all polynomial-time algorithms would need further information.
+
+\sub{Returning a failed row to the source problem}
+A fixed \(\FP\) reduction \(R_{\rm bad}\) satisfies, on valid packets,
+\[
+ R_{\rm bad}(\langle p,c\rangle)\in\SAT
+    \ \Longleftrightarrow\ \exists y,\ |y|=w(p)\land\neg D(p,c,y).
+\]
+Thus a code that actually fails in this record triggers the positive branch in Chapter 5. Choose the code whose physical failure occurred last, retaining its original encoding and time. This affirmative evidence certifies a defect in the old code. Equation \eqref{eq:shore} still calls for a code passing every check. The two affirmative conclusions concern different objects.
+
+\section{What disappears when the shoreline recedes?}
+
+Put \(Y_p=\{0,1\}^{w(p)}\) and \(C_p=\{c:|c|\le N^3\}\). A repair with a single exception may leave many spellings of that exception. Removing one spelling leaves the others free to make precisely the same demand. At the original budget define
+\[
+ x\sim_p y
+ \quad\Longleftrightarrow\quad
+ \forall d\in C_p,\quad D(p,d,x)\longleftrightarrow D(p,d,y).
+\]
+The quantifier includes short words that fail the circuit syntax. The original checker determines how to interpret them. Changing the budget may change the equivalence relation. Write
+\[
+ B_p(c)=\{y\in Y_p:\neg D(p,c,y)\},\qquad
+ \mathcal A_p(x)=\{c\in C_p:B_p(c)\subseteq [x]_p\}.
+\]
+A code in \(\mathcal A_p(x)\) passes every check outside the exceptional class simultaneously. Each \(B_p(c)\) is a union of classes. On a negative packet the inclusion therefore strengthens to \(B_p(c)=[x]_p\).
+
+\begin{proposition}[One omission works across all minimal obstructions]
+Call a row set a minimal obstruction if no short code passes it and every proper subset admits such a code. For a valid row \(x\),
+\[
+ \mathcal A_p(x)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \text{every minimal obstruction meets }[x]_p.
+\]
+Whenever the right side holds, each such intersection contains exactly one row.
+\end{proposition}
+
+\begin{proof}
+A short code on the left fails somewhere in each minimal obstruction. Every failure belongs to the specified class. A minimal obstruction cannot contain two different names from the same class. Otherwise delete one of them and choose a code passing the remaining rows. It passes the other name, hence also the deleted row, a contradiction.
+
+Conversely remove the whole of \([x]_p\) from the set of valid rows. If the remainder still admitted no repair, finiteness would give a minimal obstruction disjoint from \([x]_p\). Thus some short code passes the remainder and belongs to \(\mathcal A_p(x)\). The argument includes the case of no minimal obstruction, when a common short code already exists.
+\end{proof}
+
+Deleting a row from one given minimal obstruction guarantees success only on the remainder of that particular obstruction. The proposition strengthens the hypothesis to cover every minimal obstruction. In return, a single code works on all the original rows outside one semantic class. Its request can be compressed to \((p,x)\). The exact condition on the sought code is
+\[
+ \begin{aligned}
+ &c\in C_p,\qquad \forall r\in Y_p\ \forall d\in C_p,\\
+ &\qquad\neg D(p,c,r)\ \Longrightarrow\
+ \bigl(D(p,d,x)\longleftrightarrow D(p,d,r)\bigr).
+ \end{aligned}
+\]
+Here \(d\) is an arbitrary comparison code for testing synonymy. Only \(c\) is asked to serve as the repair. The row width and both code lengths have polynomial bounds. Once the words are supplied, three native checks suffice. Thus \((r,d)\) can be packed into a single universal block. Under \(\eqP\), decide whether a counterexample exists and then perform bounded prefix search for \(c\). This gives a uniform \(\FP\) function \(F(p,x)\) returning a member whenever the set is nonempty. The search handles a longer paired input, but the final test on \(c\) still uses the original \(N^3\) bound.
+
+\section{Why two successful repairs can bring us back to the start}
+
+On one valid negative packet take inequivalent exceptions \(x,z\) with both sets \(\mathcal A_p\) nonempty. Write \(c_x=F(p,x)\) and \(c_z=F(p,z)\). When challenged on row \(u\), return \(c_x\) if it passes, and \(c_z\) otherwise. In the latter case \(u\in[x]_p\), so \(c_z\) must pass. Either response preserves every original requirement outside the two classes.
+
+In fact a transposition law holds for any admissible reply \(a(u)\). Require only that \(a(u)\in C_p\), that it pass \(u\), and that its failures lie in \([x]_p\cup[z]_p\). Fix one correct refuter \(R\) and let \(u'=R(p,a(u))\). Negativity guarantees a failure and the refuter must return one. Consequently
+\[
+ \begin{array}{c|cc}
+ \text{class of }u &[x]_p &[z]_p\\ \hline
+ B_p(a(u)) &[z]_p &[x]_p\\
+ {}[u']_p &[z]_p &[x]_p
+ \end{array}
+\]
+The first equality holds because passing \(u\) entails passing its entire class. The feedback on the quotient must transpose the two classes. For the specific two-code rule above, even the literal names \(R(p,c_x)\) and \(R(p,c_z)\) alternate. Every starting point enters this pair after one step.
+
+A native instance makes this return particularly transparent. Take a self-packet satisfying the actual run and length conditions of the joint construction. Let \(x\) be the automatically generated initial row and let \(z=H(p)\) be the designated late single-failure row. All equivalent failure names of the former start with \(00\). The latter has the singleton failure class \(\{z\}\) and its first two bits are not \(00\). With zero-based indexing put \(j=0\) if \(z_0=1\), and \(j=1\) otherwise. Read just \(u_j\) from the current challenge. Return \(c_x\) for a one and \(c_z\) for a zero. Both replies pass the current challenge, and the refuter returns a row with the opposite bit at \(j\). Zero reads would require a challenge-independent short code passing every row. The single read here measures only the choice between prepared codes. Computing \(H,F\), preparing both codes and executing the refutation still take time.
+
+Throughout this feedback the packet, original length bound and all actual checks outside the two classes can be preserved. If passage of the current exceptional class could be transferred from the previous code to the new one while preserving all other checks, equation \eqref{eq:shore} would hold. The next chapter examines the premise needed for that inference.
+
+Two kinds of progress have separated. A relation between position and state acts simultaneously on all counterfactual rows still in play. Successive code changes in response to refutations can cycle between two exceptions. Can we fix one certificate that inherits the former kind of progress for all challenges of one kind? Failing that, can we at least locate a single type of action at which the cost obstruction recurs?
+

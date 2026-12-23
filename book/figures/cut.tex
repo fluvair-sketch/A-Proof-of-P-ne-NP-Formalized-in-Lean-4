@@ -1,0 +1,149 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.099682mm,y=-.099682mm,line cap=round,line join=round,
+ every node/.style={text=black,inner sep=0pt,outer sep=0pt,align=center,
+   font=\rmfamily\itshape\fontsize{13.5}{14}\selectfont},
+ cF/.style={draw=black,line width=.72pt},
+ cArc/.style={draw=black,line width=.68pt},
+ cBroken/.style={draw=black,line width=.64pt,dash pattern=on 3.08pt off 2.87pt},
+ cSpace/.style={font=\rmfamily\itshape\bi{\fontsize{13.7}{14.3}}{\fontsize{10.9}{11.5}}\selectfont},
+ cPair/.style={font=\rmfamily\itshape\bi{\fontsize{13.5}{14.2}}{\fontsize{10.4}{11.2}}\selectfont},
+ cAxis/.style={font=\rmfamily\itshape\bi{\fontsize{11.65}{12.4}}{\fontsize{10.7}{11.3}}\selectfont},
+ cLetter/.style={draw=black,line width=.77pt}]
+% Cartesian transcription in the 1585-by-992 coordinates of the revised plate.
+\path[use as bounding box] (0,0) rectangle (1585,992);
+\fill[white] (0,0) rectangle (1585,992);
+\begin{scope}
+ \clip (0,0) rectangle (1585,992);
+ \foreach \i in {0,...,53}{
+  \draw[black!12,line width=.18pt,dash pattern=on .62pt off .31pt]
+   ({25.9+28.96*\i},0)--++(0,992);}
+ \foreach \i in {0,...,33}{
+  \draw[black!12,line width=.18pt,dash pattern=on .62pt off .31pt]
+   (0,{17.8+28.96*\i})--++(1585,0);}
+\end{scope}
+% The single lower return. The six diagonal weaves interrupt its top edge.
+\draw[cF] (227,653)--(55.4,653)--(55.4,827.8)--(1529.3,827.8)--(1529.3,653)--(1358,653)
+ (283,653)--(762.1,653) (822.4,653)--(1301.6,653)
+ (790.8,828)--(790.8,871.9) (780.6,860)--(790.8,871.9)--(802.4,859.6);
+\draw[cF] (282.6,139)--(545.4,139)--(545.4,290.1)
+ (547.1,486.4)--(547.1,653)
+ (820.1,139)--(1068.1,139)--(1068.1,290.1)
+ (1068.8,486.4)--(1068.8,653);
+% Upper arcs retain their separate ends at the square weaves.
+\draw[cArc]
+ (226.8,141.1)..controls (190.1,146.4) and (155.4,176.3)..(147.5,216.1)
+ (282.7,141.7)..controls (321,147.7) and (351.1,175.2)..(359.6,215.4)
+ (150,284.4)..controls (156,315.8) and (177.5,343.2)..(207.9,355.2)
+ (358.3,284.4)..controls (352,315.2) and (331.5,339.2)..(302.3,355.1)
+ (764.7,140.8)..controls (722.7,143.2) and (682.9,175.6)..(674.9,216)
+ (820.1,141.2)..controls (860.7,144.5) and (897.4,178.4)..(905.5,216.4)
+ (679.1,286.4)..controls (686.5,316.7) and (707.5,343.6)..(739.6,356.7)
+ (900.5,286.2)..controls (892.8,316.7) and (872.3,342.9)..(840,356.9)
+ (1301.7,141.8)..controls (1262.8,148.2) and (1234,177.1)..(1225.4,215.7)
+ (1358,141.4)..controls (1397.4,147.6) and (1427.3,176.7)..(1435.6,215.7)
+ (1227.4,283.7)..controls (1235,315.9) and (1255.1,340.7)..(1283.2,354.8)
+ (1434.5,283.7)..controls (1428.1,314.3) and (1407.5,340.7)..(1377.1,354.8);
+% Six upper ovals are dashed, including those with calligraphic labels.
+\foreach \xx/\yy/\aa/\bb in {
+ 148.4/250.1/36.5/34.1,360/250/37.1/34.3,
+ 673.9/251.3/50.3/31.9,907.8/251.2/50.1/31.6,
+ 1223.7/250.1/36.8/34.2,1435.1/250.1/36.6/34.2}{
+ \draw[cBroken] (\xx,\yy) ellipse[x radius=\aa,y radius=\bb];}
+% The western return is continuous. The eastern one remains open.
+\draw[cArc]
+ (207.3,421.5)..controls (176.6,434.1) and (153.3,465.7)..(148.4,496.3)
+ (302.6,421.5)..controls (333.4,436.6) and (357.9,464.8)..(363,496.5)
+ (148.9,566.4)..controls (156.8,604.4) and (187.8,635.1)..(227.2,642.9)
+ (362.7,566.3)..controls (354.2,604.5) and (321.9,636.3)..(282.5,643.4);
+\draw[cBroken]
+ (1283.5,422.2)..controls (1249.8,436.9) and (1228.1,464.7)..(1222.5,496.7)
+ (1377.1,421.8)..controls (1406.5,436.3) and (1431.7,464.7)..(1437.3,496.7)
+ (1223.3,566.2)..controls (1230.2,604.3) and (1259,635.3)..(1301.7,643)
+ (1435.8,566.1)..controls (1428.7,604.2) and (1397.2,636.5)..(1358,643.5);
+\foreach \xx/\yy/\aa/\bb in {148.6/531.1/36.8/34.9,362.5/531.1/37.6/34.9,
+ 1223.4/531.1/37/34.9,1435.1/531.1/36.7/34.9}{
+ \draw[cF] (\xx,\yy) ellipse[x radius=\aa,y radius=\bb];}
+% The three central strands meet one flat diagonal weave.
+\draw[cArc]
+ (741.3,422.1)..controls (708.8,432.9) and (676.5,455.2)..(665,485.5)
+ (790.3,432.1)--(790.3,484.6)
+ (839,421.7)..controls (875.8,431.8) and (903,455)..(915.5,485.2)
+ (660.5,545.2)..controls (663.5,598) and (698.7,634.8)..(757.9,642.4)
+ (790.3,545.3)--(790.3,618.6)
+ (924.5,545.1)..controls (921.2,598.2) and (886.4,634.8)..(826.8,642.4);
+\foreach \xx/\yy/\aa/\bb in {650/515.3/63/30,791.8/515/63.5/30,934.2/515/64.2/30.4}{
+ \draw[cF] (\xx,\yy) ellipse[x radius=\aa,y radius=\bb];}
+% Central axis and open arrowheads.
+\draw[cF] (255.3,388.3) ellipse[x radius=71.9,y radius=43.8]
+          (788.6,388.3) ellipse[x radius=72.3,y radius=43.8]
+          (1330.6,388.3) ellipse[x radius=72.4,y radius=43.8]
+          (546.1,388.3) ellipse[x radius=55.1,y radius=98.2]
+          (1068.6,388.3) ellipse[x radius=54.7,y radius=98.2];
+\draw[cF] (327.2,387.0)--(371.3,387.0) (459,386.5)--(491,386.5)
+ (601.2,386.6)--(709.2,386.6) (695.9,377.5)--(709.2,386.6)--(694.8,396.3)
+ (861,386.6)--(903.8,386.6) (992.6,386.6)--(1013.9,386.6)
+ (1123.3,386.6)--(1250.4,386.6) (1236.7,377.3)--(1250.4,386.6)--(1236.4,396.4);
+% Six flat diamond weaves. Every strand is a single straight segment.
+\foreach \xx/\yy in {255/142,792/142,1330/142,255/650,792/650,1330/650}{
+ \begin{scope}[shift={(\xx,\yy)}]
+  \foreach \i in {-1.5,-.5,.5,1.5}{
+   \draw[cArc] ({16.2*\i+12.8},{7.2*\i-28.8})--({16.2*\i-12.8},{7.2*\i+28.8});
+   \draw[cArc] ({-33.3-6.2*\i},{-14.8+13.95*\i})--({33.3-6.2*\i},{14.8+13.95*\i});}
+ \end{scope}}
+% The cut is a single straight line. Lettering is knocked out above the line.
+\draw[cArc] (17,879.9)--(925.9,19.1);
+\draw[cF] (109.2,902.3)--(55.6,848.7)--(78.1,848.7) (55.6,848.7)--(55.6,870.1);
+% Freehand NP and P forms, independent of the encoding of the labels.
+\draw[cLetter]
+ (226,401.4)..controls (229,390) and (232,381)..(236.8,371.6)
+ --(249.8,400.8)..controls(252.1,391) and (255.8,380.2)..(258.4,370.4)
+ (264.3,404.9)..controls(266.5,391.8) and (268.7,381.7)..(271.6,369.8)
+ (267.6,373.6)..controls(275,365.7) and (288,364.4)..(287.6,373.2)
+ ..controls(287.1,381.2) and (278.6,387.4)..(267.9,387.8)
+ (779,404.6)..controls(780.1,393.6) and (782.1,380.6)..(785.4,370.1)
+ (781.8,373.8)..controls(790.2,365.8) and (804,364.1)..(803.6,373)
+ ..controls(803.1,381.2) and (794.3,386.8)..(782,387.9)
+ (1300.2,401.5)..controls (1303.1,390.1) and (1306.1,381.2)..(1310.9,370.1)
+ --(1324.6,400.1)..controls(1326.2,390.7) and (1330.1,379.8)..(1333,369.2)
+ (1338.7,403.6)..controls(1341.6,389.7) and (1343.2,379.6)..(1346.1,368.2)
+ (1341.4,372.4)..controls(1350.3,365.1) and (1362.7,363.1)..(1362.1,372.1)
+ ..controls(1361.9,379.9) and (1353.8,386)..(1342.6,387);
+\node[cSpace] at (254,80){\bi{解空间}{Solution space}};
+\node[cSpace,fill=white,inner sep=.24pt] at (\bi{792}{771},78){\bi{问题空间}{Problem space}};
+\node[cSpace] at (1331,80){\bi{解空间}{Solution space}};
+\node[cSpace] at (291,786){\bi{问题空间}{Problem space}};
+\node[cSpace] at (791,786){\bi{解空间}{Solution space}};
+\node[cSpace] at (1301,786){\bi{问题空间}{Problem space}};
+\node[cSpace] at (791,904){\bi{莫比乌斯环}{Möbius strip}};
+\node[cSpace,anchor=west] at (116,909){\bi{矛盾}{Contradiction}};
+\foreach \xx in {148.4,1223.7}{
+ \node[cPair] at (\xx,250.3){\bi{困}{D}};}
+\foreach \xx in {360,1435.1}{
+ \node[cPair] at (\xx,250.3){\bi{量}{Q}};}
+\foreach \xx in {148.6,1223.4}{
+ \node[cPair] at (\xx,531.1){\bi{量}{Q}};}
+\foreach \xx in {362.5,1435.1}{
+ \node[cPair,fill=white,inner sep=.35pt] at (\xx,531.1){\bi{困}{D}};}
+\foreach \xx in {255.3,790.6,1330.4}{
+ \node[cPair] at (\xx,244.2){\bi{反}{Rev.}};}
+\foreach \xx in {255.3,1330.4}{
+ \node[cPair] at (\xx,527.5){\bi{正}{Fwd.}};}
+\node[cAxis] at (650,515.3){\bi{时-难}{T--D}};
+\node[cAxis] at (791.8,515){\bi{观-解}{O--S}};
+\node[cAxis] at (934.2,515){\bi{观-自}{O--F}};
+\ifzh
+ \foreach \xx in {415.2,948}{
+  \node[font=\rmfamily\itshape\fontsize{11.9}{12.3}\selectfont] at (\xx,385.1){转译};}
+ \foreach \xx in {546.1,1068.6}{
+  \foreach \yy/\letter in {321.9/压,363.2/制,404.5/技,445.8/术}{
+   \node[fill=white,inner xsep=.25pt,font=\rmfamily\itshape\fontsize{11.9}{12.3}\selectfont] at (\xx,\yy){\letter};}}
+\else
+ \foreach \xx in {415.2,948}{
+  \node[cPair] at (\xx,385.1){Tr.};}
+ \foreach \xx in {546.1,1068.6}{
+  \node[rotate=90,fill=white,inner ysep=.55pt,font=\rmfamily\itshape\fontsize{10.2}{10.7}\selectfont] at (\xx,388.3){Suppression};}
+\fi
+\end{tikzpicture}
+\figcap{cut}{\bi{沿斜线剪开回路。中央三项依次表示时间与难度、观察与解、观察与自由。右下虚线标出待接合的返回条件。}{Cutting the return along the diagonal. The three pairs beneath P represent time and difficulty, observation and solution, and observation and freedom. Dashes at lower right mark the return condition still to be joined.}}
+\end{figure}

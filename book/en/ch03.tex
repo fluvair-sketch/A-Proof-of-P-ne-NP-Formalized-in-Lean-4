@@ -1,0 +1,1147 @@
+\sect[ink]{Orthogonal weaving and a bag turned inside out}
+\label{d:ch:cauchy}
+
+Turn the woven bag inside out. What looked like a single crossing on the outside reveals two strands with different continuations. Following one strand alone does not tell us which thread it passed over, or which one it meets next. The projection in Chapter 1 can preserve the statement that some record passes. The wiring in Chapter 2 can be fixed before a witness is inserted. If we finish the two constructions separately and only then identify their crossings, the witness may already have changed at each one.
+
+The endpoint construction brought truth and wiring into one contraction at the expense of a separate segment for every full candidate. To reduce the index to a size we can write down explicitly, give it to a subtree. An index can now stand for many answers. We need a relation respected by every one of them.
+
+\sub{Encoding a 3-SAT tree}
+Expand the witness bits of a formula from left to right. At a fixed depth \(d_0\), choose \(2^d-1\) different prefixes and index them by the nonzero vectors of \(\F^d\) in public order. A batch fixes the formula, depth, indices and order. A node is live if some satisfying assignment passes through it. Protection means that whenever any node is live, the first affirmative response in order must exist and select a live node. A batch without live entries imposes no obligation. This last detail will matter in Chapter 7.
+
+How should the strands cross? A single successful choice in a batch fixes a live index. Every address attached to that index reads the same record. Different records may yield different directions, so no bit can be prescribed in advance as the one that will be set. We ask only that each admissible record furnish \emph{some} nonzero direction, valid at all addresses of that record. The formal list of Chapter 2 can then receive the witnesses of Chapter 1.
+
+\huedsection{barrier}{Three barriers and a common Cauchy kernel}
+Three questions guided the choice of test. If the accessible objects change, do we retain the original witness projection? Are we counting all tables, or the answers admissible on a common input? After extending a local reading, who verifies that it still belongs to the original table? Relativization, natural proofs and algebrization bring these questions into focus in turn. Together they call for a table whose local checks constrain all the readings before a solution is named. We first specify what it must accomplish on three cubes sharing a face. We then derive the Cauchy kernel from the projection that forgets a witness.
+
+Let \(V=\F^3\). Sixteen rows of eight bits implement \(T:\F^2\times\F^2\to V\). Each row has odd parity. XOR its \bits{000} entry with its \bits{001}, \bits{010} and \bits{011} entries to obtain three output bits. The entire row at the origin supplies the kernel \(f\). The three scans use the common four entries \(T(00,\cdot)\), followed in turn by the four entries \(T(w,\cdot)\) for \(w=01,10,11\).
+\includefig{faces}
+
+\begin{proposition}[Shared face]\label{prop:faces}
+If every scan lists \(V\) exactly once, then
+\[
+ S=\bigoplus_v T(00,v),\qquad R=\bigoplus_u T(u,00)
+ \qquad\text{satisfy}\qquad(S,R)\ne(0,0).
+\]
+\end{proposition}
+\begin{proof}
+If \(S=0\), the four different common values form an affine plane, a coset of a two-dimensional subspace. Each of the three other faces must list its complementary plane. The XOR defining \(R\) takes one point from the common plane and three from its complement. Its image in the one-dimensional quotient is one. Thus \(R\ne0\).
+\end{proof}
+
+The converse range matters too. For any prescribed odd origin row, every nonzero \((S,R)\) occurs. The pair supplies a nonzero six-bit direction without specifying any particular true bit. With this direction, the first live selection of a correct reader becomes the unique readable index of its binary report.
+
+\huedsection{barrier}{What the Cauchy kernel tests}
+In binary corner order the eight twelve-bit coefficients are
+\[
+ \kappa=(129,254,2324,3354,2831,1031,653,2549).
+\]
+We evaluate each fractional coefficient by binary polynomial arithmetic modulo \(X^{12}+X^6+X^4+X+1\), with XOR as addition. Write \(E(g)=\bigoplus_{v:g(v)=1}\kappa_v\). A finite certificate shows that \(E(g)=1\) precisely for the all-ones function. For an odd filling \(f\), a scan of \(t_1,\ldots,t_8\) gives
+\[
+ \bigoplus_{j=1}^8 E\big(f(\,\cdot+t_j)\big)=E(f*h),
+ \qquad h(v)=\#\{j:t_j=v\}\pmod 2 .
+\]
+In \(\F[V]\), \(f*f=\delta_0\) because cross terms cancel in pairs and the diagonal terms land at zero. Also \(f*\mathbf 1=\mathbf 1\). Thus a reading of one means that all multiplicities are odd. With eight positions and eight values each must occur once. This implements the hypothesis of Proposition \ref{prop:faces}. Chapter 8 considers three different ways of accessing a related table.
+
+\section{What a change of representation must preserve}\label{d:sec:barriers}
+
+Under the equality assumption, the solver can see every check we add. Our construction must therefore constrain the answer it returns even if it first computes a witness and only then fills in the intermediate entries. A compact space can record all tests in a complexity class. It cannot, by its shape alone, distinguish tests one is entitled to use from tests one would like to use. Three familiar barriers to lower bounds give different checks on the construction. They will guide the choice of an interface, but none implies the kernel identity proved below.
+
+\subsection{Relativization and the preserved projection}
+
+Fix a Boolean oracle $O$ and allow the same oracle, with the same query costs, to the bottom tests, verifiers and selectors. The proof of Theorem~\ref{d:thm:projection} works for the corresponding universal clocked verification problem. Use instances consisting of a verifier description, an input and a unary time and witness bound. Candidates are all words of the prescribed padded length. The verifier checks the padding and simulates the supplied machine within the time bound. The language of instances having an accepted candidate is complete for $\mathsf{NP}^O$ by direct simulation. It is important here to replace ordinary SAT by the oracle problem. Openness of the image of ordinary SAT would only decide that particular language with the oracle.
+
+One can even remove the oracle from the description of each space taken separately. For a countably infinite binary input domain, the algebra of polynomial-time predicates relative to $O$ is countable, contains every singleton, and every infinite member splits into two infinite members. To see the splitting assertion, use an oracle machine that enumerates the words in an infinite member in length order, ignoring repetitions. Have it write each word serially with an end marker, so a word of length $l$ finishes at a tick $t>l$. Start with color zero and last flip time $s=0$. At a completion with $l>s$, flip the color and set $s=t$. To color a word of length $n$, simulate the first $n$ ticks of the enumerator, maintaining this bookkeeping in polynomial time. There are infinitely many flips since the lengths are unbounded. At every flip the completed member has length strictly between the previous flip and this one; it receives the old color.
+
+Any two such countable Boolean algebras are isomorphic. Extend an isomorphism of finite subalgebras, one test at a time, alternating sides. Match the atoms of the finite subalgebras by equal finite cardinality or by both being infinite. A new split of a finite atom is copied by size. An infinite atom can meet any required split into a finite piece and an infinite one, or into two infinite pieces. This preserves the invariant at each step. Stone duality therefore gives homeomorphic spaces, separately, for different oracles. The argument applies to the pair domains as well.
+
+Baker, Gill and Solovay constructed oracles giving opposite answers to the relativized equality question \cite{bgs}. The separate homeomorphisms just described cannot in general be chosen to commute with the two projections: that would preserve openness. The map and the class of allowed computations are essential data. We make no inference of separation from the existence of the compactifications.
+
+\subsection{The counting space for natural proofs}
+
+The natural-proofs framework concerns properties of truth tables that satisfy appropriate constructivity, largeness and usefulness conditions against a circuit class \cite{rr}. A large fraction of rejected prefixes in one formula is a statement about a different sample space. Even when the candidate really is a truth table, density alone gives no circuit lower bound.
+
+For example, take $n=2^m$ and consider $n$-bit candidates at $0^n$. The complement of the list $U_k(0^n)$ from Chapter~\ref{d:ch:transfer} is decidable in time polynomial in the table length for each fixed $k$, and has density at least $1-n/2^n$. Yet among the zero table and the $n$ singletons, at least one lies in that complement. All these functions have circuits of size $O(m)$ over a standard Boolean basis. In particular this dense property does not exclude even very small circuits. Our later list bounds count indices, not members of a useful property of all truth tables.
+
+\subsection{Algebrization and verification}
+
+In the algebrization framework, access to a Boolean oracle and access to its low-degree extension need not coincide \cite{aw}. The finite-list argument in Theorem~\ref{d:thm:finite} uses the ability of the selector to test the verifier. One cannot silently change just one side's access.
+
+Here is an elementary example of the failure. Choose a decidable unary language outside polynomial time by diagonalizing against the clocked programs. Let $b_n$ be its bit at length $n$. The identically zero Boolean oracle has, over each finite field, the extension
+
+\[
+ \widetilde O_n(z_1,\ldots,z_n)=b_n z_1(z_1-1),\qquad n\ge1.
+\]
+
+This is a degree-two extension, not the canonical multilinear one. At $z_1=2$ over $\mathbb F_3$, its value determines $b_n$. Give only the verifier this access and ask for one bit equal to $b_n$. Two constant selectors cover all instances, yet no single ordinary polynomial-time selector solves the relation. The example identifies the missing operation: testing which constant succeeds. It is not a separation in the ordinary, equal-access model. All constructions that follow use explicit data and the same verification rights on both sides.
+
+\section{A Cauchy representation of forgetting}\label{d:sec:cauchyprojection}
+
+We first realize the projection of Chapter~\ref{d:ch:projection} in coordinates where forgetting and checking equality can be performed in opposite orders. This representation does not force a particular computational route. Its purpose is to keep the source of a comparison visible.
+
+Let $a_j$ be the bottom-space observations and $b_j$ the observations on pairs, indexed from zero. Work in $\mathbb F_4[[t]]$, choose a constant $\zeta\in\mathbb F_4\setminus\mathbb F_2$, and set
+
+\[
+ s(x)=\zeta+\sum_{j\ge0} a_j(x)t^{2j+2},\qquad h(y)=\sum_{j\ge0} b_j(y)t^{2j+1}.
+\]
+
+For $x=\pi y$, put $A=1/s(x)$, $B=1/(s(x)+1)$ and $D=A+B$. All three series have only even powers and nonzero constant coefficient. In particular $D=1/(s(x)(s(x)+1))$. With $e_0=(1,0)^\top$, define
+
+\[
+ M_x=\begin{pmatrix} A&B\\ B&A\end{pmatrix},\qquad
+ f_y=\begin{pmatrix}1+h(y)\\ h(y)\end{pmatrix},\qquad
+ U(y)=e_0^\top M_x f_y.
+\]
+
+The entries of $M_x$ have the Cauchy form $1/(s(x)+i+j)$ for $i,j\in\mathbb F_2$. Let $E$ be the linear projection retaining only even powers of $t$.
+
+\begin{proposition}[Forgetting and comparing]\label{d:prop:cauchy}
+The maps $x\mapsto A(x)$ and $y\mapsto U(y)$ are homeomorphisms onto their images. They satisfy
+\begin{equation}\label{d:eq:forget}
+ E U(y)=A(\pi y)=f_y^\top M_x f_y.
+\end{equation}
+For $y,y'$ over the same $x$,
+\begin{equation}\label{d:eq:compare}
+ f_y^\top M_x f_{y'}-A(x)=D(x)(h(y)-h(y'))=U(y)-U(y').
+\end{equation}
+Thus the cross comparison has value $A(x)$ precisely when $y=y'$.
+\end{proposition}
+\begin{proof}
+Multiplication gives $U=A+Dh$. Its even part is $A$. Recover $s$ by inversion and then $h$ by division by $D$. Both codes are continuous injections into the Hausdorff series space with the coefficient topology. Compactness gives the homeomorphisms. In the bilinear expression the two copies of the product $h(y)h(y')$ cancel in characteristic two. The remaining terms give \eqref{d:eq:compare}; specializing to $y=y'$ gives \eqref{d:eq:forget}.
+\end{proof}
+
+If the first unequal pair observation is number $j$, the series difference in \eqref{d:eq:compare} has order exactly $2j+1$. Each fixed truncation can be obtained from finitely many tests. No algorithm for comparing entire infinite series is assumed. Also, $E$ on the ambient series space is open onto its even part. Its restriction to the correlated image $U(Y)$ is the map at issue: $\pi=A^{-1}EU$. An arbitrary choice of odd coefficients need not be compatible with the even coefficients of a given problem.
+
+For two independently supplied witnesses, comparing their two values in \eqref{d:eq:forget} only tests whether the inputs agree. Using \eqref{d:eq:compare} before projecting enforces the left side of \eqref{d:eq:order}. Requiring such an agreement is justified only where the relation actually calls for one record.
+
+\section{Eight finite coordinates}\label{d:sec:eight}
+
+A finite version gives a condition that can be installed in an ordinary verifier. Use the additive group $V=\mathbb F_2^3$, identified by a fixed binary basis with $\mathbb F_8$. In this section $\zeta$ denotes an element of degree four over $\mathbb F_8$ in $K=\mathbb F_{8^4}$. This is a separate choice from the series coordinate above. Define
+
+\begin{equation}\label{d:eq:kernel}
+ \kappa(v)=\frac{\zeta^8+\zeta}{\zeta+v},\qquad
+ K_{st}=\kappa(s+t),\qquad H_f(s)=\sum_{t\in V}K_{st} f(t).
+\end{equation}
+
+A filling $f:V\to\mathbb F_2$ is odd if $\sum_t f(t)=1$ in $\mathbb F_2$. We use $K$ for the field and $K_{st}$ for the entries of the indicated matrix. The output $H_f$ is a vector of field elements.
+
+\begin{lemma}[Independence for every odd filling]\label{d:lem:odd}
+The eight values $\kappa(v)$ are linearly independent over $\mathbb F_2$ and sum to one. For every odd $f$, the eight values $H_f(s)$ have both properties as well.
+\end{lemma}
+\begin{proof}
+Differentiate $\prod_{v\in V}(Z+v)=Z^8+Z$ and divide by this polynomial at $\zeta$. The logarithmic derivative gives the sum assertion. If a nonempty subset had sum zero, the product $P$ of just those linear factors would satisfy $P'(\zeta)=0$. Its derivative is nonzero since the factors are distinct. In characteristic two it is a polynomial in $Z^2$ of degree at most three in that variable. But $\zeta^2$ still has relative degree four, a contradiction.
+
+For the second assertion let $B_f(s,t)=f(s+t)$. Off the diagonal, the summands of $B_f^2$ cancel in pairs by a nonzero translation. On the diagonal their sum is one. Thus $B_f^2=I$. The column $H_f$ equals $B_f\kappa$, and every column sum of $B_f$ is one. This proves both assertions.
+\end{proof}
+
+Even a single field value $H_f(0)$ determines all eight bits of $f$, by the first independence assertion. In contrast, contracting the two sides with the same odd filling gives
+
+\[
+ \sum_{s,t} f(s)K_{st} f(t)=\kappa(0).
+\]
+
+Indeed, the off-diagonal terms cancel and the diagonal coefficient is the parity of $f$. For two odd fillings $f,g$, the coefficient of $\kappa(v)$ in the cross contraction is $\sum_s f(s)g(s+v)$. The contraction equals $\kappa(0)$ exactly when $B_f g$ is the unit vector at zero, or equivalently when $g=f$. This is a local comparison of eight bits in common coordinates. It does not identify two entire formula witnesses without a further encoding.
+
+\section{A single check forces a permutation}\label{d:sec:permutation}
+
+Let $Q$ be any eight-element set and $T:Q\to V$ an arbitrary table. Impose the following equality on the actual entries of $T$ and one common odd filling $f$:
+
+\begin{equation}\label{d:eq:conserve}
+ \sum_{u\in Q}H_f(T(u))=1.
+\end{equation}
+
+\begin{theorem}[Permutation test]\label{d:thm:perm}
+For every odd $f$, the equality \eqref{d:eq:conserve} holds if and only if $T$ is a bijection. The table $T$ need not be linear or generated by a circuit of prescribed size.
+\end{theorem}
+\begin{proof}
+For each $v\in V$, let $q_v$ be the parity of the number of preimages of $v$. Lemma~\ref{d:lem:odd} turns the equality into $\sum_v(q_v+1)H_f(v)=0$. Independence forces $q_v=1$ for all eight values. Eight positive odd counts with sum eight must all be one. The converse follows by reindexing the sum.
+\end{proof}
+
+The verifier has to evaluate the left side from the submitted record. Asking for the final scalar alone would admit the constant answer one. The field check also has a definite information content. For fixed $f$, the possible parity vectors $q$ are exactly the even-weight binary words of length eight: place one point at each desired odd label and use pairs to fill the remaining positions. The possible discrepancies $q+\mathbf 1$ therefore span, and in fact fill, a seven-dimensional subspace. Their field encodings under the independent $H_f(v)$ are injective. A fixed linear observation of that discrepancy which tests zero exactly needs at least seven binary coordinates. This does not preclude a nonlinear zero test with one output bit.
+
+\section{Three cubes with a common face}\label{d:sec:common}
+
+We now impose three copies of \eqref{d:eq:conserve} on a single table. For $w,z\in\mathbb F_2^2$ write $T(w,z)\in V$ and set
+
+\[
+ Q_d=\{0,d\}\times\mathbb F_2^2,\qquad d\in\mathbb F_2^2\setminus\{0\}.
+\]
+
+The three cubes share the four entries $T(0,z)$, with no separate copy indexed by $d$. Their union has sixteen positions. A table is admissible if it passes all three checks using the same odd filling. Define the two face sums
+
+\begin{equation}\label{d:eq:defect}
+ S(T)=\bigoplus_z T(0,z),\qquad R(T)=\bigoplus_w T(w,0),\qquad v(T)=(S(T),R(T)).
+\end{equation}
+
+\begin{theorem}[The missing pair]\label{d:thm:directions}
+For every odd filling, the admissible tables have exactly the following set of possible vectors:
+\[
+ \{v(T):T\text{ admissible}\}=\mathbb F_2^6\setminus\{0\}.
+\]
+Each filling admits $8!\,(4!)^2=23{,}224{,}320$ tables. A value prescribed at the origin can be imposed without changing the set of possible vectors.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{d:thm:perm}, the common face uses four distinct labels forming a set $A$. Every other face traverses its complement $B$ in some order. There are $\binom84(4!)^4$ choices. If $S=0$, translate one element of $A$ to zero. The three remaining elements have the form $a,b,a+b$, so $A$ was an affine plane. A linear functional that separates its two cosets takes opposite values on $A$ and $B$. Since $R$ uses one value from $A$ and three from $B$, the functional takes value one on $R$. Thus $(S,R)$ cannot vanish.
+
+Conversely, for $S=0$ and any desired $R\ne0$, take a linear plane avoiding $R$. Put zero at the origin and $R$ at the other three positions in the column $z=0$. Complete each face by an arbitrary permutation of its remaining labels.
+
+For prescribed $S\ne0$ choose a basis $a,b,c$ of $V$ with $a+b+c=S$. Such a basis is obtained by sending the sum of a given basis to $S$ under an invertible linear map. Set $A=\{0,a,b,c\}$, with zero at the origin. Then $B=S+A$. The sum of three choices from $B$ realizes every element of $B$ by repeating two choices, and every element of $A$ by taking three distinct choices: their sum is the sum of all of $B$, namely $S$, plus the omitted element. Complete the other three faces as before. Translating all sixteen labels by the same vector preserves bijectivity and both four-term sums, so the origin can be reassigned freely.
+\end{proof}
+
+No binary linear functional of the two sums can be one on every admissible table. A nonzero functional has a five-dimensional kernel, which contains a permitted nonzero vector. Conversely, the condition loses its force if we permit a separate filling at each occurrence of an address. For instance, for constant $T=0$, put the singleton filling at a different label at each of the eight positions of a cube. The new sum is one even though the table is constant. On the common face use the same four singleton labels and complete each other face with the complementary four.
+
+The kernel therefore enforces a relation among entries of a record. It does not require the solver to compute these entries before computing anything else. We now use precisely what survived, a nonzero direction common to a whole response, not a prescribed direction and not a privileged route of computation.
+
+For the application, the base witness will be a satisfying assignment in a specified batch. The table is an extension of that witness, not a substitute for it. Every satisfying assignment in the batch admits an extension, and any verified extension still contains its original satisfying assignment. Thus the existence predicate is unchanged. The point of imposing the three checks is to make a zero response impossible on every extension, even though no individual nonzero direction is prescribed.
+
+\section{K15\quad The same test at every vertex triple}\label{d:sec:K-three}
+
+Use integer names for the increasing-order subfield elements of Section~\ref{d:sec:controls}. In this order the local mask for one marked vertex is hexadecimal $\mathrm{16}$, supported at $001,010,100$. It has control $\mathrm{6EB}=\kappa(1)+\kappa(2)+\kappa(4)$. The local readout from the half weave of that fixed filling, in the order $000$ through $111$, is
+\[
+ (\mathrm{6EB},\mathrm{D92},\mathrm{060},\mathrm{F69},\mathrm{D73},\mathrm{97C},\mathrm{498},\mathrm{4E6}).
+\]
+Take binary inner product with the fixed twelve-bit mask $\mathrm{13B}$. The result is $01101000$ in this order. It tests exactly the same predicate as the integer equality at each recovered row. Thus the small kernel evaluates a local decision, whereas the cleared rational kernel of Chapter~\ref{d:ch:projection} conserves all the integer row sums at once. They agree on the acceptance relation, not on an identification of the two coefficient fields.
+
+On $x^*$ the sequence of local corner numbers is $444111112114142$. The three occurrences of vertex 1 explain the entire change to $644551112114142$ on $x^-$. The difference of the field responses is $\mathrm{9EB}$ in row zero and $\mathrm{4EE}$ in rows three and four. Unweighted XOR would lose the latter two occurrences. Indeed 380 of the 32,768 assignments give the same total field XOR as the true marking. Equation~\eqref{d:eq:K-packet}, unlike that XOR, is the actual global test.
+
+\section{A character attached to the whole record}\label{d:sec:weave}\label{d:ch:weaving}
+
+We use the term \emph{orthogonal weaving} for the following operation. A candidate has an index $i$ and a response table $T$. Rather than check these separately at unrelated locations, require the same two objects to specify the values at all addresses of an orthogonal code. The observation of those addresses need not be linear. It may depend on the entire public instance.
+
+Let $d,a\ge1$. In this section $a$ is the dimension of a direction space. Let $i$ be a nonzero vector in $\mathbb F_2^d$, and set $w_i=(1,i)^\top$. A candidate may use any direction $v\in\mathbb F_2^a\setminus\{0\}$. In the application $a=6$ and $v=v(T)$ is supplied by Theorem~\ref{d:thm:directions}. Use the full address space $\mathcal A=\mathbb F_2^{a\times(d+1)}$. At address $M$, the required bit and its real sign are
+
+\begin{equation}\label{d:eq:code}
+ b_{i,v}(M)=v^\top M w_i,\qquad \chi_{i,v}(M)=(-1)^{b_{i,v}(M)}.
+\end{equation}
+
+Use the entrywise binary inner product on matrices, so the coefficient of $b_{i,v}$ is $v w_i^\top$. Its first column recovers $v$, and any nonzero row then recovers $w_i$. Distinct pairs have distinct nonzero coefficients. Thus the signs are balanced and orthonormal for the uniform measure on $\mathcal A$. In particular there is no assumption that the address observer is independent of the code: the orthogonality is between codewords.
+
+The direction may change between accepted records, but not between addresses of the same record. If $a\ge2$ and a fresh direction were permitted at each address, one could always choose a nonzero $v_M$ perpendicular to $Mw_i$. All the bits would be zero for every $i$. The exponent in \eqref{d:eq:code} is useful only because witnesses are shared before they are forgotten.
+
+\section{One affine bound for all directions}\label{d:sec:list}
+
+We can now apply the list of Chapter~\ref{d:ch:transfer} to the characters just constructed. There we chose a direction for each readable index. Here we allow every possible witness at an index to enter the argument. The list must count each index only once, regardless of how many directions these witnesses supply.
+
+Fix a report $C$ on $\mathcal A$ with $h$ distinct values. A pair $(i,v)$ is readable if its bit is constant on the fibres of $C$. Equivalently, it admits a decoder from the report. Different pairs can have different decoders. Let $E(C)$ consist of the indices for which at least one direction works. This definition makes no reference to whether the indexed prefix actually has a completion.
+
+Write
+
+\[
+ D=\operatorname{span}\{M+M':C(M)=C(M')\},\qquad L=D^\perp,\qquad r=\dim L.
+\]
+
+A pair is readable exactly when $v w_i^\top\in L$. Every report class is contained in a coset of $D$. Since all addresses occur, $2^r\le h$. In what follows the affine hull of the empty list is left undefined.
+
+\begin{theorem}[Common affine bound and rigidity]\label{d:thm:list}
+If $E(C)$ is nonempty, then
+\begin{equation}\label{d:eq:affine}
+ 1+\dim\operatorname{aff} E(C)\le r,\qquad
+ |E(C)|\le 2^{r-1}\le 2^{\lfloor\log_2 h\rfloor-1}.
+\end{equation}
+If at least two different directions occur among readable pairs, then $r\ge2$ and
+\begin{equation}\label{d:eq:mixed}
+ |E(C)|\le 2^{r-2}+1.
+\end{equation}
+In particular, if $r\ge3$ and $|E(C)|=2^{r-1}$, all readable pairs use the same direction. The bounds on the list size are sharp for $r\le d$, with $a\ge2$ and $r\ge2$ in the mixed case.
+\end{theorem}
+\begin{proof}
+Let $W$ be the span of the $w_i$ with $i\in E(C)$, and put $s=\dim W$. Since their first coordinate is one, $s=1+\dim\operatorname{aff}E(C)$. Choose a basis $w_{i_1},\ldots,w_{i_s}$ from this collection. For each basis vector choose a readable lift $v_j w_{i_j}^\top$. The lifts are linearly independent: right multiplication by a dual column selecting $w_{i_j}$ isolates the nonzero vector $v_j$. Hence $s\le r$. The first-coordinate-one section of $W$ contains $2^{s-1}$ words, proving \eqref{d:eq:affine}.
+
+Two distinct nonzero coefficient matrices force $r\ge2$. If $s<r$, the bound $2^{s-1}$ already implies \eqref{d:eq:mixed}. Suppose $s=r$. The chosen lifts are a basis of $L$. For another readable pair write
+\[
+ w_i=\sum_j c_jw_{i_j},\qquad v w_i^\top=\sum_j d_jv_j w_{i_j}^\top.
+\]
+Comparing coefficients gives $c_jv=d_jv_j$ for every $j$. The support of $c$ has odd size and is contained in one group of equal $v_j$. If those groups have sizes $n_1,\ldots,n_b$, then
+\[
+ |E(C)|\le\sum_{j=1}^b2^{n_j-1}.
+\]
+When two directions occur, $b\ge2$. Merging groups until two remain cannot decrease the sum, and for two positive sizes totaling $r$ it is maximized by $r-1$ and 1. This proves the mixed bound and the rigidity assertion.
+
+For sharpness, take indices equal to the first $r$ coordinate vectors in $\mathbb F_2^d$. Let the report return the $r$ bits of their chosen lifts. They are independent, and $L$ is exactly their span. All odd subsets of the indices have nonzero sum. With one direction all $2^{r-1}$ such sums are readable. With one direction on the first $r-1$ indices and another on the last, the odd subsets of the first group and the singleton last index give $2^{r-2}+1$ indices. The coefficient comparison excludes any others.
+\end{proof}
+
+\begin{example}[The first strict loss]\label{d:ex:four}
+In dimension three choose the labels $001,010,100$. The same direction on all three permits the extra label $111$ by adding their bits. If only the last direction changes, all three original labels stay readable but $111$ disappears. In both cases the report has eight values. Counting separately for each direction would miss the difference.
+\end{example}
+
+The result also gives an explicit certificate of failure. In every report class choose one address and subtract it from every other address of the class. Keep a basis of the resulting differences, with the original address pairs attached. A lift not in $L$ has nonzero product with some retained difference. That pair consists of actual addresses with the same report and opposite required bits. One basis works simultaneously for every proposed label and direction. It can be found without first obtaining a satisfying assignment.
+
+\section{Stability under imperfect prediction}\label{d:sec:entropy}
+
+Let $M$ be uniform and write $C=C(M)$ when considering a random variable. Use conditional bias to measure the recoverable part of a sign:
+
+\[
+ V_{i,v}=\mathbb E\big[\mathbb E(\chi_{i,v}\mid C)^2\big].
+\]
+
+The square is taken after conditional expectation. Orthogonal projection onto the mean-zero, report-measurable functions and Bessel's inequality give $\sum_{i,v}V_{i,v}\le h-1$. Exact readability means $V_{i,v}=1$. For an approximate list, the following refinement controls the dimension of the labels rather than just their count.
+
+\begin{proposition}[A common approximate span]\label{d:prop:approx}
+Fix $0\le\delta<1$. Retain pairs with $V_{i,v}\ge1-\delta$ and let $E_\delta$ be their indices. Write $p$ for the dimension of the span of all retained coefficient matrices and $h_2$ for binary entropy in bits. If the list is nonempty, then
+\begin{equation}\label{d:eq:entropy}
+ 1+\dim\operatorname{aff} E_\delta\le p\le
+ \frac{H(C)}{1-h_2(\delta/2)}\le\frac{\log_2 h}{1-h_2(\delta/2)}.
+\end{equation}
+If $q=\lfloor\log_2 h\rfloor+1$ and $q\delta/2<1-h/2^q$, then $p\le q-1$.
+\end{proposition}
+\begin{proof}
+Select a basis from the retained matrices. Their $p$ bits $B_1,\ldots,B_p$ are jointly uniform because the associated map of the full address space is surjective and linear. For a sign with conditional mean $m$, majority decoding has conditional error $(1-|m|)/2$. Since $|m|\ge m^2$, the mean error is at most $\delta/2$. Given the report, one binary error indicator specifies the bit. Thus $H(B_j\mid C)\le h_2(\delta/2)$. Entropy subadditivity and the information bound \cite{ct} give
+\[
+ p=H(B_1,\ldots,B_p)\le H(C)+\sum_{j=1}^p H(B_j\mid C).
+\]
+The left inequality of \eqref{d:eq:entropy} follows by the independent-lifts argument of Theorem~\ref{d:thm:list}.
+
+If $p\ge q$, predict any $q$ basis bits by the same report. All predictions are correct with probability at least $1-q\delta/2$ by the union bound. There are at most $h$ predicted strings and the true string is uniform, so that probability is at most $h/2^q$. This contradicts the stated strict inequality.
+\end{proof}
+
+One cannot simply use the exact dimension $r$ in place of $p$ for positive error. Start with a report consisting of a single nonzero code bit. Relabel just one address from its zero class to its one class. When the address dimension is at least two, the enlarged one class supplies every direction of the old kernel as well as a direction outside it. Thus $D=\mathcal A$ and $r=0$, while the original bit can still be predicted with error one divided by the number of addresses.
+
+\section{Recovery of a selector by pruning}\label{d:sec:prune}
+
+We now specify the public inputs on which \eqref{d:eq:code} is used. Let $F$ be an explicitly encoded formula of length $n$. Take $d=\lceil\log_2(n+2)\rceil$ and $m=2^d-1$. A batch $S$ consists of $F$ and $m$ distinct assignment prefixes of one length, indexed by the nonzero words in $\mathbb F_2^d$ in a fixed order. Let $\operatorname{Live}(S)$ be the set of indices whose prefixes extend to solutions of $F$. This set is not supplied to the observer.
+
+The verifier accepts a satisfying assignment in this batch, a common odd filling $f$, one admissible table $T$ from Chapter~\ref{d:ch:cauchy}, and the output bits at all addresses $M$, with $i$ given by the assignment and $v=v(T)$. It checks every output against \eqref{d:eq:code}. Every satisfying assignment in the batch extends, since the checks admit a fixed choice of $f,T$ independent of the assignment. Conversely no dead prefix becomes live. With $a=6$ the number of addresses is $2^{6(d+1)}=O(n^6)$. The additional record and its verification therefore have polynomial size. The verifier uses the full table, not merely the fact that a direction could be chosen separately at each address.
+
+Let $C_k(S,M)$ be a sequence of observations as in Section~\ref{d:sec:finite-observation}, on this public domain of batches and addresses. Define $E_k(S)$ by Theorem~\ref{d:thm:list} for the report on that particular batch. This is a list of possible output encodings, not a list of verified solutions. At fixed $k$ the list can be found in polynomial time: enumerate addresses, compute a difference basis, and test the 63 lifts of each index. The report may itself use the full description of this procedure.
+
+\begin{theorem}[Uniform selection or a missed batch]\label{d:thm:batch}
+For every observation sequence satisfying the three conditions of Section~\ref{d:sec:finite-observation},
+\begin{equation}\label{d:eq:batch}
+ \mathsf P\ne\mathsf{NP}\quad\Longleftrightarrow\quad
+ \forall k\ \exists S:\quad \operatorname{Live}(S)\ne\varnothing,\quad
+ \operatorname{Live}(S)\cap E_k(S)=\varnothing.
+\end{equation}
+The same equivalence holds for the approximate lists of Proposition~\ref{d:prop:approx} at any fixed rational $0\le\delta<1$.
+\end{theorem}
+\begin{proof}
+Under $\mathsf P=\mathsf{NP}$, a fixed polynomial-time procedure checks whether the batch contains a live prefix and, if so, finds a satisfying assignment within it by prefix search. It uses the fixed extension above, and on input $(S,M)$ returns the single required bit. Give it a default output on empty batches. One level absorbs this bit on all inputs. Its chosen index is therefore readable on every live batch, also in the approximate sense.
+
+Conversely, suppose one fixed level always keeps some live index on every live batch. There is a constant $B$ bounding its list length, by \eqref{d:eq:affine} or \eqref{d:eq:entropy}. For approximate lists the threshold comparison can be done exactly with rational class counts. Take $n$ large enough that $m>B$. Begin with the empty prefix and extend every stored prefix by both bits. Whenever at least $m$ candidates are stored, select $m$ of them by a fixed rule and form the public batch. Recompute its report and keep just its listed candidates, leaving the rest of the pool unchanged. The size decreases strictly. If a live candidate was outside the batch it remains; if all live candidates were inside, the assumed property saves at least one. This is an invariant of the pool, not a claim that the same witness survives every step.
+
+After pruning there are fewer than $m$ prefixes, so the next expansion has at most $2(m-1)$. The number of batch computations per variable is polynomial, each on an input polynomial in $n$. At the leaves verify the remaining assignments directly. Brute force on the finitely many smaller lengths yields one polynomial-time SAT algorithm. This proves the reverse implication.
+\end{proof}
+
+The converse uses a guarantee on every live batch. A counting statement that most indices are unreadable gives no such guarantee in either direction. For example, fixing any polynomial-time rule $i(S)$ and using its bit as the report preserves that one chosen index with only two output values. This is why the right-hand side of \eqref{d:eq:batch} is an existence problem, not a consequence of the size bound.
+
+\subsection{The consequence of the equality assumption}
+
+The forward implication in the proof of Theorem~\ref{d:thm:batch} used only one direction. We can obtain a stronger conclusion from the same selector by choosing the index before specifying the direction. We give the argument on the explicit domain $(S,M)$, where the observation sequence absorbs every fixed polynomial-time point test.
+
+For an observation $C$ define $E^{\mathrm{all}}(C)$ to be the set of indices $i$ for which every nonzero $v$ gives a readable pair $(i,v)$. Put $E_k^{\mathrm{all}}(S)=E^{\mathrm{all}}(C_k(S,\cdot))$. A decoder can depend on $v$; the index and the observed partition cannot. Different directions can use different admissible tables. No single table is required to have two different direction vectors.
+
+\begin{theorem}[Simultaneous protection]\label{d:thm:protect}
+For the six-bit direction space of Chapter~\ref{d:ch:cauchy}, $\mathsf P=\mathsf{NP}$ is equivalent to the existence of a fixed level $k$ such that
+\begin{equation}\label{d:eq:protect}
+ \forall S:\quad \operatorname{Live}(S)\ne\varnothing\ \Longrightarrow\quad
+ \operatorname{Live}(S)\cap E_k^{\mathrm{all}}(S)\ne\varnothing.
+\end{equation}
+For any report $C$ with $h$ values and nonempty $E^{\mathrm{all}}(C)$, with $r$ as in Section~\ref{d:sec:list},
+\[
+ 6\big(1+\dim\operatorname{aff} E^{\mathrm{all}}(C)\big)\le r\le\log_2 h.
+\]
+\end{theorem}
+\begin{proof}
+Under the equality assumption, fix a deterministic polynomial-time choice $i_*(S)$ of a live index whenever one exists. This is possible by prefix search, and the choice is made using only $S$. For the six unit vectors $e_j$ use the six point tests
+\[
+ (S,M)\longmapsto e_j^\top M w_{i_*(S)}\quad (1\le j\le6),
+\]
+totalized to zero on batches without a live index. Absorb them all at one fixed level by taking the largest of their six levels. The XOR of the appropriate bits supplies any desired direction, and Theorem~\ref{d:thm:directions} permits that direction in the verifier. Thus one and the same live index satisfies all the requirements. Conversely, the all-direction list is contained in the list of Theorem~\ref{d:thm:batch}, so its uniform success suffices for pruning.
+
+For the dimension bound, choose a basis of the span of the $w_i$ from the all-direction list. For each basis word $w$ all six matrices $e_j w^\top$ belong to $L$. The union of these six-element families is linearly independent, by inspecting the six rows separately. The number of basis words is one plus the affine dimension in question.
+\end{proof}
+
+The dependence on six is exact. On a fixed batch, returning the six bits of $Mw_i$ protects the index $i$ in every direction using 64 report values. Under the equality assumption the very same prescription with $i=i_*(S)$ is uniform. Consequently, counting the 63 directions as 63 independent decisions would manufacture a false contradiction. This is the reason to keep the cost of producing the common choice separate from the number of ways in which it can be checked.
+
+\subsection{Reading the list on a compiled board}
+
+There is a way to obtain the observation from the same board on which the errors are counted. This requires some care: a general observation on $(S,M)$ need not be a test of a point of a compiled board, since the original address might not be recoverable there.
+
+Build the circuit for batch verification with a separate candidate bit $o_M$ for every prescribed output. Run the switch and the five-row construction of Theorem~\ref{d:thm:compiler} on that circuit, with the all-zero candidate at the default switch setting. Denote the resulting board by $H_S$ and its NAE count by $c_S$. With the notation of the compiler, take the ordered report
+\[
+ B_k(S,M)=\big(\sigma_k(H_S,A_{o_M}),\sigma_k(H_S,D_{o_M})\big).
+\]
+Both marked points are determined by the compiler. They do not depend on the truth value of the bit. Let $E_k^{\mathrm{bd}}(S)$ be the exact list defined by this report.
+
+\begin{corollary}[A joint obstruction on the final board]\label{d:cor:board-list}
+On a batch having a live prefix, if $E_k^{\mathrm{bd}}(S)$ misses every live index, then $t_k(H_S)=c_S+1$ and $e(H_S)=c_S$. The equivalence in \eqref{d:eq:batch} holds also with $E_k^{\mathrm{bd}}$ in place of $E_k$.
+\end{corollary}
+\begin{proof}
+An optimal labeling at cost $c_S$ must activate the switch and yield a verified record. If the labeling is constant on types, its bit $o_M$ is the XOR of the labels of the two reported points and one common reference bit. The default output was zero. Thus it is a function of the ordered report for this whole batch. Its actual live index belongs to the list, a contradiction. The all-zero physical labeling gives the upper bound.
+
+At a fixed level the ordered report is computable in polynomial time and has a constant alphabet bound. If the lists always hit, the pruning algorithm works unchanged. In the other direction, under $\mathsf P=\mathsf{NP}$ a uniform optimal labeling algorithm on boards exists by the threshold argument of Theorem~\ref{d:thm:compiler}. Lemma~\ref{d:lem:triangle} absorbs its output bit at one fixed level. The preceding decoding argument then protects a live index on every live batch. This direction uses absorption on boards, not an inverse to the compiler.
+\end{proof}
+
+\section{An equality case for query circuits}\label{d:sec:query}
+
+We next ask whether the Cauchy check can change a minimum computation cost even when each checked record may be regenerated from the original input. This section changes models explicitly. The example isolates the effect of sharing a record: it shows what can be recovered from an implementation at the exact degree bound. It is not a premise of the uniform argument. We return to Theorem~\ref{d:thm:protect} in Section~\ref{d:sec:r1}; no fixed gate budget is imposed on its selectors.
+
+A query circuit has binary data $\theta$, called the root, and a finite address $p$. Constants, affine operations over $\mathbb F_2$, fanout, and all computations of the address alone are free. Each remaining nonaffine binary Boolean gate costs one. Every such gate is a product of its two inputs plus an affine function of them, so the counted gates may be taken to be ANDs. In particular a product mixing a data bit and an address bit is counted. One evaluation supplies a word at one address. The output width may be any fixed finite number for the circuit. Where several addresses are tested, the test is a requirement on its table, not an assertion that evaluation at multiple addresses has unit cost.
+
+\subsection{The formal inputs and the top degree}
+
+Order the $m\ge1$ products topologically and put $V=\mathbb F_2^{2m}$. Introduce formal input coordinates $z_{i0},z_{i1}$ at the two inputs of every product, after separating out the earlier product values. With a strictly feed-forward matrix $B$ we may write
+
+\begin{equation}\label{d:eq:formal}
+ \begin{aligned}
+ g_i&=(z_{i0}+B_{i0}g)(z_{i1}+B_{i1}g), & \Gamma(z)&=\sum_i c_i g_i(z),\\
+ C(\theta,p)&=\ell(\theta)+b_p+\Gamma(A\theta+s_p).
+ \end{aligned}
+\end{equation}
+
+Here $B$ has $2m$ rows and $m$ columns, each indicated row uses only earlier gates, the $c_i$ are word coefficients, and $\ell$ is linear. The shifts $s_p$ and offsets $b_p$ are address-dependent constants. The variables in $V$ are a proof device; a circuit user need not be able to query arbitrary $z$.
+
+For a direction $u$ let $\tau_u$ translate a function by $u$ and $D_u=1+\tau_u$. For an even set of addresses $Q$ define
+
+\[
+ S=\sum_{p\in Q}\tau_{s_p},\qquad a_* =\sum_{p\in Q}s_p,\qquad
+ F=c_0+S\Gamma,\qquad c_0=\sum_{p\in Q}b_p.
+\]
+
+The XOR of the queried words is $F(A\theta)$. Degrees are Boolean multilinear degrees, taking the maximum over word coordinates and assigning degree $-\infty$ to zero. Reverse substitution of a product increases degree by at most one, as each gate variable occurs at most once in any square-free monomial. Thus $\deg\Gamma\le m+1$, and an even sum of translates gives $\deg F\le m$. The same argument gives the zero-gate case directly: every even sum is constant. This is the usual degree control in multiplicative complexity, with an additional cancellation from the even address set; compare \cite{bp}.
+
+\begin{theorem}[Extension at equality]\label{d:thm:extend}
+Suppose the restriction of $F$ to an affine translate of an $m$-dimensional subspace $P\subset V$ is a nonzero word $c$ times the indicator of a single point. Then
+\[
+ V=P\oplus\operatorname{im} B\oplus\langle a_*\rangle,\qquad F(V)\subseteq\{0,c\}.
+\]
+If $D_u F$ vanishes on any one whole translate of $P$, it vanishes everywhere. Further, if $v,w$ are periods of $F$, then $D_v D_w\Gamma=0$. For every period $w$ and arbitrary $t$, the values of $D_tD_w\Gamma$ belong to $\langle c\rangle$.
+\end{theorem}
+\begin{proof}
+The hypothesis gives $\deg F=m$ and $\deg\Gamma=m+1$. First, $\operatorname{rank}B=m-1$. To see this, scan the rows of $B$ in gate order, retaining the independent rows greedily. If their number is $r$, introduce variables $q_j$ for their products with the column $g$. Each $q_j$ is a polynomial of degree at most two in $z$ and earlier $q$'s: every earlier gate uses only rows already spanned. The same holds for $\Gamma$ in all these variables. Reverse substitution gives $\deg\Gamma\le r+2$. The last column of $B$ vanishes, so $m-1\le r\le m-1$.
+
+Let $\delta_i$ be column $i$ of $B$ and $e_{i0},e_{i1}$ the two input directions at gate $i$. The following identities account for sharing of a gate by several successors:
+\begin{equation}\label{d:eq:gatediff}
+ D_{e_{i0}}D_{e_{i1}}\Gamma=D_{\delta_i}\Gamma+c_i,\qquad
+ D_{e_{i0}}D_{e_{i1}}F=D_{\delta_i}F.
+\end{equation}
+Indeed, toggling the two input bits in all four ways produces one output one and three zeros at that gate. The later gates depend on those toggles only through its value. Translating by $\delta_i$ toggles its contribution to all later inputs at once but not its direct contribution $c_i$ to the final word. This proves the first formula. Applying $S$ gives the second.
+
+By expanding $D_{u+v}=D_u+D_v+D_uD_v$, the operator $D_{a_*}+S$ is a sum of products of at least two differences. If $a_*\in\operatorname{im}B$, the first identity of \eqref{d:eq:gatediff} would give $\deg S\Gamma\le m-1$. Put $N=\operatorname{im}B\oplus\langle a_*\rangle$, of dimension $m$. For any scalar function $J$ satisfying
+\[
+ SJ=0,\qquad D_{\delta_i}J=D_{e_{i0}}D_{e_{i1}}J\quad\text{for every }i,
+\]
+we have $\deg D_n J\le\deg J-2$ for every $n\in N$. These equations apply to all scalar components of $F$ and their translates, since $S^2=0$ and $S$ kills constants.
+
+If $P\cap N$ contained a nonzero vector, differentiation along it on the specified slice would lower the degree of a point indicator by exactly one, a contradiction. Hence $V=P\oplus N$. In coordinates adapted to this splitting, no highest-degree term of a nonzero solution $J$ can involve an $N$ coordinate. Otherwise differentiation in that coordinate lowers degree by just one. Restriction to any translate of $P$ therefore preserves the top degree and is injective on the space of solutions. Apply injectivity to $D_u F$ coordinatewise, and to every linear functional of $F$ killing $c$. This proves the extension and image assertions.
+
+Finally choose a linear functional $\mu$ with $\mu(c)=1$. The $P$-translates of $\mu F$ restrict on the specified slice to the complete basis of point indicators. By injectivity these translates span the scalar solution space. Every period of $F$ is consequently a period of every solution. When $w$ is such a period, each component of $D_w\Gamma$ is a solution, by \eqref{d:eq:gatediff} and $SD_w\Gamma=D_w F=0$. This proves $D_vD_w\Gamma=0$. When $\lambda(c)=0$, the scalar $\lambda D_t\Gamma$ is a solution for every $t$, since $\lambda F$ vanishes identically. It is invariant under $w$, proving the last claim.
+\end{proof}
+
+\begin{corollary}[Comparison bits]\label{d:cor:comparison}
+Under the hypotheses of Theorem~\ref{d:thm:extend}, suppose a subspace of data directions maps under $A$ into periods of $F$. With the other inputs fixed, each word in \eqref{d:eq:formal} is affine along this group. For any two fixed addresses, the indicator that their words differ is also affine along the group.
+\end{corollary}
+\begin{proof}
+All second differences along the directions vanish. The word difference at the two addresses therefore has the form $d+c\,l$ for a fixed word $d$ and a binary linear form $l$, by the last assertion of Theorem~\ref{d:thm:extend}. If $d\notin\langle c\rangle$ the indicator is identically one; otherwise it is $l$ or $1+l$. In general, comparing arbitrary affine words need not yield an affine bit.
+\end{proof}
+
+\section{Seven faces and a Cauchy address map}\label{d:sec:seven}
+
+We give a finite application in which a single report must work for every root. It will allow arbitrary recomputation from the data, an arbitrary common decoder on the chosen edge, and a different choice of edge at each root.
+
+There are seven faces numbered $1,\ldots,7$ with four addresses each. At each root, at most three distinct report words may occur over all 28 addresses. On an edge $ij$ one may choose a Boolean function on the words, the same on both faces. An edge passes if the eight decoded bits have odd parity. Equivalently the two face parities, measured against one freely chosen common anchor bit, can be made zero and one in the prescribed order. The true matching has two disjoint edges and only one of them has to pass. The decoder is existential; its synthesis is not included in the cost of the report circuit.
+
+Let $\mathcal M_0$ consist of the two-edge matchings not containing edge $12$, and $\mathcal M_1$ of those containing it. There are $3\binom74=105$ matchings and $\binom52=10$ in the second family. Fix surjections $\tau_s:\mathbb F_2^7\to\mathcal M_s$ for $s=0,1$. The following root has 296 bits:
+
+\[
+ x\in\mathbb F_2^{128},\quad y\in\mathbb F_2^{135},\quad b\in\mathbb F_2,\quad
+ r,a\in K=\mathbb F_{2^{16}}.
+\]
+
+Write $d=(x,y)$, choose 263 distinct poles $t_i$ in $K$, and fix a surjective binary linear map $\rho:K\to\mathbb F_2^7$. Define
+
+\begin{equation}\label{d:eq:root}
+ \begin{aligned}
+ F_1&=x_1, & F_j&=x_j(F_{j-1}+b), & X&=F_{128},\\
+ H_r(d)&=\sum_{i=1}^{263}\frac{d_i}{r-t_i}, & Z&=\rho(aH_r(d)), & \mathcal M&=\tau_X(Z).
+ \end{aligned}
+\end{equation}
+
+At a pole set $Z=0$. This field and this use of a Cauchy sum are separate from the eight-label test of Chapter~\ref{d:ch:cauchy}. They specify the input-dependent matching. Neither the matching nor the selector $X$ is given as a separate input. A circuit that passes at every root is called successful.
+
+\begin{lemma}[What a whole matching family forces]\label{d:lem:matching}
+Write $V_i$ for the raw XOR of the four words of face $i$. An edge passes exactly when its two raw XORs differ. If the same report partition passes every matching in $\mathcal M_s$, then $[V_1\ne V_2]=s$.
+\end{lemma}
+\begin{proof}
+An odd decoder exists if and only if some word has odd multiplicity across the eight positions. With at most three words, there are then exactly two such words, whose XOR is nonzero. Also a four-position face has at most four possible parity signatures: none or one of the three pairs of words has odd multiplicity. Thus among seven faces there are at least two disjoint pairs of equal signature: pairing inside each class leaves at most three unpaired faces, since the number left is odd and there are at most four classes. If $V_1\ne V_2$ these pairs give a failing matching in $\mathcal M_0$. If $V_1=V_2$, two of the five remaining faces have equal signature and together with $12$ give a failing matching in $\mathcal M_1$.
+\end{proof}
+
+\begin{lemma}[Simultaneous addressing]\label{d:lem:address}
+For any binary subspace of the data $d$ of dimension at least seven there are $r,a$ for which $Z$ is onto on every translate of the subspace.
+\end{lemma}
+\begin{proof}
+Choose a seven-dimensional subspace. For any nonzero member, clearing the denominators of the terms on its support gives a nonzero polynomial of degree at most 262. At a pole in its support just one summand of the numerator survives. Excluding all poles and all these roots removes at most $263+127\cdot262<65536$ values. At a remaining $r$ the linear map $H_r$ is injective on this subspace. Each of its 127 nonzero images excludes a fraction $1/128$ of multipliers if its product is required not to lie in $\ker\rho$. A union bound leaves a good multiplier. Injectivity in dimension seven gives surjectivity, and translating does not change it.
+\end{proof}
+
+\subsection{Why the selector coordinates cannot move}
+
+Assume a successful circuit costs at most 128. Pad it with unused products up to 128 for the next argument. Let $A$ be its formal input matrix from \eqref{d:eq:formal}. Differences in $\ker A$ only add a common word to all addresses; thus the partition does not change. Let $A_d$ and $A_{d,a}$ denote the indicated column restrictions, and put
+
+\[
+ K_0=\ker A_d,\qquad W=\ker A_{d,a},\qquad
+ \dim K_0\ge7,\quad \dim W\ge23.
+\]
+
+\begin{lemma}[Immobile coordinates]\label{d:lem:immobile}
+Every element of $K_0$ has zero $x$ component.
+\end{lemma}
+\begin{proof}
+First suppose $\dim K_0\ge9$ and it can move $x$. Take the largest movable position $i$ and a vector toggling it. Pin positions $i$ and, if present, $i-1$ to zero in the moving subspace. This leaves a subspace of dimension at least seven. Choose $b=1$ and base data with the suffix from $i$ to 128 all ones and with $x_{i-1}=0$ when $i>1$. The pinned subspace and its translate by the toggling vector, both shifted by the base data, give opposite constant values of $X$: the two values at $i$ are one and zero, and every subsequent step flips both. For $i=1$ use $F_1=x_1$. Lemma~\ref{d:lem:address} makes both slices surjective at the same $r,a$. One report partition would have to pass both families, contradicting Lemma~\ref{d:lem:matching}.
+
+It remains to treat $\dim K_0\le8$. If $W$ moves $x$, repeat the choice of the largest movable position, now in $W$, and take $v=(v_d,v_a)$ toggling it. Pin the same positions in $W$, obtaining $V'$ of dimension at least 21. Write $U=\{u:(u,0)\in V'\}\subseteq K_0$. We have $\dim U\le8$. Now the multiplier may vary within both slices, so Lemma~\ref{d:lem:address} alone does not apply.
+
+Choose a nonpole $r$ such that $H_r$ is injective separately on $U$ and on the span of the first eleven $y$ coordinates. For the first restriction, each active coordinate occurs in at most 128 members of $U$. For the second, each numerator has degree at most ten. Counting excluded values as in Lemma~\ref{d:lem:address} gives at most
+\[
+ 263+128\cdot263+(2^{11}-1)10=54{,}397<65{,}536.
+\]
+Varying the base $y$ bits therefore realizes at least $2^{11}$ values $C=H_r(d_0)$ without changing the selector constraints on the base data $d_0$.
+
+Temporarily let $C$ and the base multiplier $a_0$ be independent uniform elements of $K$. On slice $\epsilon\in\{0,1\}$, a displacement $w=(w_d,w_a)\in V'$ has index
+\[
+ \rho\big((a_0+\epsilon v_a+w_a)(C+\epsilon H_r(v_d)+H_r(w_d))\big).
+\]
+Two different displacements collide with probability $1/128$. Indeed the product $a_0 C$ cancels in their difference. Either the coefficient of $C$ is nonzero, or their data difference is a nonzero member of $U$, giving a nonzero coefficient of $a_0$. Let $N=|V'|$ and $n_z$ be the counts in one slice. Expanding the squares by pairs of displacements gives
+\[
+ \mathbb E\sum_z (n_z-N/128)^2=N(1-1/128).
+\]
+A missing value contributes at least $(N/128)^2$. The probability that either slice misses a value is strictly below $2\cdot128^2/N\le1/64$. The realizable values of $C$ occupy at least $1/32$ of the field, with no restriction on $a_0$. Thus an actual choice makes both slices onto. As before, opposite selector values with one partition contradict Lemma~\ref{d:lem:matching}. Therefore $W$ cannot move $x$, and neither can $K_0$.
+\end{proof}
+
+\subsection{From good parameters to every root}
+
+\begin{theorem}[The minimum and its forced readout]\label{d:thm:128}
+The minimum cost of a successful report circuit is 128. For every circuit attaining the minimum there is a fixed nonzero word $c$ such that, at all roots,
+\begin{equation}\label{d:eq:X}
+ V_1+V_2=cX.
+\end{equation}
+With $x,b$ fixed, the indicator that any two fixed corner words differ is affine in $(y,r,a)$, including at poles and at zero multiplier.
+\end{theorem}
+\begin{proof}
+For the upper bound compute $X$ with 127 products and use one more to put $X$ at one corner of face 2, with zero on the remaining seven corners of faces 1 and 2. Use constants on the five other faces giving XORs $1,1,1,2,3$ in two-bit notation. Realize 3 by putting 1 and 2 at different corners. At $X=0$ the equal-signature classes are $12\mid345\mid6\mid7$, so no matching avoiding $12$ has both edges blocked. At $X=1$ edge $12$ passes.
+
+For a successful circuit of cost at most 128, Lemmas~\ref{d:lem:immobile} and \ref{d:lem:address} give a pair $r,a$ for which translating through $K_0$ covers the relevant matching family while holding $x,b$ fixed. Thus $[V_1\ne V_2]=X$ for all $x,y,b$ at those parameters. At $b=0$, $X=\prod_i x_i$. For any fixed $y$ the raw XOR is a nonzero word times this point indicator, of degree 128. The even-address degree bound implies that the circuit has exactly 128 products. Moreover the coefficient $c$ of that monomial cannot vary with any other input because the total degree is at most 128. The image $P=\operatorname{im}A_x$ has dimension 128, since a point indicator admits no nonzero period on this slice.
+
+We need enough parameter pairs to generate all parameter differences. If $\dim K_0=7$, then $A_d$ has rank 256 and its columns span the whole formal input space. A fixed data shift could cancel a flip of $b$. The common report partition would identify the two selector functions up to an $x$ translation at the good pair. But $X(\cdot,0)$ is true once and $X(\cdot,1)$ is true at least $2^{126}$ times, by fixing $x_{128}=1,x_{127}=0$. Hence $\dim K_0\ge8$.
+
+Take an eight-dimensional subspace of $K_0$ supported in $y$. By the support count, at most $263+128\cdot135-255=17{,}288$ values of $r$, including poles, prevent injectivity of $H_r$ there. For every remaining $r$, a failure of surjectivity means that some nonzero functional on the seven-bit target annihilates the image. For each such functional the induced eight equations on $a$ are independent: multiplication paired with a nonzero binary linear functional on the field is nondegenerate. The excluded fraction is at most $127/256$. More than half the $r$ values work, and for each such $r$ more than half the multipliers work. Any prescribed pair difference is therefore the difference of two good pairs: intersect the two translated good sets of $r$ first, then the two translated good multiplier sets.
+
+Apply Theorem~\ref{d:thm:extend} to the eight addresses of faces 1 and 2. At $b=0$, the word is $cX$ on the full $x$ slice for every good pair and every $y$. The formal shifts from changing $y$, or from taking a difference of good pairs, thus give a vanishing difference on a whole translate of $P$. They are global periods. This proves \eqref{d:eq:X} at arbitrary parameters by translating to any good pair, and Corollary~\ref{d:cor:comparison} gives the last assertion.
+\end{proof}
+
+\begin{corollary}[Recovery by freezing parameters]\label{d:cor:freeze}
+For every minimum successful circuit, the report at any one root passes every matching in $\mathcal M_X$ at that root. Consequently, substituting arbitrary constants for $(y,r,a)$ in the report circuit alone preserves success against the original, unmodified matching at every input.
+\end{corollary}
+\begin{proof}
+For $X=1$ the edge $12$ passes by \eqref{d:eq:X}. Suppose $X=0$. At good parameters the partition must pass the entire family $\mathcal M_0$. Its equal-signature graph is a union of cliques and has a matching of size two. Every such matching must contain $12$. The clique of $12$ must have size two: in a larger clique a maximum matching can be chosen avoiding this particular edge. There cannot be three disjoint blocked edges either. The remaining five faces occupy at most three classes with matching number at most one, hence the class sizes are $3,1,1$.
+
+Set $D_i=V_i+V_1$ for $3\le i\le7$. The differences between distinct pairs of three words are the three nonzero vectors of a binary plane. Thus at good parameters all five $D_i$ are nonzero and their XOR is zero. Each word $D_i$ is affine in the parameters and varies only along $c$: write the even sum as a sum of word pairs and apply Theorem~\ref{d:thm:extend}. In particular the bit testing $D_i=0$ is affine. These affine identities extend from the good parameters to every parameter, since their differences span the parameter space.
+
+At any parameter, five nonzero elements of a space of dimension at most two can sum to zero only when all three nonzero vectors occur with odd multiplicities. This gives back the sizes $3,1,1$. Hence no matching avoiding $12$ is entirely blocked. The family depends on $x,b$ alone, which proves the substitution claim. The passing edge and its decoder may still vary with the true matching.
+\end{proof}
+
+Freezing recovers a usable circuit, not just a lower bound. It is a substitution into a description, not a claim that two separate evaluations on an already executed circuit can be subtracted for free. The next test deliberately reads a variation that this substitution would erase.
+
+\section{An exact increase from two tests to three}\label{d:sec:129}
+
+Use the sixteen roots with $b=1$, $x_1=\cdots=x_{127}=0$, $x_{128}=1$, multiplier $a=0$, and fixed $r$. Let four bits of $y$ vary as $(w,z)\in\mathbb F_2^2\times\mathbb F_2^2$, fixing all other bits. Each root has $X=1$ and the same matching $\tau_1(0)$. Number the corners of face 1 by $0,1,2,3$. From the actual reports of the one circuit define
+
+\[
+ T_j(w,z)=\mathbf 1_{\{C(\theta,j)\ne C(\theta,0)\}},\qquad j=1,2,3.
+\]
+
+Here both addresses refer to face 1. Requiring \eqref{d:eq:conserve} for selected cubes $Q_d$ of this table is an additional check on the response function. An odd filling may be taken from a successful decoded edge at the base root: such a filling exists by the base requirement, and the test has the same force for every one. The shared face must reuse the same entries. No gate count is charged for the verifier itself.
+
+\begin{theorem}[A one-gate increase]\label{d:thm:129}
+With the base requirements of Theorem~\ref{d:thm:128}, imposing the Cauchy checks on any two distinct $Q_d$ has minimum cost 128. Imposing all three has minimum cost 129.
+\end{theorem}
+\begin{proof}
+If a 128-product circuit passed all three, $T$ would be an affine map from four bits to three by Theorem~\ref{d:thm:128}. Its linear part has a nonzero kernel vector. This vector and zero belong to some common $Q_d$, where they receive the same value. This contradicts Theorem~\ref{d:thm:perm}. Fewer products cannot even meet the base requirement.
+
+For the upper bounds we give one circuit scheme, valid at every root, not just at the sixteen tested positions. Let $h=(h_1,h_2,h_3)$ be a function of the four selected $y$ bits. Write $Y=F_{125}+b$, $w'=x_{126}$, $z'=x_{127}$ and $t'=x_{128}$. Use
+\[
+ u_1=h_1+h_2+1,\qquad u_2=h_2+h_3,\qquad u_3=h_3.
+\]
+After 124 products for $F_{125}$, use four products with address-only offsets $p,q,r',s,l$:
+\[
+ \begin{aligned}
+ J&=(b+p)(Y+q),\\
+ G&=(t'+l)\big((z'+s)((w'+r')(J+u_1)+u_2)+u_3\big).
+ \end{aligned}
+\]
+The corners of face 1 use $(p,q)=00$; for both faces the remaining offsets and the shifts of face 2 are as follows.
+\[
+ \begin{array}{c|cccc}
+ \text{corner}&0&1&2&3\\ \hline
+ (r',s,l)&001&110&010&000\\
+ (p,q)\text{ on face 2}&00&01&01&10
+ \end{array}
+\]
+Use $G$ as the low bit of a two-bit word. The other five faces copy the address offsets of face 1 and add the following word pairs to corners 0 and 1, respectively:
+\[
+ (0,1),\quad(0,1),\quad(0,1),\quad(2,0),\quad(2,1).
+\]
+The remaining corners are unaltered. The only possible high-bit word is the word at corner zero of face 1 plus 2. Thus there are at most three words. In the XOR of faces 1 and 2 the four corner contributions are
+\[
+ 0,\quad t'(z'+1)(w'+1)b,\quad t'(z'+1)w'b,\quad t'z'w'Y.
+\]
+Their sum is $t'((z'+1)b+z'w'Y)=X$. Relative to the first face the seven XORs are $0,X,1,1,1,2,3$, giving the same success argument as in Theorem~\ref{d:thm:128}. On the tested slice $Y=1$ and face 1 has words $0,h_1,h_2,h_3$. Hence $T=h$ there.
+
+For two distinct directions choose a binary linear form $l_0$ taking value one on both, possible because the directions are independent. Take $h=(l_0(w),z)$. It is a permutation on the two selected cubes at no added product cost. For all three take $h=(w_1\lor w_2,z)$. The first bit costs one product and is one on every nonzero $w$. Each cube now sees all eight labels. This attains both bounds.
+\end{proof}
+
+The extra gate is paid by a shared query circuit, not once per cube. A different program for each cube would avoid the joint test. Conversely, the 129-product construction can recompute its answer without storing any intermediate table. What is enforced is a property of the answers it gives, not an order of evaluation.
+
+\section{The interface with arithmetic tensors}\label{d:sec:tensor}
+
+Our first plan was to contract as soon as we had a common constraint. We can now separate two requirements of that plan. The common-face test already forces the same eight names to occur once each. Use the same table to name the three strands at each occurrence and contraction reads an exact relation. To turn this into a cost bound on the solver we would still have to turn one computation into a decomposition on these external ends.
+
+On any tested cube identify its eight positions with $V=\mathbb F_2^3$. For one admissible table let $H(t,x)=(-1)^{T(t)\cdot x}$. Since $T$ permutes the labels, character orthogonality gives an exact identity over the rationals:
+
+\begin{equation}\label{d:eq:tensor}
+ \frac18\sum_{t\in V}H(t,x)H(t,y)H(t,z)=\mathbf 1_{\{x+y=z\}}.
+\end{equation}
+
+The same $t$ and the same table occur on all three factors. Fixing $y=0$ leaves an identity matrix. If there are $n$ independent copies, the resulting matrix has size $8^n$. Separate local bijectivity does not imply this independence. For instance, making each output block the XOR of all $n$ input blocks gives a bijection in its own block when the others are fixed, but the joint image has size only eight.
+
+There is a second distinction between a local saving and the saving after summation. In one block use $Q(x,z)=\mathbf 1_{\{x=z\}}-\mathbf 1_{\{x=0\}}$. Its zero column vanishes and the other seven columns are independent. Thus $Q^{\otimes n}$ has rank $7^n$. Allow arbitrary rational linear maps on each of the two full endpoint spaces, including maps mixing blocks within one endpoint. Each summand is $A_j Q^{\otimes n} B_j$ for such maps. An exact reconstruction of $I_{8^n}$ as a sum of $J$ of these images requires $J7^n\ge8^n$ by rank subadditivity. Conversely a rank-$7^n$ matrix can be mapped by left and right rational maps to an identity block of any size at most $7^n$. Partitioning the diagonal gives equality after rounding up. This counts the summands; it does not certify that a prescribed processor can implement the maps.
+
+Rank alone leaves the denominators in a replay and its two permitted errors unaccounted for. We express the required charge as a two-terminal matrix estimate, without assumptions on the spectrum of higher-order tensors.
+
+\begin{proposition}[A necessary budget for replay]\label{d:prop:replay}
+Let $N=2^E$, where $E\ge1$, and let $b,q$ be nonnegative integers with $q\ge4E$. Suppose
+\[
+ I_N=\sum_{j=1}^{J} C_j+G+L,\qquad C_j\in2^{-b}\mathbb Z^{N\times N},
+\]
+where $G\in 2^q\mathbb Z^{N\times N}$ and $L$ is real with $\max_{x,y}|L_{xy}|\le2^{-q}$. Then
+\[
+ \sum_j\operatorname{rank} C_j\ge\operatorname{rank}\Big(\sum_j C_j\Big)\ge
+ \left\lceil\frac{Nq}{q+b}\right\rceil.
+\]
+\end{proposition}
+\begin{proof}
+Write $C=\sum_j C_j$ and $r=\operatorname{rank}C$. Since $\|L\|_{\mathrm{op}}\le N2^{-q}<1$, the matrix $I-L$ is invertible. Moreover
+\[
+ 0<|\det(I-L)|\le(1+N2^{-q})^N\le\exp(N^2 2^{-q})<2.
+\]
+Expand $\det(C+G)$ by multilinearity in the rows. A nonzero term uses at most $r$ rows of $C$. Hence the determinant belongs to $2^{q(N-r)-br}\mathbb Z$. If that exponent were positive the displayed strict bound would be impossible. Rearrangement and rank subadditivity finish the proof.
+\end{proof}
+
+If every summand has rank at most $R$, the estimate forces
+
+\begin{equation}\label{d:eq:price}
+ \log_2 J+\log_2 R+\log_2(1+b/q)\ge E.
+\end{equation}
+
+For example, on a block of size $d$ the matrix with entries $2^{q(i-j)}$, $0\le i,j<d$, has rank one. It agrees on the diagonal, has entries divisible by $2^q$ below it, and has absolute value at most $2^{-q}$ above it. Its common denominator exponent is $q(d-1)$. Repeating such blocks for $d$ dividing $N$ attains the rank bound. Dropping the denominator restriction can therefore absorb an apparent saving.
+
+\section{A weighted bound for two differences}\label{d:sec:two-differences}
+
+We return to the assumption $\mathsf P=\mathsf{NP}$ made in Chapter~\ref{d:ch:projection}. Theorem~\ref{d:thm:protect} supplies one fixed level satisfying \eqref{d:eq:protect}. By pruning we may use it to choose a verified witness, not just a list. For the arithmetic argument we must compare two computations on the same independent inputs. We first prove the numerical obstruction that such a comparison must meet.
+
+\begin{proposition}[Two differences with separate denominators]\label{d:prop:two-differences}
+Let $E\ge1$, $N=2^E$, and let $Z,\widehat Z,F$ be matrices on the same two ordered sets of $N$ addresses. Suppose $Z=I_N+F$. Write
+\[
+ \begin{aligned}
+ Z-\widehat Z&=\sum_{i\in A}C_i+G_1+L_1,\\
+ \widehat Z-F&=\sum_{i\in B}C_i+G_2+L_2,
+ \end{aligned}
+\]
+with disjoint finite index sets. For integers $b_i\ge0$ assume $2^{b_i}C_i$ is integral. For one integer $q\ge4E$ assume $G_1+G_2$ is entrywise divisible by $2^q$ in the integers and $L_1+L_2$ has entrywise absolute value at most $2^{-q}$. Then
+\begin{equation}\label{d:eq:weighted}
+ \sum_{i\in A\cup B}(1+b_i/q)\operatorname{rank} C_i\ \ge\ 2^E.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The same $\widehat Z$ occurs in both differences, so their sum is $I_N$. Put $G=G_1+G_2$ and $L=L_1+L_2$. As in Proposition~\ref{d:prop:replay}, the absolute determinant of $I_N-L$ is strictly between zero and two. Expand this determinant in the rows of $G+\sum_i C_i$. In a nonzero term let $t_i$ rows come from $C_i$. Then $t_i\le\operatorname{rank} C_i$, since a dependent subset of rows makes the whole determinant vanish. The term is an integer multiple of
+\[
+ 2^{qN-\sum_i(q+b_i)t_i}.
+\]
+If \eqref{d:eq:weighted} failed, every such exponent would be a strictly positive integer. The determinant would be an even integer, contradicting the strict bounds on its absolute value.
+\end{proof}
+
+The numerical inequality is unconditional. What can the assumed uniform selector be asked to do on a fixed verifier, and how much of the internal wiring survives projection? Section~\ref{d:ch:inside} examines these questions before we state the required arithmetic transfer.
+
+\section{K15\quad An eight-row batch computed before exact verification}\label{d:sec:K-four}
+
+Relax each recovered triple to odd parity. Row reduction over the binary field gives rank twelve and the following lexicographic list of eight possible assignments. In the last column we apply the original exact-one readout; it was not used to construct the list.
+\begin{equation}\label{d:eq:K-relax}
+\begin{array}{c|c|r}
+ i&x_0\ldots x_{14}&\#111\\ \hline
+000&000001111010110&3\\
+001&001000101011011&3\\
+010&010111111101101&9\\
+011&011110101100000&3\\
+100&100000101001001&0\\
+101&101001111000100&3\\
+110&110110101110010&6\\
+111&111111111111111&15
+\end{array}
+\end{equation}
+Use $w_i=(1,i)^\top$ for this eight-entry diagnostic, including zero. The coefficient proof of \eqref{d:eq:code} applies unchanged: each of the eight entries has 63 nonzero directions, and all 504 coefficients $vw_i^\top$ are distinct. If a nonzero label is required in the original pruning interface, use the four-bit labels 1 through 8 and reject the remaining slots by a format test. The live index in this table is $100$; this is the sorted display, not necessarily the order in which the repair tries the free coordinates. Its visibility is not determined by the count of 504 directions.
+
+For a general board with binary incidence rank $r$, the relaxation has $2^{n-r}$ words. There is always a solution of the parity relaxation, namely all ones. It does not follow that there is an exact cover. On this board even a procedure that enumerates all eight words is fast. Such a procedure is not thereby a uniform polynomial-time selector for all boards. The proof of completeness below uses no such enumeration.
+
+\section{A seam that one setting conceals}\label{d:sec:seam}\label{d:ch:inside}
+
+Turn the same bag over again. Earlier we asked whether one strand could stand for a prefix with many witnesses. Now we have to recover, from the local readings, which positions were sewn together in the first place. Every copy of a variable shared by several constraints must agree in the original coordinates. In the transformed coordinates that seam will be read as a parity equation on the frequency bits.
+
+Start with six binary variables and two applications of the same ternary rule. Compare the two wirings
+\[
+ \begin{array}{c|cc}
+ &\text{first triple}&\text{second triple}\\ \hline
+ A&(x_1,x_2,x_3)&(x_4,x_5,x_6)\\
+ B&(x_1,x_2,x_3)&(x_1,x_5,x_6).
+ \end{array}
+\]
+In $B$ one thread has been stitched back into the first triple. The fourth bit remains an unconstrained variable, so both experiments count assignments on the same six bits.
+
+First accept a triple if it has odd weight. Both systems have sixteen solutions. Even if one independently flips any of the six input occurrences before applying the rule, both counts remain sixteen: the two parity equations are independent for either wiring and for every right-hand side.
+
+Now turn off just the corner $111$. The rule becomes ``exactly one''. System $A$ has $3^2=9$ solutions. In $B$, if $x_1=1$ the four other used bits must vanish; if $x_1=0$ each of the two remaining pairs must have weight one. The free bit doubles both counts, giving $2(1+2^2)=10$. The change of one corner has made a previously invisible identification detectable.
+
+This example asks a more precise question than whether a formula is easy or hard. Which parts of the wiring can an observation recover, and when can two different wirings give identical responses? We will recover the complete partition of the input occurrences for the second rule from coefficients of order two. We will also exhibit a family for which the single-slot record needed for exact reconstruction is small even though the existence problem for the family is NP-complete.
+
+\section{One fixed array of Cauchy controls}\label{d:sec:controls}
+
+Use $V=\mathbb F_2^3$ with the order $000,001,\ldots,111$. For a Boolean relation $R\subseteq V$, let $r$ be its indicator. With the fixed kernel of \eqref{d:eq:kernel} put
+\begin{equation}\label{d:eq:dial}
+ c(R)=H_r(0)=\sum_{v\in V} r(v)\kappa(v).
+\end{equation}
+This is our local control, or dial. Its eight switches are the eight bits $r(v)$. The field, poles and scale are held fixed. Lemma~\ref{d:lem:odd} proves independence of the eight kernel entries before imposing any parity requirement on a filling. Thus \eqref{d:eq:dial} is injective for all 256 relations, including the empty relation. Oddness was needed for a different assertion in Chapter~\ref{d:ch:cauchy}: that all eight translates of a filling give independent values.
+
+Changing the verdict at $v$ adds exactly $\kappa(v)$ to the control. For a reproducible choice, reduce binary polynomials modulo $X^{12}+X^6+X^4+X+1$, use $\zeta=X$ and number the eight elements fixed by the eighth-power map in increasing integer order of their coefficient words. This order is additive under XOR. The eight entries in hexadecimal are
+\[
+ (\mathrm{081},\mathrm{0FE},\mathrm{D1A},\mathrm{914},\mathrm{B0F},\mathrm{407},\mathrm{9F5},\mathrm{28D}).
+\]
+The integer representation uses the constant coefficient as the low bit. In particular the two controls in Section~\ref{d:sec:seam} are $\mathrm{466}$ and $\mathrm{6EB}$, whose XOR is $\mathrm{28D}$. The numerical check in the supplement verifies the field arithmetic. None of the arguments depends on this representation of the field.
+
+\subsection{One kernel, two ways to turn the dial}
+
+Keep the odd filling $f_*$ supported on $001,010,100$ fixed. The eight values $H_{f_*}(v)$ are independent over the binary field. For each relation $R$ there is consequently a linear readout $\lambda_R$ on the twelve-bit field words with
+\[
+ \lambda_R(H_{f_*}(v))=r(v)\quad\text{for every }v\in V.
+\]
+Each prescribed row has exactly $2^{12-8}=16$ extensions to the whole field as a binary linear functional. Thus we may either encode the allowed corners in $c(R)$ or keep the entire kernel response fixed and vary only a readout. They are different objects. In the numerical convention above, writing a linear readout as the parity of a bit mask intersected with its input, the smallest masks for odd parity and exact-one are $\mathrm{1B4}$ and $\mathrm{13B}$, respectively. A fixed odd filling suffices even for an even-sized relation.
+
+The same example tests dependence on coordinates. Use the basis $1,g,g^2$ with $g=\zeta^{585}$, the low bit multiplying 1. Relative to the increasing-order list this reads positions $0,1,3,2,4,5,7,6$. With the logical order of patterns unchanged, the two control words become $\mathrm{B10}$ and $\mathrm{2E5}$ rather than $\mathrm{466}$ and $\mathrm{6EB}$. The words have changed. The two binary relations, and every solution of any wiring using them, have not.
+
+\subsection{Fixing the wiring before the instance}
+
+For each $n\ge1$ use $n$ explicitly declared bit positions and a slot for every ordered triple of positions, repetitions allowed. Each slot has one control; an unused slot accepts all eight patterns. Several constraints on the same ordered triple are merged by intersecting their tables. A setting is feasible if there is a common bit string passing every slot. A malformed control is rejected at the syntax check. We call the resulting language $\mathcal D$. It uses $n^3$ constant-size controls. As a sparse notation we may list only nontrivial slots, provided that the variable list is explicit and repeated constraints are interpreted by conjunction.
+
+\begin{theorem}[A common verifier format]\label{d:thm:format}
+The language $\mathcal D$ is NP-complete. For each fixed polynomial-time Boolean verification relation with polynomially bounded candidate length there is a polynomial-time map into this format that preserves all accepting witnesses by a bijection with polynomial-time forward and inverse maps. The wiring of the dense format depends only on $n$. Its control values carry the instance-specific restrictions.
+\end{theorem}
+\begin{proof}
+Guess the $n$ bits, decode the local words in a fixed table, and check the triples. Conversely, for any forbidden word $v$ on a triple, add a clause of width three which is false precisely when the three inputs read $v$. If a position is repeated and the forbidden pattern is inconsistent on the repeated positions, the clause is a tautology. This translation preserves the assignments on the declared variables. A 3-CNF formula gives the opposite translation by forbidding the falsifying word of each clause and intersecting at each slot. Repeated literals pad short clauses. These two operations prove NP-completeness by \cite{cook,karp}.
+
+For the witness assertion, use the candidate convention of Section~\ref{d:sec:conventions}. If certificates vary in length, require the canonical length field and zero padding, rejecting noncanonical words. Retain all declared candidate bits, including any the verifier does not inspect. Pin a dummy bit if necessary. Now unroll the fixed deterministic verifier on the given input into a polynomial-size Boolean circuit, leaving the candidate bits as variables. A polynomial clock suffices: one can list the successive cell configurations with deterministic local updates and implement these updates by gates of fan-in at most two. Give each gate an output variable. Enforce its full truth relation with its two inputs, using repeated positions for unary constraints. Fix the public input bits and require the output to be one. A specified candidate determines all gate values in circuit order, so it has exactly one consistent completion before the final output test. The test accepts precisely the candidates accepted by the verifier. Restricting the completed assignment to its candidate positions gives the inverse. The dense array, even after cubing the number of variables, has polynomial length.
+\end{proof}
+
+A decision reduction alone need not preserve witnesses. The uniqueness here comes from the gate equivalences, not from orthogonality. The correspondence between control words and local truth tables is exact on labeled slots; it is not a claim that a language has only one circuit, variable order or description.
+
+\subsection{What is preserved topologically}
+
+For a fixed verifier, make the instance encoding reversible by retaining the source input as a self-delimiting header. Equivalently, use a designated, self-delimiting array of pinned input bits, with the size and location specified by the format. Validate the encoding by decoding the input and rerunning the compiler. At the pair level, take all syntactically valid source pairs, not just the accepted ones. Decode the primary candidate positions, check their format, and compare the whole record with its deterministic completion, including the pins, without demanding acceptance at the output. These two images are polynomial-time recognizable and the two inverse maps are polynomial-time on them. Extend inverse algorithms off the images by a default value.
+
+\begin{corollary}[The marked projection is preserved]\label{d:cor:projection-equivalence}
+The reversible encoding induces homeomorphisms from the original observation spaces onto the closures of the encoded images. They commute with forgetting the witness and identify the corresponding accepted blocks. In particular, they preserve relative interior in the corresponding fibres.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{d:lem:stone}, the encoding and decoding maps extend continuously. Their two compositions are the respective identities on dense sets, hence on the indicated closures. Commutation with projection and preservation of the clopen acceptance test follow by the same argument. Restriction to a fibre gives a homeomorphism onto the corresponding fibre of the image.
+
+This also identifies the selector points within the image. A source selector can be run after decoding the input and then completing the chosen record. Conversely a target selector can be run on the compiled input. Decode its output if it is a consistent record and use a default otherwise. The consistency test is clopen after extension, so at any limiting point where the target output lies in the pair image the latter procedure decodes that very point.
+\end{proof}
+
+The qualification about the image matters. This is a statement about each encoded relation with its projection and acceptance predicate. It does not assert a canonical bijection between complexity classes and individual elements of a finite field.
+
+\section{The inside-out identity}\label{d:sec:dual}
+
+We next use rational arithmetic. First decode each local field word to its eight Boolean entries. Only then regard the entries as zero or one in the rationals. There is no identification of binary-field addition with ordinary addition.
+
+Freeze the indexed list of factors before applying independent twists or counting occurrences. Merging repeated triples preserves the untwisted conjunction but need not preserve either experiment. For instance two copies of a test requiring the first bit to be zero can be made inconsistent by opposite first-bit twists. One merged copy cannot.
+
+On a listed system of $m$ ordered triples let $B_e:\mathbb F_2^n\to V$ copy the three variable bits used at slot $e$. Write $Bx=(B_e x)_{e=1}^m$. A twist $b=(b_e)\in V^m$ flips the specified input occurrences independently. For a character label $u\in\mathbb F_2^n$ form the signed response
+\begin{equation}\label{d:eq:open-response}
+ Z(b,u)=\sum_{x\in\mathbb F_2^n}(-1)^{u\cdot x}\prod_{e=1}^m r_e(B_ex+b_e).
+\end{equation}
+The ordinary solution count is $Z(0,0)$. For fixed $b$, the family over all $u$ retains the entire acceptance function of $x$ by Walsh inversion. We call $u$ an open index because we have not yet replaced it by zero. An arbitrary twist changes the test instance; it is not permission to assign two different values to a single witness bit in an untwisted record.
+
+Define the local Walsh coefficients by $\widehat r_e(s)=2^{-3}\sum_{t\in V}r_e(t)(-1)^{s\cdot t}$. The hat on $Z$ denotes the normalized Walsh transform in the twist variables only:
+\[
+ \widehat Z(\sigma,u)=2^{-3m}\sum_{b\in V^m}(-1)^{\sum_e\sigma_e\cdot b_e}Z(b,u).
+\]
+This distinction fixes all powers of two.
+
+\begin{theorem}[Turning the weave inside out]\label{d:thm:inside}
+For every ordered wiring, every assignment of controls and every $\sigma=(\sigma_e)\in V^m$,
+\begin{equation}\label{d:eq:inside}
+ \widehat Z(\sigma,u)=2^n\,\mathbf 1_{\{B^\top\sigma=u\}}\prod_{e=1}^m\widehat r_e(\sigma_e).
+\end{equation}
+In particular,
+\[
+ Z(0,0)=2^n\sum_{\sigma:\ B^\top\sigma=0}\prod_e\widehat r_e(\sigma_e).
+\]
+\end{theorem}
+\begin{proof}
+For fixed $x$, substitute $t_e=B_ex+b_e$ in the transform over $b$. Each slot contributes $\widehat r_e(\sigma_e)(-1)^{\sigma_e\cdot B_ex}$. The remaining sum is
+\[
+ \sum_x(-1)^{(u+B^\top\sigma)\cdot x}.
+\]
+It is $2^n$ if the exponent is identically zero. Otherwise translation in a coordinate with coefficient one pairs opposite signs. Inverting at zero twist gives the second formula.
+\end{proof}
+
+Before the transform, all occurrences of $x_j$ have to agree. After the transform, their frequency bits have to sum to $u_j$ modulo two. In the closed case this sum must be even. The seam is now an explicit equation. This exchange of equality and parity is the binary instance of Fourier duality on factor graphs \cite{forney,mao}. The Cauchy code specifies the local factor; the character transform exposes the incidence condition. Neither operation alone determines the complexity of evaluating the resulting sum.
+
+\subsection{Reading a seam with two frequency bits}
+
+Return to the exact-one rule. Its coefficient at a frequency of weight $j$ is $(3-2j)/8$, never zero. Let $p,q$ be distinct port positions among the $3m$ occurrences and write $\epsilon_p$ for a unit frequency there. With the exact-one rule in every slot,
+\begin{equation}\label{d:eq:seam}
+ \widehat Z(\epsilon_p+\epsilon_q,0)\ne0
+ \quad\Longleftrightarrow\quad p\text{ and }q\text{ use the same variable}.
+\end{equation}
+Indeed, $B^\top\epsilon_p$ is the unit vector of the variable read at $p$. All other factors in \eqref{d:eq:inside} are nonzero. For different slots the ratio of this coefficient to the constant coefficient, when the ports are identified, is $1/9$. For two positions in a single slot it is $-1/3$. The pair tests recover the partition into used variables up to renaming. They do not name an unused variable.
+
+Odd parity has only two nonzero coefficients, at $000$ and $111$. Every test in \eqref{d:eq:seam} is then zero, irrespective of the wiring. In the opening example, the only additional closed frequency admitted by the shared bit, beyond zero, pairs the two occurrences of $x_1$. Its contribution for exact-one is $2^6(1/8)^2=1$. This accounts for the difference between ten solutions and nine without enumerating the solutions.
+
+\subsection{The cost of a stitch in solution counts}
+
+There is a direct numerical explanation for the extra solution in the opening example. It also shows which information survives if the pieces being joined are entire verifiers rather than single triples.
+
+\begin{proposition}[A seam identity]\label{d:prop:seam-identity}
+Suppose two systems have disjoint private variables and each has an ordered boundary of $k$ bits. Let $a_t,b_t$ count the private completions at boundary value $t$. Let $N_{\rm free}$ count solutions with separate boundaries. Join the boundaries with relative translation $d$ and add $k$ unused bits to keep the number of declared variables fixed. Write $N_d$ for the resulting count and $A_s=\sum_t(-1)^{s\cdot t}a_t$, with $B_s$ defined analogously. Then
+\begin{equation}\label{d:eq:stitch}
+ N_d-N_{\rm free}=\sum_{s\ne0}(-1)^{s\cdot d}A_s B_s.
+\end{equation}
+In particular, joining two copies of the same system without a translation gives a sum of squares. The gain vanishes precisely when all boundary values have the same number of completions.
+\end{proposition}
+\begin{proof}
+The separate count is $A_0 B_0$. The joined count is $2^k\sum_t a_t b_{t+d}$. Expanding both factors by Walsh inversion and summing over $t$ kills unequal frequencies, leaving the stated identity. For two copies the surviving terms at $d=0$ are $A_s^2$; all nonconstant coefficients vanish exactly for a constant boundary profile.
+\end{proof}
+
+For one common bit and two identical pieces, \eqref{d:eq:stitch} reduces to
+\[
+ N_0-N_{\rm free}=(a_0-a_1)^2.
+\]
+The odd rule gives the profile $(2,2)$, and exact-one gives $(2,1)$. This explains both $16-16=0$ and $10-9=1$. The unused bits are essential to the normalization: without them the joined count is divided by $2^k$. A translated self-comparison determines the squares of the coefficients, not their signs. To recover a signed coefficient from a cross comparison, one needs a reference with a known nonzero coefficient at that frequency. Nothing here grants a polynomial-time algorithm for computing the boundary counts of an arbitrary system.
+
+\section{How much of the lining is visible?}\label{d:sec:inverse}
+
+We ask what can be reconstructed even if the wiring is not supplied separately. For this question suppose no local table is empty. An empty table can be flagged by inspecting its control, but would make the full product identically zero. Put $c=\widehat Z(0,0)>0$, and let $\iota_e s$ denote the frequency supported only in slot $e$ with local value $s$.
+
+For each slot retain the seven rows with $s\ne0$. Each row, as a function of $u$, is either zero or has one nonzero entry. Keep its signed value and its index, including an index equal to zero. Distinguish a missing entry from an entry at zero. Call this collection, together with $c$, the single-slot record. Define the translation stabilizer
+\[
+ H_e=\{h\in V:r_e(t+h)=r_e(t)\text{ for every }t\in V\}.
+\]
+
+\begin{theorem}[Reconstruction up to invisible shifts]\label{d:thm:single}
+For fixed $n,m$ the single-slot record determines every control and the linear map $B_e$ modulo $H_e$ at every slot. Two systems give the same record if and only if their local tables agree and $\operatorname{im}(B'_e-B_e)\subseteq H_e$ for every $e$. Under these conditions all the responses in \eqref{d:eq:open-response} agree as well.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{d:eq:inside} gives
+\[
+ \frac{\widehat Z(\iota_e s,u)}{c}
+ =\mathbf 1_{\{u=B_e^\top s\}}\frac{\widehat r_e(s)}{\widehat r_e(0)}.
+\]
+Summing over $u$ recovers the normalized coefficient. The zero-frequency ratio is one. Inversion of the eight coefficients gives $r_e/\widehat r_e(0)$, whose positive support recovers the Boolean table and thus its Cauchy word.
+
+The recorded indices give $B_e^\top s$ on the Fourier support. A translation by $h$ multiplies the coefficient at $s$ by $(-1)^{s\cdot h}$. The annihilator of the span of the support is therefore exactly $H_e$. Agreement of the indices is equivalent to the stated inclusion. Conversely the inclusion preserves every factor in \eqref{d:eq:open-response} for every $x,b$, proving sufficiency.
+\end{proof}
+
+If the table has odd cardinality, every unnormalized coefficient is an odd integer, so $H_e=0$. Thus all ordered connections of an exact-one slot can be recovered, even when a variable occurs twice in the same slot. For odd parity, $H_e$ is the even-weight plane. The only visible combination of the three input positions is their XOR. This difference is a property of the chosen local constraint, not a theorem that all invertible local tables yield hard problems.
+
+The record has at most $1+7m$ entries. For copy wiring the indices have weight at most three, so they can be written as lists of positions. The normalized ratios have bounded numerator and denominator. The common coefficient $c=2^{n-3m}\prod_e |R_e|$ has a short exact representation. Hence the record can be computed from the given factorization in polynomial time without expanding $Z$. This is not a procedure for extracting a full Walsh transform from a few point queries to an unknown function. The reconstruction gives no polynomial-time algorithm for the many-slot contraction. In fact, counting from such a record is already as hard as counting satisfying inputs to a Boolean circuit under polynomial-time reductions. Use the deterministic circuit encoding of Theorem~\ref{d:thm:format}, keeping each gate and the final output pin as separate, nonempty local factors. Compute its single-slot record. The untwisted count is exactly the number of accepting inputs by unique completion. This is a reduction, not an unconditional time lower bound.
+
+A converse caution is useful. For one majority slot, $r(t+111)=1-r(t)$. Pairing $x$ with $x+\mathbf 1$ gives $Z(b,0)=2^{n-1}$ for every twist and every copy wiring. The complemented table gives exactly the same closed data. Even the distinction between three separate variables and three copies of one variable has disappeared. One must specify which indices remain open when claiming that the representation is reversible.
+
+\section{Changing the local rule, changing the wiring}\label{d:sec:examples}
+
+We compare problem families rather than attach a complexity class to a finite instance. In the first experiment a single relation is used throughout, with arbitrary ordered variable triples, repetitions allowed, no constants and no literal negations. The table below gives unnormalized Walsh coefficients, in the order of Section~\ref{d:sec:controls}, for two of the settings.
+\[
+ \begin{array}{c|rrrrrrrr}
+ &000&001&010&011&100&101&110&111\\ \hline
+ \mathrm{466}&4&0&0&0&0&0&0&-4\\
+ \mathrm{6EB}&3&1&1&-1&1&-1&-1&-3
+ \end{array}
+\]
+With only positive odd-parity tests the all-one assignment works. Allowing either parity on each triple gives a system of binary linear equations, solvable by Gaussian elimination. Exact-one is in the NP-complete branch of Schaefer's dichotomy \cite{schaefer}. Removing one accepted input has changed every Walsh coefficient. The statement is about the two languages of instances, not about the work needed to inspect one slot.
+
+\begin{theorem}[The two triangles of the Boolean cube]\label{d:thm:triangles}
+In the one-relation model above, the NP-complete branch of Schaefer's dichotomy consists of exactly the fifteen tables that exclude both $000$ and $111$ and contain the entire weight-one layer or the entire weight-two layer. The other 241 tables admit polynomial-time algorithms.
+\end{theorem}
+\begin{proof}
+There are 192 tables containing at least one constant word, giving a constant satisfying assignment. Of the remaining 64, consider a table containing neither full layer. If a coordinatewise majority of three allowed words were absent, each of the three words would differ from that majority in a nonempty set of positions. The three disagreement sets are pairwise disjoint. They must be the three singletons. Thus all three neighbors of the missing word would be present. A nonconstant word has a forbidden constant neighbor. A constant word would require a full layer. Both are impossible.
+
+Such a table is therefore majority closed. It is the conjunction of its three binary projections: given a word passing the projections, choose an allowed tuple realizing each pair. Their majority is the proposed word. Each forbidden pair is a clause of length at most two, giving a 2-SAT algorithm \cite{apt}. There are $(2^3-1)^2=49$ tables of this kind.
+
+For either complete layer, the meet and join of its three words are the two excluded constants, as are their majority and their ternary XOR, in one order or the other. Closure under the two binary operations would imply closure under their threefold iterations. Thus neither constant assignment works and none of the four closure conditions in Schaefer's theorem holds. There are $8+8-1=15$ such tables. This proves the classification.
+\end{proof}
+
+Allowing a mixture of relations is different. The positive ternary OR table alone has the all-one solution. Permitting negated input literals as part of the instance yields ordinary 3-SAT. The table seen in isolation cannot specify which input operations are permitted.
+
+\subsection{Fix the exact-one control throughout}
+
+Now require distinct variables within every triple. If each variable occurs exactly twice, put a vertex at each indexed constraint and an edge for each variable joining its two occurrences. The result is a loopless cubic multigraph. The true variables are precisely a perfect matching, and conversely. General graph matching is polynomial-time solvable \cite{edmonds}.
+
+With precisely three occurrences per variable, the same problem is NP-complete. Here is a reduction that also explains why merely counting the distinct local controls is inadequate. Start from unrestricted positive exact-one satisfiability. Triplicate each constraint. For a variable with $k\ge1$ original occurrences, replace its $3k$ occurrences by distinct copies numbered cyclically from zero. Use two partitions into triples, starting respectively at $3j$ and $3j+1$ for $0\le j<k$. For each triple of copies $p,q,r$ use two fresh variables $a,b$ and impose
+\[
+ \operatorname{One}(p,a,b),\qquad \operatorname{One}(q,a,b),\qquad \operatorname{One}(r,a,b).
+\]
+The three copies must agree, and either common value extends. The two partitions overlap around the cycle, so all copies agree. Even for $k=1$ use separate auxiliaries in the two partitions. Every copy occurs once in the replicated original formula and once in each partition. Every auxiliary occurs three times. All triples have distinct variables. The construction is linear in the number of occurrences and solutions project back to the original constraints. It need not preserve the number of solutions. Membership in NP follows by inspection.
+
+For a concrete check, write $abc$ for one exact-one constraint on variables $a,b,c$. Compare the following three lists on six variables:
+\[
+ \begin{array}{c|llllll}
+  A&abc&ade&bdf&cef&&\\
+  B&abc&abd&ace&bdf&cef&def\\
+  C&abc&ade&aef&bce&bdf&cdf
+ \end{array}
+\]
+Lists $A$ and $B$ have exactly the same solutions in alphabetical order: $001100,010010,100001$. List $C$ has none. In $B$ and $C$ all variables occur exactly three times, and all six constraints carry the same control. The incidence data distinguish the two. Conversely even the entire set of solutions at zero twist cannot distinguish $A$ from $B$.
+
+Thus the same local Cauchy word occurs in a matching problem and in an NP-complete exact-cover problem. The wiring, which became the transpose condition in \eqref{d:eq:inside}, is part of the setting. Throughout, NP-completeness is a reduction statement; it is not used as a synonym for being outside $\mathsf P$.
+
+\subsection{Which side of the projection?}
+
+The distinction is visible even when neither the rule nor the wiring changes. A NAND gate has allowed triples $001,011,101,110$ in input-input-output order. Its bit mask is $\mathrm{6A}$ and its Cauchy word in our convention is $\mathrm{418}$. Use three such slots for
+\[
+ d=\neg(ab),\qquad e=\neg(bc),\qquad f=\neg(de),
+\]
+and require $f=1$. On a public input $(a,b,c)$ the three internal bits are determined. When those same input bits are instead witness variables, the accepted inputs are $011,110,111$, since $f=b(a\lor c)$. For general acyclic NAND circuits, fixing all inputs gives ordinary circuit evaluation. Asking whether some input gives output one gives CircuitSAT. The change is the position of the existential quantifier, not a change of kernel.
+
+A second comparison uses a common witness rather than a change of projection. At a single triple,
+\[
+ \operatorname{One}(x,y,z)=\operatorname{Odd}(x,y,z)\land\neg(x\land y).
+\]
+The binary exclusion removes exactly the additional odd word $111$. A conjunction of the first kind of test alone is a linear system; a conjunction of the exclusions alone is a 2-CNF formula. Their combination on the same wires expresses every positive exact-one instance. If the two systems are allowed to select their witnesses independently, this argument fails. This is the strict distinction of \eqref{d:eq:order} in a finite constraint language.
+
+\subsection{Returning to the address characters}
+
+There are two uses of orthogonality here. The transform in \eqref{d:eq:inside} acts on occurrences of witness variables. The characters of \eqref{d:eq:code} instead distinguish candidate indices. To connect them, let $W$ be a batch's set of accepted primary assignments. For each $x\in W$ fix the index $i(x)$ of its prefix and any admissible direction $v(x)$, independently of the address $M$. The formal response
+\[
+ A(M)=\sum_{x\in W}\chi_{i(x),v(x)}(M)
+\]
+satisfies, for every index $j$,
+\[
+ \sum_{v\ne0}\mathbb E_M\big[A(M)\chi_{j,v}(M)\big]
+ =|\{x\in W:i(x)=j\}|.
+\]
+This follows by orthonormality, even if different solutions choose different directions. The counts on the right can also be expressed by pinning the prefix in the local system and using its untwisted count. The two descriptions therefore preserve the same multiplicities. Computing $A$ is not part of the polynomial-time construction of the address code. In particular the right side is not a free test of which prefixes are live.
+
+\section{One switch and a whole verification problem}\label{d:sec:switch}
+
+A particularly direct use of the freedom to hardwire relations is to reserve one output slot of a verifier circuit. The following experiments allow pinned bits, repeated inputs and several gate relations, unlike the preceding one-relation classification. Take any Boolean circuit $F$ on $n$ bits and use full gate equivalences. Use a fresh bit pinned to one and a fresh output variable, so the reserved slot cannot coincide with a gate constraint. In the reserved slot feed $(1,Y,Y)$, where $Y$ is the circuit output specified below. On these inputs the odd rule always passes. Exact-one passes precisely when $Y=0$. The two settings differ only in the coefficient of the corner $111$ in \eqref{d:eq:dial}.
+
+\begin{proposition}[Decision and the newly admitted witnesses]\label{d:prop:switch}
+For the same circuit wiring at each input $F$, the following two experiments are possible. First, one change of the reserved control takes an always feasible family to a family with existence predicate $\mathrm{CircuitSAT}$. Second, both settings can have a common polynomial-time witness selector even though the set of witnesses gained by the change projects bijectively onto the satisfying assignments of $F$.
+\end{proposition}
+\begin{proof}
+In the first experiment put $Y=1-F(x)$. With the odd control every $x$ extends; with exact-one only satisfying inputs extend. The unrolled circuit is deterministic. Every allowed input has one completion.
+
+In the second experiment add a freely chosen bit $c$ and put $Y=c\land F(x)$. Change exact-one to odd. Both settings admit $c=0,x=0^n$, completed by ordinary circuit evaluation. But a record is newly accepted exactly when $c=1$ and $F(x)=1$. Projection onto $x$ is bijective on those new records.
+\end{proof}
+
+In particular, if $N_{\mathrm{odd}}$ and $N_{\mathrm{one}}$ are the two counts in the second experiment, then
+\begin{equation}\label{d:eq:countchange}
+ N_{\mathrm{odd}}-N_{\mathrm{one}}=\#\{x:F(x)=1\}.
+\end{equation}
+The difference is a counting problem of the kind studied in \cite{valiant}; the equality follows directly from the bijection. Selecting a newly admitted witness whenever one exists would decide SAT by verification. Two arbitrary selections need not exhibit any newly admitted witness. In fact the very same easy witness works twice. This is the distinction between having a hard relation in the difference and forcing a selector to realize that difference.
+
+\section{The quantifier on the controls}\label{d:sec:quantifier-controls}
+
+We can now state precisely the freedom of the construction. The verifier for $\mathcal D$ and its time bound are fixed. Its public settings may vary with the counterexample being sought. Let $W(d)$ be the satisfying assignments of a syntactically valid setting $d$, and let $f$ range over total polynomial-time candidate generators on that format. Then
+\begin{equation}\label{d:eq:hardwire}
+ \mathsf P\ne\mathsf{NP}\quad\Longleftrightarrow\quad
+ \forall f\ \exists d:\ W(d)\ne\varnothing\ \land\ f(d)\notin W(d).
+\end{equation}
+Indeed a solver for this one format decides 3-SAT by Theorem~\ref{d:thm:format}, and under equality a solver exists by prefix search. Theorem~\ref{d:thm:finite} allows each finite list of generators to be defeated together if the right-hand side holds. The setting may depend on that list, with no polynomial bound on its size supplied by the theorem. No single finite solvable setting can defeat every program: its answer can be hardwired too.
+
+In particular, one may fix an entire polynomially specified family of settings in advance and try to defeat every selector on some member of that family. The family and the verifier must be distinguished from a single numerical setting. And testing a condition on an old witness is different from making that condition part of a new input, for which the same program is allowed to return a new witness.
+
+\subsection{What can be read from a uniform response}
+
+There is a further dial, distinct from the eight local switches. For a public setting together with a partial assignment, enumerate the clocked candidate generators as in \eqref{d:eq:successmass} and let $m(P)=\sum_{j\ge1}2^{-j}s_j(P)$, where $s_j(P)$ indicates actual verified success on the restricted problem $P$. At a complete assignment every generator is uniformly wrapped to return that assignment, which is checked directly. Thus a true leaf has mass one. A fixed generator can still solve all feasible restrictions if $\mathsf P=\mathsf{NP}$. For $0<t<1$ put
+\[
+ K_t(P)=\frac{m(P)}{t+m(P)},\qquad
+ B(t)=\sup_{P\to C} K_t(C)(1-K_t(P)),
+\]
+where $C$ fixes the next bit and both endpoints retain the same original setting. This is a real Cauchy response to the program mass, not a finite-field encoding of a truth table.
+
+\begin{proposition}[A uniform scale]\label{d:prop:scale}
+We have $\mathsf P=\mathsf{NP}$ if and only if $B(t)\le1/4$ for some fixed $0<t<1$. Equivalently $B(t)\to0$ as $t\downarrow0$.
+\end{proposition}
+\begin{proof}
+Under equality one fixed selector succeeds on all solvable restrictions, giving a common mass lower bound $\eta>0$. An unsolvable child contributes zero. Otherwise its parent is solvable and the product is at most $t/(t+\eta)$. Conversely, if a solvable restriction has mass below $t$, follow a satisfying assignment to a leaf. At the first crossing from below $t$ to at least $t$ the product is strictly greater than $1/4$. This uses no monotonicity of the masses. With no such crossing every solvable restriction has mass at least $t$. Corollary~\ref{d:cor:mass} gives a solver, hence equality.
+\end{proof}
+
+No evaluation of an infinite real number is needed to state a finite test. Truncate the mass to its first $J\ge1$ terms and set $t=2^{-J-1}$. The truncated response is zero or at least $2/3$. The edge product is at least $2/3$ exactly when all $J$ programs fail on the parent and some member succeeds on the child; otherwise it is less than $1/3$. A successful child gives a witness for the parent. Under separation, take a common failing solvable root for the first $J$ programs and follow any true extension to the first node they solve. Conversely a uniform solver at index $j$ prevents such an edge for every $J\ge j$. Checking one proposed edge for fixed $J$ is a finite experiment. Proving that such an edge exists for every $J$ requires a family of inputs, not a change of numerical scale on a fixed solvable input.
+
+\section{From a public setting to a private test}\label{d:sec:leaving-dials}
+
+Turning a bag inside out exposes the seams without untying them. The decoded local relations, shared-variable equations and public settings are now explicit. Outside the 256 local codes, other field words are invalid for this particular syntax; they do not define a boundary of NP. An efficiently invertible recoding of the truth tables gives the same decision problem up to polynomial-time translations.
+
+Under the equality assumption a single solver may adapt its answer to every public setting. Equation~\eqref{d:eq:countchange} shows why answers to two different settings need not reveal the difference that the proof wants to measure. We therefore reverse the order: fix the public setting, take an actual accepted answer, and then choose an orthogonal test of it. Chapter~\ref{d:ch:reverse} formalizes this reversal. The problem of transferring its conclusions to the arithmetic comparison of \eqref{d:eq:weighted} is taken up in Chapter~\ref{d:ch:assembly}.
+
+\section{K15 supplies the reduction, not just its illustration}\label{d:sec:K-hard}
+
+We strengthen the occurrence reduction above in two respects. We keep the hypergraph linear and connected, and no extra choice of internal witness is introduced. In particular the small board of Chapter~\ref{d:ch:projection} is itself a component used at arbitrarily large sizes.
+
+\begin{theorem}[A fixed Cauchy control on a growing incidence graph]\label{d:thm:K-hard}
+Cauchy exact cover of Definition~\ref{d:def:K-packet} is NP-complete. From a 3-CNF with explicitly declared variables the two witness sets are in polynomial-time computable bijection. This also holds for the explicit hypergraph formulation with the single local control $\mathrm{6EB}$.
+\end{theorem}
+\begin{proof}
+A proposed word is checked using either \eqref{d:eq:K-packet} or the fixed field readout on each triple. The syntax is checkable by the modular reconstruction of Chapter~\ref{d:ch:projection}. For hardness we reduce 3-SAT \cite{cook,karp}. Write $E(a,b,c)$ for $a+b+c=1$ in the integers with Boolean variables. Repetitions will be allowed only in an intermediate list.
+
+\textbf{Boolean clauses.} Start with $E(F_0,F_0,T_0)$, forcing false and true. For every original variable, including unused ones, introduce a positive pair $X,\bar X$ with $E(X,\bar X,F_0)$. Read each literal as one member of its pair. Pad each short nonempty clause by repeating its last literal. For $(a,b,c)$ introduce five fresh variables and write
+\begin{equation}\label{d:eq:K-clause}
+ E(a,s,t),\quad E(s,\bar b,z),\quad E(t,\bar c,u),\quad E(t,b,w).
+\end{equation}
+Here $s\le b$, $t\le c$ and $t\le1-b$. If $a=1$ both selectors are zero. Otherwise $s+t=1$, so $s=b$ and $t=1-b$, which requires $c=1$ when $t=1$. Every satisfying clause has the unique completion $s=(1-a)b$, $t=(1-a)(1-b)c$, $z=b-s$, $u=c-t$, $w=1-b-t$. An empty clause contributes $E(F_0,F_0,F_0)$. This also covers repeated and complementary literals. The resulting incidence graph is connected through $F_0$ and the variable pairs.
+
+\textbf{Cutting the running instance.} In \eqref{d:eq:K-rows} remove vertices 2 and 3. In their former positions put three distinct external terminals $p_0,p_1,p_2$ in rows 1, 2, 8 respectively. Put one common new internal vertex $z$ in rows 5, 6, 7. The remaining thirteen vertices keep their original names. All fourteen internal degrees are three; every terminal occurs once. Rows $0,3,4,9,10,11,12,13,14$ already connect the thirteen old vertices. The pairs left in rows $5,6,7$ are disjoint, so no two new rows meet twice.
+
+Summing the fifteen equations gives $15=3\sum_{\rm internal} x_i+p_0+p_1+p_2$. Thus all three terminals have the same value $p$. Adding rows 6 and 7 and subtracting rows 9 and 13 gives $2z=x_{10}+x_{12}$. On bits this means $z=x_{10}=x_{12}$. Row 5 forces all three to zero and $x_{11}=1$. Rows 4 and 14 then give $x_1=x_5=x_9=0$. Rows $2,0,6,9,3,7,10$ in turn determine the remaining bits. The only internal true sets are
+\begin{equation}\label{d:eq:K-copy}
+ \begin{array}{c|l}
+ (p_0,p_1,p_2)&\text{internal true vertices}\\ \hline
+ 000&0,6,8,11,14\\
+ 111&4,7,11,13
+ \end{array}
+\end{equation}
+Both assignments pass all fifteen tests. The first is the restriction of $x^*$ itself. Thus the cut is an equality device with unique extension, including the value of $z$.
+
+\textbf{Restoring the degree.} Triplicate each of the $h$ intermediate rows. Give every occurrence a fresh copy. A variable with $k$ original occurrences now has $3k$ copies. In cyclic order, form two partitions of its copies into consecutive triples, starting at $3j$ and $3j+1$ respectively for $0\le j<k$. Attach an independent cut device to each triple, identifying just the three terminals. Each partition forces equality within its blocks and the overlap connects every copy. Even for $k=1$ the two devices have separate interiors. Each occurrence has one main incidence and one incidence in each partition. No device row contains two terminals. Distinct devices can therefore share at most one vertex per pair of rows; the main rows themselves are disjoint. This also proves linearity when a source clause repeats a variable. Connectivity follows from the connected devices and the connected intermediate system.
+
+The graph has $9h$ copies, $6h$ devices, $9h+14(6h)=93h$ vertices and $3h+15(6h)=93h$ rows. The clause and copy completions are forced. Conversely read one copy per original positive variable. All auxiliary fields are recovered uniquely by lifting the result. Finally apply \eqref{d:eq:K-packet}. The ordered weights do not change a single witness bit. The graph and the resulting binary packet have polynomial length.
+\end{proof}
+
+\subsection{Returning to K15}
+
+Apply the construction to the 60 clauses of \eqref{d:eq:K-cnf} on fifteen declared variables, not to a hint about the answer. The intermediate system has 332 variables and $h=256$ rows. Its 2,304 occurrences after replication use 1,536 copies of the K15 device. The resulting connected linear cubic board has 23,808 vertices and 23,808 rows. Lifting $x^*$ gives weight 7,936, as every exact cover must; reading back gives $x^*$ bit for bit. The computation checks all 32,768 source words, all 131,072 states of a cut and all 71,424 final incidences for the displayed lift. The assertion about every possible final answer comes from the proof, not an enumeration of the final cube.
+
+There is also a direct calculation of uniqueness on the small board. Let $A$ be the integer incidence matrix. The homogeneous coordinates $x_3,x_5$ determine an affine solution of $Ax=\mathbf 1$ over the rationals: the minor deleting rows 0,1 and columns 3,5 has determinant 2. Elimination gives $x_0=1-2x_3$ and $x_8=1-2x_5$. A Boolean solution therefore has $x_3=x_5=0$ and is $x^*$. This special two-coordinate calculation is not part of the reduction for arbitrary inputs.
+
+\subsection{The incidence seam on the same graph}
+
+Of the 990 pairs of port occurrences, 45 share a vertex. Formula~\eqref{d:eq:seam} gives a normalized two-port signal of $1/9$ at each of these 45 pairs and zero at the other 945 under exact-one. Under the parity setting all 990 vanish. At zero external frequency the exact-one transform has $2^{30}$ nonzero closed terms. Their signed sum is one. The parity transform has eight nonzero terms, all positive. The shared wires, and not the cost of one local test, determine which terms can occur. Even this spectral calculation is not a separating property of all small circuits.
+
+\subsection{The easy lift and the three indispensable physical switches}
+
+All the calculations in this subsection belong to the forward construction. They prepare a measuring device for the fixed program of Chapter~\ref{d:ch:projection}; they do not refute that program.
+
+There is a useful comparison on precisely the 23,808-row wiring. In \eqref{d:eq:K-clause} relax just $E(t,\bar c,u)$ to odd parity, in all three replicas. The other three equations force $s=(1-a)b$ and $t=(1-a)(1-b)$. The relaxed equation sets $u=t\oplus c$. There is now one completion of every input word, not merely of every solution. The relaxed row reads $111$ precisely when $a=b=c=0$. Its original control differs by $\mathrm{28D}$. Closing all these corners removes exactly the unsatisfying words. The K15 control $x^-$ falsifies clauses 1, 14 and 18, hence produces nine such physical defects. Its weight after this relaxed lift is 7,942 rather than 7,936.
+
+Relaxing all rows instead gives a quite different count. For the same board binary elimination gives nullity $3148=76+2\cdot1536$. Indeed, in the cut of \eqref{d:eq:K-copy} the homogeneous binary equations allow only $000$ and $111$ at the terminals, with four interiors each. This can be checked by eliminating the fourteen internal columns, or by checking all $2^{17}$ words. Thus the projected parity solutions are exactly those of the intermediate parity system, with two fresh independent bits per cut. The intermediate rank calculation leaves 76 bits. The $2^{3148}$ trials of a naive exhaustive procedure are not a running-time lower bound. Most of these choices live entirely inside the copies and can be discarded when the exact constraints are reinstated.
+
+\begin{theorem}[A common public score with exactly two values on the lift]\label{d:thm:K-three}
+For any 3-CNF $F$ with declared variables there is an ordered connected linear cubic board, compiled in polynomial time, with three designated rows $J$ and the following properties. Relax only these three rows to odd parity. Every assignment $w$ has one completed record $L_F(w)$ and every relaxed solution arises this way. With one fixed list of cleared Cauchy weights $a'_j$ and canonical target $B$, put
+\begin{equation}\label{d:eq:K-two-values}
+ \begin{aligned}
+ S_F(w)&=\sum_j a'_j L_F(w)_j=B+\Delta(1-F(w)),\\
+ \Delta&=2\sum_{i\in J} D'/p_i>0.
+ \end{aligned}
+\end{equation}
+Here $D'$ is the product for the expanded board. The entire Boolean fibres of the scores $B$ and $B+\Delta$ are the respective lifts of satisfying and falsifying words. Three is the minimum number of changed rows for a nontrivial relaxation of this kind on a cubic board whose order is divisible by three.
+\end{theorem}
+\begin{proof}
+Compute $F$ by a deterministic circuit of NOR gates, keeping both polarities of a wire. The anchor and literal pairs are as before. For gate inputs $a,b$, introduce five fresh bits $s,z,w',t,d$ with
+\[
+ E(a,s,t),\quad E(s,\bar b,z),\quad E(t,b,w'),\quad E(t,d,F_0).
+\]
+They force $s=(1-a)b$, $z=ab$, $w'=a(1-b)$, $t=\neg(a\vee b)$ and $d=1-t$. Let $Y=1-F(w)$. Add $E(T_0,Y,Y)$ as the final intermediate row, and apply the triplication and cut construction of Theorem~\ref{d:thm:K-hard}. Only the three main copies of that last row are relaxed. Their three positions are distinct copies; the repeated logical wire is still constrained by the intact cuts. Under odd parity both $100$ and $111$ pass. Under exact-one only $100$ does. All nonterminal rows have count one. The excess at each terminal is $2Y$, proving \eqref{d:eq:K-two-values}. Conversely reduce an arbitrary record of either score modulo every pole as in \eqref{d:eq:K-syndrome}. Row counts lie in $\{0,1,2,3\}$, so all nonterminal counts are one and the terminals have exactly the specified counts. The unique completion rules then apply. The upper score is a diagnostic value, not a second canonical target accepted by the original packet verifier.
+
+If the board has $3m$ rows and a relaxed solution has $k$ occurrences of $111$, counting marked incidences gives $3|x|=3m+2k$. A nonzero $k$ is a multiple of three. In particular one or two changed physical rows cannot add a single record in this model. The construction attains three whenever there is a falsifying input. This claim is specific to switching these two local relations, not to arbitrary changes of instances.
+\end{proof}
+
+For $F_{15}$ take two NOR gates per padded clause and 59 further gates for the conjunction. The 179 gates use $1+15+4\cdot179+1=733$ intermediate rows. This is a second expansion of the same source. It has 68,169 vertices, and $J=\{2196,2197,2198\}$ with primes $19421,19423,19427$. Exactly one of the 32,768 lifted inputs reaches $B$; 32,767 reach $B+\Delta$. The verifier can compute either score given a word. What it cannot infer from the construction alone is which word a prescribed solver will actually return.
+
+\section{Turning the weave over to the solution space}\label{hist:reverse-weave}
+
+For the second expansion of \(F_{15}\) we now know the two score fibres. One argument has yet to be supplied. When we give the same public instance to a solver, in which fibre does its actual return lie? So far we have started with \(w\), written down \(L_F(w)\) row by row and proved its score. If we keep choosing \(w\) ourselves, we have yet to change the question.
+
+\subsection{Why take two copies of one candidate?}
+
+Consider what the arithmetic contraction has achieved. On the cube, three wires sharing a summation index and a permutation table eliminate the unknown names and retain the external addition relation. If the three wires each choose an invertible linear labelling \(T_j(t)=M_jt\), the same contraction gives only
+\[
+ \frac18\sum_{t\in\mathbb F_2^3}
+ (-1)^{t^{\mathsf T}(M_1^{\mathsf T}x+M_2^{\mathsf T}y+M_3^{\mathsf T}z)}
+ =[M_1^{\mathsf T}x+M_2^{\mathsf T}y+M_3^{\mathsf T}z=0].
+\]
+Set \(z=0\). The correspondence is still bijective, but it is \(y=(M_2^{\mathsf T})^{-1}M_1^{\mathsf T}x\). The rank is unchanged even though equality of the external names may have been lost.
+
+The distinction admits an exact calculation after projection too. On a completed board let \(f_1,\ldots,f_m\) be orthonormal sign columns on an address set \(\Omega\) with the uniform inner product. Fix the board's actual report \(C\) and let \(P\) average within each report class. Write \(Ue_i=f_i\) and put
+\[
+       K=U^*PU,\qquad V_i=K_{ii}=\|Pf_i\|^2,\qquad E=\{i:V_i=1\}.
+\]
+The set \(E\) lists the columns recoverable in full. The kernel of the one-copy residual \((I-P)U\) can nevertheless contain an extra direction. Take two independent uniform signs and report only their sum. Then \(Pf_1=Pf_2=(f_1+f_2)/2\). Both \(V_i\) equal \(1/2\). Neither column is readable, yet their residuals add to zero.
+
+Read the same label at two independent addresses. Set \(Je_i=f_i\otimes f_i\). Only after copying do we remove the part readable from the two reports together, defining
+\[
+                         B=(I-P\otimes P)J .
+\]
+\begin{proposition}[Kernel for a copied label]\label{hist:copy-kernel}
+For the fixed report,
+\[
+ \ker B=\operatorname{span}\{e_i:i\in E\},\qquad
+                     \operatorname{rank}B=m-|E|.
+\]
+\end{proposition}
+\begin{proof}
+Write \(\circ\) for entrywise product. Orthonormality gives \(J^*J=I\) and \(0\preceq K\preceq I\). Consequently
+\[
+ B^*B=I-K\circ K
+       =\operatorname{diag}(1-V_i)+(I-K)\circ K
+       \succeq\operatorname{diag}(1-V_i).
+\]
+For the last inequality, write each positive semidefinite matrix as a Gram matrix. Their entrywise product is the Gram matrix of the tensor products of correspondingly indexed vectors. A kernel vector therefore vanishes off \(E\). Conversely, for \(i\in E\) the orthogonal projection preserves the norm of \(f_i\). Hence \(Pf_i=f_i\) and \(Be_i=0\).
+\end{proof}
+
+If instead we subtract separately and form \(((I-P)f_i)^{\otimes2}\), the two columns in our example become identical. What matters is the relation induced at two places by a single submission. Here \(P\otimes P\) comes from two already specified reports. A fresh joint test on address pairs may recover more, changing the projection. We cannot prescribe after the fact which part a different program has to subtract.
+
+\subsection{From a table of colourings to a program that reads the graph}
+
+To locate the weave we test the same local constraints in reverse. Represent the colour of a vertex \(v\) by a three-bit word \(x_v\) with exactly one set bit. For each pair introduce
+\[
+                    d_{uv}=\mathtt{111}\oplus x_u\oplus x_v .
+\]
+Equal colours give \(d_{uv}=\mathtt{111}\). Different colours give the word of the remaining colour. Odd parity accepts both cases. Replacing it by the exactly-one test excludes just \(\mathtt{111}\). Making this change on the edges of the graph enforces proper colouring. Add a reference vertex fixed to the third colour and join it to every original vertex. The remaining task is precisely two-colouring. Every auxiliary word is determined by the original colouring.
+
+For \(n\ge2\) labelled vertices first index the rows by predetermined two-colourings and the columns by all simple graphs. Entries indicate success on all edges. Exchanging both colours globally leaves a row unchanged, giving at most \(2^{n-1}\) row types. Each nontrivial bipartition \(Q\) gives a complete bipartite graph \(K_Q\) on which only the row type of \(Q\) succeeds. Omitting the constant colouring thus gives an identity submatrix of order \(2^{n-1}-1\). Adding the empty graph and the constant row gives a full-rank triangular submatrix. Covering all bipartite graphs requires at least \(2^{n-1}-1\) predetermined colourings, and all nontrivial bipartitions suffice.
+
+Now index the rows by the parameter \(p\in\{0,1\}^n\) of a program. After reading the graph, take a breadth-first spanning forest in vertex order. For \(c\) components assign the first \(n-c\) bits to forest edges and the rest to the roots. Starting with the root colours, propagate by
+\[
+              x_{\rm child}=1\oplus x_{\rm parent}\oplus p_{\rm edge}
+\]
+where colours are now represented by single bits. Reading the root colours and checking equality across forest edges recovers every parameter bit. Thus on each graph we have only permuted the colourings bijectively. For a bipartite graph the tree edges force the first \(n-c\) bits to vanish, and this suffices. A proper colouring on each tree is unique up to a global exchange, so arbitrary root colours also satisfy the nontree edges. The same all-zero parameter now succeeds in every bipartite column.
+
+After reordering, the nonzero columns depend only on \(c\), so the rank is at most \(n\). Take one forest for each \(c=1,\ldots,n\). The numbers of successful rows are \(2,4,\ldots,2^n\). Even under arbitrary permutations within the columns, the next support is larger than the sum of all earlier support sizes. Choosing a fresh successful row at each step gives a triangular submatrix of order \(n\). The attained rank \(n\) is therefore minimal among columnwise bijective reorderings.
+
+For four vertices a further comparison is instructive. Keep all predetermined colourings and add only the zero-parameter program. If its row were a rational linear combination of the original rows, the seven complete bipartite graphs would force the aggregate coefficient of every nonconstant row type to equal one. A graph with just one edge admits four bipartitions, while the constant row vanishes. The combination gives four there and the new program gives one. On the same sixty-four graphs the three arrangements yield
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Row interpretation & Rational rank & Minimum rows covering bipartite graphs\\
+\midrule
+Fixed colourings & \(8\) & \(7\)\\
+One program added & \(9\) & \(1\)\\
+Forest reordering & \(4\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding one row raises the rank while the cover drops from seven rows to one. The verification relation is unchanged. The difference arises because the solver reads the question before submitting its answer.
+
+\subsection{Fixing the solver or specifying the test first}
+
+More generally fix a total program \(U\) with a polynomial clock. On public input \(F\) and program parameter \(p\), let
+\[
+       A[p,F]=[R(F,U(F,p))],\qquad
+       \widehat A(s,F)=2^{-b}\sum_{p\in\mathbb F_2^b}(-1)^{s\cdot p} A[p,F].
+\]
+In this orthogonal expansion the address has moved from a candidate prefix to the parameters of a program submitting an answer. Even a very sparse column of \(A\) may have a one at a position the program can always reach. On a connected bipartite graph the fraction is only \(2^{1-n}\), yet the zero parameter of the forest program always succeeds. Small \(\widehat A(0,F)\) alone cannot give the failure we seek.
+
+We call this change of direction reverse weaving. In the forward direction we start from a record in solution space and translate it into a public problem with relations that can be checked individually. In the reverse direction we first fix a program \(\Pi\), then ask whether there is an input \(F\) with a legal record \(w\) on that very input such that
+\[
+                        R(F,w)\land\neg R(F,\Pi(F)).
+\]
+Here \(w\) certifies solvability. The orthogonal test must follow \(\Pi(F)\). Both words use solution coordinates, but the former cannot stand in for the latter under the test. This is what brings the reverse weave back to solution space.
+
+Suppose we choose an address \(a\) in order to read \(T(a,\Pi(F))\) on that submission. If we write \(a\) and the extra requirement back into the problem, the new return may be \(\Pi'(F,a)\). More strongly, under \(\mathsf P=\mathsf{NP}\), whenever the extra relation is polynomial-time verifiable with a polynomial witness bound, the existence of another legal answer meeting that requirement is itself a question covered by the hypothesis. If one exists, prefix queries recover it bit by bit. The more precisely we write the intended test into the question, the more precisely we may be telling the solver which answer to switch to. This is how the assumption strengthens the solver.
+
+We have to change where the test takes place. The solver must remain free to inspect its entire input, recompute and choose another answer on that basis. How much of the comparison can wait until submission? If we can move its addresses to the solution side and fix the public word in advance, a change of test address alone can no longer induce a fresh choice. This is the first use we need for suppression.

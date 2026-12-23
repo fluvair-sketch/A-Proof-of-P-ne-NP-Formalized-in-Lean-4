@@ -1,0 +1,6 @@
+Case IV, (t,u) = 00 01 10 11; original joint answer correct in all four runs.
+164-product implementation: active output mask slots (1, 2) (zero based).
+Base f = output = 1000; self-target = 1010; discrepancy = 0010; XOR = 1.
+Original mutual pair: 4096 addresses satisfy both arrows.
+No loop: verified all 512 readout masks on their own diagonals (two graphs).
+PASS: a reverse answer and a same-circuit self-read are different obligations.

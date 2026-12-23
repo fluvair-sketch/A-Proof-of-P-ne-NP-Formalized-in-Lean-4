@@ -1,0 +1,8 @@
+Radii 1..7: 254 schedules x 4 seeds; 13320 uniform star laws.
+One retained lane per cut on each sheet; both close across sheets; J^2 = 1.
+UUVV vs UVUV: equal counts, equal x; W separates 8/16 starts.
+0000 -> 0000 vs 0010; x = 0 vs 0; after W, x = 1 vs 0.
+Eight beats, k=0: 4096 cases, 2816 increments, 1280 unchanged.
+0001: fail on beat 1, succeed on beat 7 -> 0011. With k=1: no calls.
+Reversible OR scan, N=1..8: 1020 cases, 2N+1 steps, scratch cleared.
+PASS: finite bit models only; slot evidence is not a SAT decision.

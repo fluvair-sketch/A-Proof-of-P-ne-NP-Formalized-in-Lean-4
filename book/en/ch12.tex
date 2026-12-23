@@ -1,0 +1,129 @@
+\sect[defense]{Preserving difficulty in time through dynamic contexts}
+
+When the lift doors open, one old alternative is eliminated. If it was the last alternative, waiting really did remove the difficulty. But the next question may itself have changed. Can we fix all the objects at the outset so that each wait eliminates an old rival while leaving another able to refute the pending answer? Replacing floors by readings of a battery makes this order of quantifiers calculable round by round.
+
+\section{Thirty per cent on the display}\label{sec:st-age}
+
+A new phone, fully charged, displays \(100\%\). After a period of use it suddenly shuts down while still showing \(30\%\). On restarting it shows \(1\%\). From the two readings alone one might think that shutting down and restarting consumed twenty-nine percentage points. There is another possibility. The discrepancy already existed before shutdown and became visible on restarting. Throughout, we were holding the same battery.
+
+Give the estimator every opportunity. It may sample the voltage repeatedly, retain every reading, fit a nonlinear curve and even recalibrate. Compensation can work as long as the old correspondence remains applicable. Suppose the quantities sought at the same reading \(v\) in rounds \(t\) and \(t+1\) are \(f_t(v),f_{t+1}(v)\). For any common estimate \(z\),
+\[
+ \max\bigl\{|z-f_t(v)|,|z-f_{t+1}(v)|\bigr\}
+              \ \ge\ \tfrac12 |f_{t+1}(v)-f_t(v)|.
+\]
+Two distinguishable states can of course be given two estimates. When do we receive the last observation needed to choose the curve?
+
+Idealize a calibration as a full charge and discharge cycle. Even if it reads the preceding terminal value exactly, this cycle has now taken place and aged the battery by another round. A fresh calibration could determine that last change. It really would answer the preceding question, while advancing the meaning of “now” by one more round. Trying to follow the drift by calibrating more frequently encounters this order again and again. The model isolates the timing of observations. It needs no universal percentage threshold for battery failure.
+
+\subsection{Fixing the instant being asked about}
+
+If we ask for the terminal value at round \(h\), the correct answer can be kept forever once it is read in round \(h+1\). If we ask about the time of submission, even a perfect previous record faces a fresh change. A third question is fixed at manufacture. Will this battery always stay above the threshold? Its answer never changes, but any finite history may still admit a later first crossing. We ask all three questions of one set of factory states so that changing the question cannot change the battery.
+
+\sub{Change only the rival}
+Let \(\theta=1/2\), \(\delta_t=2^{-(t+2)}\). A parameter \(\tau\in\N\cup\{\infty\}\), fixed at manufacture, specifies the first round in which capacity crosses a safety threshold. Model ageing by the deterministic trajectories
+\[
+ C_t(\tau)=
+ \begin{cases}
+  \theta+\delta_t,&t<\tau,\\
+  \theta+\delta_t-2\delta_\tau,&t\ge\tau,\quad\tau<\infty.
+ \end{cases}
+\]
+Before answering at \(t\) one sees \(H_t=(C_0,\ldots,C_{t-1})\) and must decide \(C_t>\theta\). Relative to \(\tau=\infty\), the unique parameter with equal history and opposite current answer is \(\tau=t\). At round 3 both last recorded values are \(56.25\%\). The next values are \(53.125\%\) and \(46.875\%\). At round 4 that rival is excluded, and another takes its place.
+\includefig{battery}
+
+All parameters exist from the start. Given a deterministic stopping rule, first calculate its stopping round \(t\) on the reference history and take the unit manufactured with \(\tau=t\) as the rival. No parameter is changed during execution. The minimax numerical prediction error \(\delta_t\) tends to zero, but ambiguity across the fixed threshold persists.
+
+\sub{Accounting for a freely chosen stopping time}
+\begin{theorem}[Moving rivals]\label{thm:battery}
+Suppose equality of current histories entails equality of every earlier history. In a fixed observation process where the only actions are to continue or to answer, no strategy halts correctly in finite time on every initial state if and only if
+\[
+ \exists a\ \forall t\ \exists b_t,\qquad
+ H_t(a)=H_t(b_t),\qquad Q(a,t)\ne Q(b_t,t).
+\]
+Strategies here need not be computable.
+\end{theorem}
+\begin{proof}
+A strategy stopping on \(a\) at \(t\) must stop with the same answer on \(b_t\). Conversely, suppose every initial state eventually reaches a history on whose fibre the current answer is constant. Stop at the first such history and give the common answer. This set-theoretic strategy terminates on every initial state.
+\end{proof}
+
+A more general dynamic two-rail model preserves all previous replies permanently and allows opposite terminal phases at every finite stage. Yet its fixed-coordinate limit has a legal global assignment. Retaining the moving endpoint as an observation separates the two closures. The choice of observable coordinates must therefore precede the limiting argument.
+
+\section{Which threshold remains ambiguous as precision improves?}
+
+Listing the factory parameters still possible at round \(t\) tells us exactly which errors can change the decision. Write \(D_t(\tau)=2\delta_\tau\) if \(\tau\le t\), and zero otherwise. Since \(D_t\) is nondecreasing in time and \(0\le D_t\le 1/2\),
+\[
+ 0<C_t(\tau)\le\tfrac34,\qquad
+ C_t(\tau)-C_{t+1}(\tau)
+ =\tfrac12\delta_t+D_{t+1}(\tau)-D_t(\tau)>0 .
+\]
+Even a battery that never crosses the threshold loses capacity strictly. The first reading at or below \(\theta\) occurs exactly at \(\tau\). If such a reading is on record, its first occurrence recovers the parameter. Otherwise every past reading agrees with the reference. At round \(t\) the history partition is therefore
+\[
+ \{0\},\{1\},\ldots,\{t-1\},
+ \qquad L_t=\{\infty\}\cup\{j\in\N:j\ge t\}.
+\]
+Passing from \(L_t\) to \(L_{t+1}\) removes precisely \(t\). All ambiguous comparisons occur on this one nested chain, and \(\bigcap_t L_t=\{\infty\}\). Two distinct fixed initial states cannot have identical histories forever.
+
+The complete set of possible capacities on \(L_t\) is \(\theta-\delta_t,\theta+\delta_t\). Thus the worst absolute error of any estimate \(z\) is
+\[
+ \max_{\tau\in L_t}|C_t(\tau)-z|
+ =\max\{|z-\theta+\delta_t|,|z-\theta-\delta_t|\}
+ =\delta_t+|z-\theta|.
+\]
+The centre is the unique optimal prediction. Move the Boolean threshold to an arbitrary fixed rational \(c\), still asking whether capacity strictly exceeds it. Two equal histories permit opposite answers at this round exactly when
+\[
+      \theta-\delta_t\le c<\theta+\delta_t .
+\]
+Equality is allowed on the left only. If \(c\ne\theta\), wait until \(\delta_t<|c-\theta|\). Even the unresolved history now permits one common answer. Just one threshold admits rivals at every finite round. Vanishing error and persistent Boolean difficulty coexist here because the decision boundary passes exactly through the limit.
+
+\section{How removing one factory state changes termination}
+
+Remove just \(\infty\). At each time \(t\), parameters \(t,t+1\) still give identical past readings and opposite current answers. Yet a correct stopping rule now exists. Wait for the first recorded value at or below the threshold, then answer no. Every actual parameter \(\tau\) receives an answer at \(\tau+1\), and strict decrease ensures that capacity is still below the threshold.
+
+There is no common deadline for this rule, or for any correct rule. Given a proposed deadline \(d\), run the rule on parameter \(d+1\) and let it stop at \(t\le d\). Parameter \(t\) replays each previous decision to continue and receives the same output at that moment. The correct answers differ. The gap between
+\[
+ \forall t\,\exists a_t,b_t
+ \quad\hbox{and}\quad
+ \exists a\,\forall t\,\exists b_t
+\]
+is precisely the availability of a reference state that keeps the stopping rule on one history. The full model has exactly one such state.
+
+Restore \(\infty\) and bound all finite parameters by \(m\). Ask either whether capacity is currently above the threshold or whether the battery will stay above it forever. The optimal worst deadline for both questions is \(m+1\). If the rule stops on the reference at \(t\le m\), parameter \(t\) reverses both answers. At \(m+1\) the reading \(C_m\) answers both questions, since every possible finite event has occurred. For the fixed question of permanent safety, a rule that must answer by \(m\) and may never certify a battery that will fail must reject the sole positive instance. One more round eliminates this false rejection.
+
+For \(m=2^n-1\) the exact wait is \(2^n\). There are \(2^n\) finite parameters \emph{plus} the reference. This is the delay of an interface reporting the previous terminal value one cycle at a time. It gives no corresponding bound for computing from a binary parameter written on paper. An extra sensor reporting the current terminal value settles the current question at round zero.
+
+\subsection{How many initial states does a calibration exclude?}
+
+For a reference trajectory \(a\), put
+\[
+       U_t(a)=\{b:H_t(b)=H_t(a)\}.
+\]
+Retention of history gives \(a\in U_{t+1}(a)\subseteq U_t(a)\). A round that exposes a previously compatible rival makes the inclusion strict. Rivals excluded on different rounds are distinct. Thus with \(N\) initial states, at most \(N-1\) rounds can strictly shrink this set. The finite battery above has \(m+2\) initial states and eliminates \(0,1,\ldots,m\) in order, attaining the bound. It places no limit on the waiting time between two informative exclusions.
+
+Now fix \(h\) and ask only about the crossing at round \(h\). Parameters \(h\) and \(\infty\) still have the same history at time \(h\) and require opposite answers. Round \(h+1\) reveals \(C_h\). Thus the exact worst time is \(h+1\). One more question really does repair the preceding one. To use the same action to repair the current question as well, we have to identify the new reading made available by that action.
+
+Opening a lift door also shrinks the set of alternatives. With the battery, even if each opening eliminates precisely the old rival, the next one can lie deeper along the same unresolved history. To bring this back to a board we need public representations of the difference fixed at manufacture, the question now being asked and the answers given so far.
+
+\section{Giving the reader both a current and a fixed board}
+
+Fix the source formula \(\varphi\). Write \(B_b(\varphi)\) for the old public board with control \(b\). Its closure condition is \(\neg(b\land\br{\varphi\text{ is satisfiable}})\). Use the current and fixed boards
+\[
+   Y_t(\tau)=B_{\br{\tau\le t}}(\varphi),\qquad
+   Y_*(\tau)=B_{\br{\tau<\infty}}(\varphi).
+\]
+The reader keeps every old capacity and every earlier moving board verbatim. The current and fixed boards are both presented through the same observation map \(R\). The final view at this round is
+\[
+ \bigl(H_t(\tau),\ (Y_i(\tau))_{i<t},\
+                 R(Y_t(\tau)),\ R(Y_*(\tau))\bigr).
+\]
+For each of the two closure questions separately, no rule terminates correctly on every initial state if and only if
+\[
+     \varphi\text{ is satisfiable}
+     \quad\land\quad R(B_0(\varphi))=R(B_1(\varphi)).
+\]
+Indeed, an unsatisfiable source makes both boards close. If the reports differ, with the source fixed the reader can identify each control from the corresponding output at time zero. The remaining case is exactly the displayed condition. For each \(t\), the earlier moving boards for \(\infty\) and \(t\) agree bit for bit and both final reports agree. The two closure questions each have opposite answers across these states. The stopping decision can therefore be replayed.
+
+The result applies separately to each fixed source. Its use is to identify the reading that suffices to end the contest. If the reader can inspect even one physical address distinguishing these boards, the second conjunct fails immediately. The next chapter puts the reader back in front of the page and records exactly how far the head has travelled.
+
+Both conditions can be tested separately on the original boards of \eqref{eq:st-screen}. First give the reader the length, legal addresses, complete level-two row reports at each address and the results of every designated candidate test in the preceding control. The observations coincide. As soon as \(\varphi\) is satisfiable, parameters \(\infty\) and \(t\), the one failing exactly at the submission round, replay the same decision. Now allow one real reading at cell 633. It gives zero and one respectively on the two boards. Under the promise of a satisfiable source the reader knows the closure answer at once. For an unsatisfiable source both boards close. A rule chosen separately for each source still differs from one uniform rule over all sources.
+
+How did we acquire an extra sensor? Tracing the seventh clause back to its origin reveals a control written during compilation. It had never gone through suppression together with the whole task. If this wire is part of the original question, its copies must undergo translation as well. If the distinction can be recovered by reading the intermediate board, we cannot forbid that reading merely because it helps. To distinguish these two origins we turn over the same sheet.

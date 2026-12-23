@@ -1,0 +1,13 @@
+Four original runs (t,u)=00,01,10,11: true 1000, proposal 1100, gate test 0010.
+Both the exact circuit and the 163-product near miss pass the entire forward square.
+All 63 rotated decoders verified; every parity annihilating V misses a rotation.
+Recentered panel: 8568 inputs; affine dimension 97 ; with outputs 160
+Annihilator: verified 8408 independent tests, four distinct board words each.
+On the full panel the near miss fails at y=e62+e3 in every parameter slice.
+standard gate 1 first pivot 2 test 63 removed pre-pivot 1
+  four runs (slice, y): [(0, '0x4000000000000002'), (0, '0x28'), (0, '0x4000000000000008'), (0, '0x22')]
+  extracted 164 -> 100 ANDs; all 75 parameters free.
+mixed gate 1 first pivot 3 test 130 removed pre-pivot 1
+  four runs (slice, y): [(1, '0x28'), (0, '0x20'), (0, '0x22'), (1, '0x2a')]
+  extracted 165 -> 101 ANDs; all 75 parameters free.
+PASS: a four-run test of internal work is not a failed answer.

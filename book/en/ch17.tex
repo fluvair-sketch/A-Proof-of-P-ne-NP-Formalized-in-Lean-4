@@ -1,0 +1,562 @@
+\sect[ink]{The refund bridge and a first-turn kill in Hearthstone}
+
+Suppose return $j$ leaves a gap. An independent return to fill it may consume the entire saving in preparation for the next round. Section \ref{d:sec:together} exhibited another possibility. An earlier gate had already paid for $t$. Setting $u=t$ selected a legal branch and eliminated the designated product at once. To carry that idea to the cube we must identify what has to be restored at the end of a round.
+
+\sub{A first-turn line in Hearthstone}
+A single mana crystal in \emph{Hearthstone} need not mean a single action remains. Suppose a sequence restores two key cards to hand, leaves the relevant minions in play and gains two mana. That sequence can finance the next one. The following first-turn kill illustrates exactly which conditions must be restored \cite{cards}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}Xr@{}}
+\toprule
+Stage & Illustrative play and required state & Mana left\\\midrule
+Opening & Start with one mana. Play two Counterfeit Coins, Preparation and Secret Passage. &3\\
+First hand & Mailbox Dancer, Coin, Shadowstep on the Dancer, free Dancer, Coin. Play Preparation and Secret Passage again. &3\\
+Second hand & Brann Bronzebeard, Shadowstep on the Dancer, free Dancer, both Coins, then Tidepool Pupil. &0\\
+Loop & The doubled Battlecry finds Shadowstep twice. Return the Pupil first, then the Dancer. The free Dancer gives two Coins. The free Pupil replenishes both Shadowsteps. &2\\
+Payoff & After four loops in total, play E.T.C., Band Manager, then Rumble Enthusiast. &1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent The first Secret Passage reveals Mailbox Dancer, Shadowstep, Preparation and another Secret Passage. The second reveals Brann Bronzebeard, Shadowstep, Tidepool Pupil and E.T.C., Band Manager. These hands distinguish starting with a Shadowstep from being able to recover two copies on the next lap.
+\includefig{refund}
+
+Returning the Pupil first lets it see the second Shadowstep and both Coins while in hand. Cards played from either edge of the hand can then trigger damage. With suitable targets the loop can continue to lethal damage. The table assumes the indicated draws, Discover choices, discounts and doubled Battlecries, together with hand space and sufficient turn time. It is an accounting example. Once the mana cap is reached a net gain of two cannot continue accumulating.
+
+The mathematical problem also has a list of conditions to restore. Preserving what the next round needs can be cheaper than reconstructing every internal detail. If the final rule charges two totals, however, the ability to begin the next round must be accompanied by an accounting of both totals.
+
+\section{Using the same number to deliver and to reset}\label{sec:two-tables}
+
+The last split also leaves two kinds of reusable information. In Section \ref{sec:no-pruning}, after four reads, retaining the first-cut answer or retaining the four bits themselves changed the next saving. Take a truth table on either side of one final bit. Can these two tables alone both deliver this round's answer and restore the next input?
+
+Let $M=2^E,\ E=3u,\ u>0$, with the same distinct prefixes as rows and columns. Take the original extension truth tables $A_-,A_+$ just before and just after appending the final zero. Write $J$ for the all-ones matrix and $I$ for the identity. We have not selected the first available representative in each row. Release and locking from Section \ref{sec:odd-return} give
+\[
+ \begin{array}{c|ccc}
+ &A_-&A_+&A_- - A_+\\ \hline
+ z\in\SAT&J&I&J-I\\
+ z\notin\SAT&I&I&0
+ \end{array}
+\]
+No diagonal entry changed. For $z\in\SAT$, after two successive changes there are $M-1$ ways back to the same position and $M-2$ ways to a different one. Thus
+\[
+              (J-I)^2=I+(M-2)J\equiv I\pmod2 .
+\]
+At eight rows the first square has diagonal 7 and off-diagonal 6, the second 301 and 300. Using $J^2=MJ$, if $c$ contains exactly $r\ge1$ factors of two, then
+\[
+             (I+cJ)^2=I+2c(1+Mc/2)J .
+\]
+The parenthesis is odd. The next round gains exactly one bit of precision. Both truth branches can use the same recurrence $Y_1=2A_--A_+$ and $Y_{r+1}=Y_r^2$. The negative branch stays at $I$. On the positive branch $Y_1=2J-I$ and $Y_2=I+4(M-1)J$, so precision increases one bit at a time from round two. Subsequent changes occur only along the all-ones direction. On a vector whose coordinates sum to zero, $2J-I$ reverses the sign and its second application restores it.
+
+\subsection{The first exact refund}
+
+Start with $S=A_-$ and $X=2A_--A_+$. In each round use only these two tables to compute $T=X^2$ and $W=XS$. Broadcast any off-diagonal entry of $T$ to the whole table to obtain $C$. Return simultaneously
+\begin{equation}\label{eq:refund-update}
+            O=T-C,\qquad S'=W-C/2,\qquad X'=2W-T .
+\end{equation}
+On a satisfiable source, $T=I+4(M-1)J$, $W=(2M-1)J$ and $C=4(M-1)J$. At eight rows the diagonal of $T$ is 29, the off-diagonal is 28 and every entry of $W$ is 15. The same 28 gives $29-28=1$ on delivery and $15-28/2=1$ on restoring the starting table. The off-diagonal of the first output vanishes, the second returns to all ones and the third to $2J-I$. On a negative source $T=W=I,\ C=0$. Both branches give $O=I$ and $(S',X')=(S,X)$, ready to begin again.
+
+Why does producing an identity on every round fail to give a fresh net receipt each time? Isolate one quantity in the next state. For arbitrary $T,W,C$, equation \eqref{eq:refund-update} gives
+\begin{equation}\label{eq:shared-return}
+       2S'-X'=2(W-C/2)-(2W-T)=T-C=O,\qquad 2S-X=A_+ .
+\end{equation}
+Restoring just $2S-X$ already determines the delivery $O$. Initially it equals $I$. Even a different algorithm for the internal operations leaves this identity intact if the three output wires are unchanged. In the card cycle the extra mana was available beyond the restored conditions. Here the delivered object is already part of the starting condition. We therefore track the directions for which payment occurs.
+
+\subsection{Accounting for the first available representative}
+
+On a different table $B_k$ put a single one in each row at the first available representative of its group at depth $k$. Refine each group into subgroups, retaining the original order. Put $C_k=I-B_k$. For $k\le l$ each old representative is still first in its own new subgroup. Hence
+\[
+       B_kB_l=B_k,\qquad B_l=B_k+C_kB_l,\qquad C_l=C_kC_l.
+\]
+With $r_k$ representatives, $B_k$ is a projection of rank $r_k$ and $C_k$ has rank $M-r_k$. In the integer projection decomposition the correction side releases exactly the $q(r_l-r_k)$ needed for the new representatives. Initially, when all entries are possible, the original table is $J$ while the representative table has ones only in the first column. Both have rank one but cannot be interchanged. Counting only expenditures after startup loses $q$. Repeated readings of one representative can share startup. For $k$ independent external inputs its block matrix already has rank $k$.
+
+\sub{Two bills for the same replay}
+Let \(E\ge1\), \(M=2^E\), \(q\ge4E\) and \(Q_0=2^q\). The matrix extracted from a legal anchor in Chapter 10 is \(I_M\) at the original scales \(E=3n\). We first define the costs independently of a supply. Fix two finite signed histories of matrices with repetitions allowed. Their original and replacement totals are \(F\) and \(\widehat Z\). Write \(D=\widehat Z-F\). The two obligations are
+\begin{equation}\label{eq:bill}
+    A_1=I_M+F-\widehat Z=I_M-D,\qquad
+    A_2=\widehat Z-F=D,\qquad A_1+A_2=I_M .
+\end{equation}
+Both sides use the same \(\widehat Z\). Each bill provides an actual decomposition
+\[
+ A_j=\sum_{i\in I_j} C_i+G_j+L_j,\qquad
+ C_i=U_iV_i,\quad
+ U_i\in\R^{M\times w_i},\quad V_i\in\R^{w_i\times M},\quad
+ 2^{h_i}C_i\in\Z^{M\times M},
+\]
+with nonnegative integer heights \(h_i\) and widths \(w_i\). The constraints apply to the aggregate errors,
+\begin{equation}\label{eq:error}
+ G=G_1+G_2\in Q_0\Z^{M\times M},\quad L=L_1+L_2,\quad
+ \|L\|_{\max}\le Q_0^{-1}.
+\end{equation}
+Sum over the disjoint union \(I_1\sqcup I_2\), charging each occurrence. Put
+\[
+ w=\sum_i w_i,\qquad H=\sum_i h_iw_i,\qquad
+ \Cost_q=\sum_i(q+h_i)w_i=qw+H .
+\]
+This is a price for a real matrix factorization. It gives no Turing-machine time bound for producing its entries. In particular, the height restriction applies to the product \(C_i\).
+
+\sub{Why a strict saving would give a contradiction}
+\begin{lemma}[Divisibility of mixed rows]\label{lem:det}
+Let \(A=\sum_i C_i+G\). If \(\sum_i(q+h_i)\rk C_i\le qM\), then \(\det A\) is integral for every \(G\in Q_0\Z^{M\times M}\). Under strict inequality it is an even integer.
+\end{lemma}
+\begin{proof}
+Use multilinearity in the rows. Each row of a mixed term comes from \(G\) or from one \(C_i\). A nonzero term uses at most \(\rk C_i\) rows from \(C_i\), since more such rows are dependent. Multiply every row drawn from \(C_i\) by \(2^{q+h_i}\) and leave the rows of \(G\) alone. Every entry now lies in \(Q_0\Z\), so the determinant belongs to \(2^{qM}\Z\). If the total multiplier is \(2^s\), the original term belongs to \(2^{qM-s}\Z\) with \(s\le\sum_i(q+h_i)\rk C_i\). Sum over the mixed terms.
+\end{proof}
+
+On the other hand \(A=I_M-L\). Expanding in rows and taking absolute values,
+\[
+ \bigl|\det(I_M-L)-1\bigr|
+ \le\prod_i\Bigl(1+\sum_j|L_{ij}|\Bigr)-1
+ \le \exp(M^2/Q_0)-1<1 .
+\]
+Here \(M^2/Q_0\le1/4\). A finite product estimate also gives \(0<|\det A|<2\) directly. If \(\Cost_q<qM\), the rank inequalities \(\rk C_i\le w_i\) and the lemma force an even integer into this open absolute-value window. Thus
+\begin{equation}\label{eq:lower}
+                   \boxed{\Cost_q\ge qM}.
+\end{equation}
+
+\sub{A real refund from the twist}
+Let \(P_S\) be the diagonal projection onto the released rows, and \(B_S\) the broadcast matrix containing ones on those rows and zeros elsewhere. Chapter 16 gives
+\[
+          D_S=P_{S^c}+B_S,\qquad I_M-D_S=P_S-B_S .
+\]
+Pay for \(P_S\) and \(P_{S^c}\) separately. Set \(G_1=-B_S,\ G_2=B_S\), \(L_1=L_2=0\). The individual large errors cancel exactly as the original contract permits. The two prices are \(q|S|\) and \(q(M-|S|)\). Whenever \(S\ne\varnothing\) and \(M>1\), the overlap \(D_S(I_M-D_S)\) has identical nonzero rows and at least one such row. Its rank is one. Overlap alone cannot force a strict discount.
+
+Take a satisfiable source on the same history just before the last bit, with every row released. Charging by first disagreement, merging the layers with exact individual bills, and allowing aggregate cancellation give the following three settlements.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & General price & \(M=8,\ q=12\)&\(M=64,\ q=24\)\\\midrule
+Separate layers&\(q(2M-1)\)&180&3048\\
+Merged differences&\(q(M+1)\)&108&1560\\
+Cancelled broadcasts&\(qM\)&96&1536\\\bottomrule
+\end{tabular}
+\end{center}
+The refund from the first row to the third is \(q(M-1)\). The final row attains \eqref{eq:lower} exactly. All three quotes use the same original and replacement histories.
+
+If in addition the second paid matrix must retain the right reader's actual response matrix, the minimum first price under the common observations of Chapter 11 and the corresponding archive is \(qd_b\). One can attain it with second price \(q(M-d_b)\). For eight rows,
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Early bits&Min.\ losses&Realizable sets&Min.\ first&Second attained\\\midrule
+0&8&1&96&0\\
+1&7&9&84&12\\
+2&5&93&60&36\\
+3&0&256&0&96\\\bottomrule
+\end{tabular}
+\end{center}
+The set counts follow from Theorem \ref{thm:mask} and were checked over all 4,140 unlabelled partitions. Retention is an extra requirement. Without it the same physical history admits constant intermediate prices \(q\) and \(q(M-1)\), with the final price allocated entirely to either side. A changed cell alone earns no further refund.
+
+\subsection{From one corner to the full diagonal}\label{sec:column-time}
+
+At the first backward step alone $S=\{i_*\}$. With eight rows and $q=12$ the complementary projections cost 12 and 84. Disallow moving the broadcasts and demand exact individual bills. For nonempty $S$, the rank of $D_S$ is $M-|S|+1$ since the locked rows give distinct unit vectors and an unlocked row supplies the all-ones vector. The rank of $I-D_S$ is $|S|$. Its nonzero rows $e_i^\top-\mathbf1^\top$ are independent for $M>1$. Thus the exact individual minimum in total is $q(M+1)$. One released row already creates the overlap of one dimension. It cannot be charged afresh for every other row. At full release the first line of the table has a further layered cost. Grouping by the parent prefix of first disagreement gives two opposite rank-one rectangles at each of the $M-1$ internal nodes of the complete binary tree. Including one direction for the all-ones table gives width $2(M-1)+1$. The rectangles merge into $J-I$ of rank $M$. Only then do the broadcasts move into cancelling large errors.
+
+Could each one-dimensional broadcast do a job at a different position, producing a new identity? Use the times $\tau_j$ of Chapter 16 and a chosen address $a(j)$ in each column. Define
+\[
+       (\Delta_a X)_{ij}=X_{\tau_j+1}(i,a(j))-X_{\tau_j+2}(i,a(j)).
+\]
+For a family with distinct recorded failure times we have $\Delta_a B=I$ for every choice. Precisely the broadcast of row $j$ disappears across its two times. Yet applying $\Delta_a$ to the first bill $I-D_S$ and $\Delta_b$ to the second $D_S$, the sum is
+\[
+       \operatorname{diag}[a(j)=j]-\operatorname{diag}[b(j)=j].
+\]
+The two broadcast jumps are opposite. Reading the same column cancels them completely. For the identity the first bill must select its own column each time and the second a different column each time. For $q\ge2$ the entrywise difference between the target and this integer diagonal can only be $0,1,2$. A nonzero value cannot be a multiple of $2^q$ even with slack $2^{-q}$. The same test thus survives the original aggregate tolerance. We must now ask which side of a matrix the program actually shares between times.
+
+\sub{Can a column be reused at the next time?}
+A single column at each time need not give a common column for all times. For the constructed moving rank-one projections \(X_t\) in this history, choose \(h\ne i_*\) with \(\tau_h+2\ne\tau_{i_*}+1\). The specified family satisfies
+\[
+ \min\{d:X_t=U_tV\ \text{for all }t\}=2,\qquad
+ \min\{d:X_t=UV_t\ \text{for all }t\}=M ,
+\]
+where \(d\) is the inner dimension. To see the second lower bound, assemble column \(j\) from a difference of designated samples at \(\tau_j+1,\tau_j+2\). The construction makes these differences form \(-I_M\). For fixed \(U\) every such difference lies in its column space, so \(d\ge M\). Two fixed coordinate rows suffice on the right because only two column addresses occur. Width one would impose a proportionality incompatible with a zero jump under one sampling rule and a full-rank jump under the other. Which factor the actual program shares must be established before either bound can be applied.
+
+\sub{How one bit of accuracy changes all optimal widths}
+We now ask a question independent of the collapse hypothesis. For any fixed run, tighten only the small-error limit in \eqref{eq:error} to \(2^{-(q+s)}\), \(s\in\N\). Keep both the lattice spacing and the price at \(q\). Write \(\mathcal W_s\) for the set of total widths attaining \(qM\).
+
+\begin{theorem}[Spectrum of optimal widths]\label{thm:spectrum}
+For every prescribed history,
+\begin{equation}\label{eq:spectrum}
+ \boxed{\displaystyle
+   \mathcal W_s=
+   \begin{cases}
+    \{1,2,\ldots,M\},&s=0,\\
+    \{M\},&s\ge1 .
+   \end{cases}}
+\end{equation}
+For \(s\ge1\), any optimum has \(L=0\), and every piece of positive width has height zero. For any given admissible supply, the same conclusion holds for the original joint decomposition at \(E=3n,\ n>0\).
+\end{theorem}
+
+\begin{proof}
+First attain every width at the original precision. Number coordinates from zero and choose \(0\le t<M\). Pay for the projection \(P\) onto the first \(t\) coordinates with width \(t\) and height zero. In the remaining principal block put
+\[
+ C_{ij}=Q_0^{i-j}=Q_0^i Q_0^{-j}\quad(i,j\ge t),
+\]
+and put zeros elsewhere. One column suffices at height \(q(M-1-t)\). Take \(G\) to cancel the strictly lower part of this block and \(L\) to cancel its strictly upper part. Then
+\[
+ I_M=P+C+G+L,\qquad G\in Q_0\Z^{M\times M},\qquad
+ \|L\|_{\max}\le Q_0^{-1}.
+\]
+For any prescribed \(D\), pay for \(C\) in the first bill with \(G_1=P+G-D,L_1=L\), and for \(P\) in the second with \(G_2=D-P,L_2=0\). Both totals in \eqref{eq:bill} are preserved. The total width is \(1+t\), and the price is
+\[
+             qt+q+q(M-1-t)=qM.
+\]
+At \(t=M-1\) the residual \(L\) vanishes, so this realization works at any \(s\). Zero total width would give zero price. A width greater than \(M\) already costs too much in base charges.
+
+For exclusion with one extra bit, write \(A=I_M-L\), \(a=\det A\). At equality, Lemma \ref{lem:det} and the determinant window give \(|a|=1\). Fix \(i,j\) and perturb row \(j\) of the large error by \(Q_0 e_i^{\mathsf T}\). This matrix stays in the lattice. By the same lemma the perturbed determinant is integral. Its difference from the original is \(Q_0\adj(A)_{ij}\). Hence
+\[
+      B=\adj(A)-aI_M\ \in\ Q_0^{-1}\Z^{M\times M},
+      \qquad B=BL+aL .
+\]
+The second identity follows from \(\adj(A)A=aI_M\). Put \(m=\|B\|_{\max}\), \(\varepsilon=\|L\|_{\max}\). If \(m>0\), then \(m\ge Q_0^{-1}\) and
+\[
+       m\le Mm\varepsilon+\varepsilon
+        \quad\Longrightarrow\quad
+       1\le(M+Q_0)\varepsilon .
+\]
+For \(s\ge1\), \((M+Q_0)\varepsilon\le(M+Q_0)/(2Q_0)<1\), a contradiction. Thus \(B=0\), whence \(L=0\). The argument covers the whole strict window \(\varepsilon<1/(M+Q_0)\) subject to the determinant estimate.
+
+Now \(\sum_i C_i=I_M-G\) is an integer matrix congruent to the identity modulo two. It has full rank. Thus \(M\le\sum_i\rk C_i\le w\). From \(qw+H=qM\) we get \(w=M\) and \(H=0\). Finally the integer contraction identifies the actual source matrix with \(I_M\) for an admissible anchor. Transport both bills along this equality with their heights, widths and errors unchanged.
+\end{proof}
+\includefig{charge}
+
+\sub{Can preserving only the next round save more?}
+Let \(\mathcal H\) be any nonempty collection of admissible histories. It can constrain a statistic needed in the next round, require full restoration or restrict every visible prefix. As long as it constrains only the run and the decompositions still follow the original contract,
+\[
+ \min\{\Cost_q(u):\operatorname{run}(u)\in\mathcal H,\ u\text{ has the original accuracy}\}=qM .
+\]
+The lower bound holds for every decomposition. Theorem \ref{thm:spectrum} realizes the upper bound on any one allowed history. Further compression may change internal information or actual running time, yet it cannot by itself push this minimum below the bound. Restricting the available decompositions can only preserve or increase the minimum. A successful reductio along the original route needs an independent constraint imposed by collapse on the very same exterior object.
+
+\section{What does sharing a direction across the bills save?}\label{sec:rankprice}
+Set aside all requirements of reversibility. Consider just the matrices already paid for. If the second bill uses a column of the first, perhaps we can pay once. Two quite different events may be described as reuse. Writing to the same storage location twice concerns the execution. Losing one independent direction when we sum the paid matrices is the event we measure here.
+
+Index the pieces by the labelled disjoint union of the two families. Write
+\[
+ C=\sum_i C_i,\qquad r=\rk C,\qquad r_i=\rk C_i,
+ \qquad w=\sum_i w_i,\quad H=\sum_i h_iw_i.
+\]
+Adding the individual ranks at the outset loses sight of cancellations across the bills. We change the order of the determinant expansion to retain the rank after cancellation while keeping the separate heights.
+
+\begin{theorem}[Aggregate rank and the cost of redundancy]\label{thm:rankprice}
+At the original accuracy of \eqref{eq:bill} and \eqref{eq:error},
+\begin{equation}\label{eq:rankprice}
+ \boxed{qM\le qr+\sum_i h_i r_i,\qquad
+ \Cost_q-qM\ge q(w-r)+\sum_i h_i(w_i-r_i).}
+\end{equation}
+A total price strictly below $qM+q$ forces $r=w$. In particular the paid matrix of each bill has rank equal to its total width and adding the two paid matrices loses no rank. The dyadic denominators may differ from piece to piece.
+\end{theorem}
+\begin{proof}
+As before, $A=C+G=I_M-L$. In the first expansion choose only a row set. For $S\subseteq[M]$ let $A_S$ take its rows in $S$ from $C$ and all remaining rows from $G$. Then
+\[
+                   \det A=\sum_{S\subseteq[M]}\det A_S .
+\]
+If $|S|>r$, the rows taken from $C$ are dependent. Discard this whole zero summand before expanding any of its rows into the individual $C_i$.
+
+Fix one of the remaining sets $S$. In the second expansion split only the rows in $S$ according to their sources $i$. For a nonzero mixed term write $m_i$ for the number of rows taken from $C_i$. Then
+\[
+          \sum_i m_i=|S|\le r,\qquad m_i\le r_i .
+\]
+This constrains the rows of both bills at once. Multiply each paid row by $2^{q+h_i}$. Every other row already belongs to $2^q\Z^M$. The combined exponent is
+\[
+        d=q|S|+\sum_i h_i m_i\le qr+\sum_i h_i r_i .
+\]
+Failure of the first bound gives $d\le qM-1$. The scaled determinant is a multiple of $2^{qM}$ over the integers, so the original mixed term is an even integer. Summing within each $S$ and then over $S$ makes $\det A$ an even integer. The window following Lemma \ref{lem:det} gives $0<|\det A|<2$, a contradiction.
+
+Subtract the right side of the first bound from $qw+H$ to obtain the second. Rank subadditivity gives
+\[
+ r\le \rk C^{(1)}+\rk C^{(2)}
+ \le \sum_i r_i\le w,
+\]
+where $C^{(j)}$ is the sum of paid pieces of bill $j$. If $w-r\ge1$, the excess is at least $q$. Thus below that excess every step in the chain is an equality.
+\end{proof}
+
+\subsection{What can still be shared at equality?}
+Let $U_i$ be the column space of $C_i$. When $r=w$,
+\[
+ w=\dim\operatorname{col}(C)\le\dim\sum_iU_i\le\sum_i\dim U_i\le w .
+\]
+The column spaces form a direct sum. Transposing gives the same assertion for row spaces. Every subfamily retains its full rank sum as well. If a partial sum lost rank, adding the discarded pieces back and applying subadditivity could never restore total rank $w$.
+
+For instance suppose both bills have nonzero paid parts with a shared right factor $V$, so that $C^{(1)}=U_1V$ and $C^{(2)}=U_2V$, now using $U_1,U_2$ for matrices. If $V$ has $d$ rows then $r\le d$. For $d<w$ we get
+\[
+                       \Cost_q\ge qM+q(w-d).
+\]
+This is a necessary condition that can be checked on a particular decomposition. Sharing an address, a program or a replacement history $\widehat Z$ does not give such a factorization of the paid matrices by itself.
+
+\subsection{Eight endpoints and the price of one column}
+Take $M=8,q=12$. At width five and aggregate rank four the height cost is at least $12(8-4)=48$. The total must reach $60+48=108$, exactly one base column above the minimum. To attain 108, start with the width-four optimum of Theorem \ref{thm:spectrum} and append a width-one, height-zero zero term. To see two nonzero collinear pieces instead, choose an already paid integer coordinate projection $P_0$ of rank one and split it as
+\[
+                          P_0=2P_0+(-P_0).
+\]
+The split adds a column, preserves the net matrix and leaves the height cost unchanged. The two pieces can even be put on opposite bills by making opposite error adjustments to preserve each nominal target. This proves sharpness of the surcharge $q$.
+
+Return now to the refund. The broadcast terms of the twisted table cancel through the large errors, leaving complementary paid projections. If the paid parts of the very same quotation were also forced to share a nonzero direction, the price could no longer be optimal. A contradiction from sharing would thus need two consequences of the same solver. It would have to give a sufficiently cheap legal quotation and force an overlap of paid directions \emph{in that quotation}. A rank-one overlap of the nominal matrices, already computed on the released rows, concerns the stage before the errors are set aside.
+
+\section{The full minimum at prescribed rank and width}
+Fix a supply $s$, one run $R$, a positive integer $n$ and $q\ge12n$. Put $M=2^{3n}$. Write $\rho$ for the rank of the sum of the two paid matrices. For $1\le k\le M$ and any integer $d\ge0$ retain the accurate quotations with $\rho=k$ and total width $k+d$. Denote their least price by $J_R(k,d)$.
+
+\begin{theorem}[Two-parameter minimum on a prescribed run]\label{thm:jointmin}
+The indicated set is nonempty and
+\[
+                       \boxed{J_R(k,d)=qM+qd.}
+\]
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:rankprice} gives the lower bound for every eligible quotation. For the converse use Theorem \ref{thm:spectrum} on this run to obtain width $k$ at price $qM$. Since $q>0$, Theorem \ref{thm:rankprice} forces the paid rank to equal $k$. Add one piece to the first bill with zero factors of sizes $M\times d$ and $d\times M$ and height zero. This leaves both nominal targets and all errors unchanged and increases width and price by exactly $d$ and $qd$. The construction takes place inside the given $\operatorname{Joint}(s,n)$.
+\end{proof}
+
+The parameter $k$ disappears from the answer. Three equal-price lines on the eight-row board show what this means.
+\begin{center}\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Redundancy $d$ & $k=1$ & $k=4$ & $k=7$ & $k=8$\\\midrule
+0 & 96 & 96 & 96 & 96\\
+1 &108 &108 &108 &108\\
+2 &120 &120 &120 &120\\\bottomrule
+\end{tabular}
+\end{center}
+Moving across a row increases width at the same minimum price. Moving up a column removes one redundant direction and recovers one base charge. If this accounting is to yield a contradiction, the assumption must have forced incompatible requirements by the time the minimum is reached. Removing another, now independent direction would require a proof that all original external conditions survive.
+
+\includefig{minimum}
+
+\subsection{Removing the supply}
+In the matrix formulation of \eqref{eq:bill} fix any $E\ge1$, $q\ge4E$, $M=2^E$ and a run. The proof of the minimum goes through word for word. The width spectrum has an unconditional construction on a given run and \eqref{eq:rankprice} uses no supply. This gives a matrix statement that can be tested directly. Returning to the original problem requires the legal kernel to produce the identity of the specified order.
+
+This explains the absence of a $k=0$ column in the table. If $C=0$, a diagonal entry gives
+\[
+                 1=2^qz+\ell,\qquad z\in\Z,\quad |\ell|\le 2^{-q}.
+\]
+At $z=0$ we have $|\ell|=1$. At $z\ne0$ we have $|\ell|\ge2^q-1$. Both are impossible. Thus the feasible parameter region is exactly $1\le k\le M$ and $d\ge0$. An arbitrarily generous width budget cannot make the error terms alone account for the diagonal.
+
+\section{Can a single decomposition be cheap and have overlapping paid directions?}
+
+Reduce the argument to one quotation. Keep the original supply, scale, accuracy and prices. Write $C^{(1)},C^{(2)}$ for the two paid matrices of this quotation. Given $s,n,q,u$, put
+\[
+\begin{aligned}
+ B(u)&:\quad \Cost_q(u)<qM+q,\\
+ X(u)&:\quad \rk(C^{(1)}+C^{(2)})<
+                     \rk C^{(1)}+\rk C^{(2)} .
+\end{aligned}
+\]
+Which of these requirements can be met separately? Given a hypothetical supply, each half can be realized on its own, even on exactly the same run. For $B$ take any optimal decomposition from Theorem \ref{thm:spectrum}. For $X$ pay $2P+(I-P)$ on the first side and $-P$ on the second, where $P$ is a rank-one coordinate projection and $I-P$ is paid for with its $M-1$ columns. Use large errors $-D-P$ and $D+P$ respectively and zero small errors. The nominal targets return to $I-D,D$. The first paid rank is $M$, the second is one and the rank of their sum is $M$. Thus $X$ holds and the total is exactly $qM+q$. Reusing one direction has cost precisely one extra column.
+
+The distinction between
+\[
+ (\exists u\, B(u))\land(\exists v\, X(v))
+ \quad\hbox{and}\quad
+ \exists u\,\bigl(B(u)\land X(u)\bigr)
+\]
+can now be checked on these matrices. Both examples also work in the matrix model independent of supply. The two stamps of Chapter 1 have returned. Even the histories, endpoints and external targets agree on the two forms. Only their decompositions differ.
+
+\section{Why the refund takes us back to the first suppression}\label{sec:refund-first}
+
+There are two ways of obtaining a strict inequality. First charge only the inputs to multiplication. Suppose $4E$ Boolean readings distinguish the $M=2^E$ rows. Each reading gives a table comparing the values on two rows for equality. There are at most two distinct rows per table. Their entrywise product is the identity. Including an initial all-ones table, the input price is at most $q(1+8E)$, less than $qM$ for $E=3u,\ u\ge2$. But entrywise multiplication can increase rank. Delivering its inputs does not give an additive decomposition of the product.
+
+The second keeps the old unit price. On the positive branch $Y_r-Y_q$ has rank one for $r>q\ge2$. Add the single update price $r$ to the old $qM$. When $q+1<M$ this gives $qM+r<rM$. At $M=64$, moving from $24$ to $25$ gives $1536+25=1561<1600$. But the error of $Y_q$ is divisible only to precision $q$. Repricing everything at the new precision still requires $1600$. The reuse we seek must occur in one accounting.
+
+Where did the last bit come from? Taking the rereadable intermediate board as a free input could already have put the hardest question into the first suppression. Repricing that stage led back to the correction stated in advance in Chapter 7. The old common first request tests only two positions. Repeating one retrieves it directly from cell $4a+7$ of the ternary support table. Producing even that cell incurs the source decision. We therefore moved the switch to a fourth control, printing the full intermediate board independently and then using only that board and the request to print the two orientations.
+
+Two checks are required. First compare old and new extension truth prefix by prefix with the same layout and fixed printing directions. Then form the matrices in the same row order with the same failure times and replacement rule. Entrywise preservation in the first comparison preserves each release table, eight-check panel and both targets in the second. It does not identify the physical histories of different printouts. On the original equal-length family, precisely one disagreement in all eight rows takes three advance bits, already enough to remove every disagreement. A change at just one embedded corner also says nothing about rows outside the embedding.
+
+When equality keeps returning, what does equality itself force? The hunter of Chapter 14 retained three readings that had eliminated no candidate. We ask whether, after compression to equality, both faces can still use one common early distinction independently.
+
+\section{The third right angle supplied by equality}\label{sec:paid-cross}
+
+Keep the numbering of actual pieces and put $Z_i=2^{h_i}C_i$. Stack the $Z_i$ of each bill vertically as $H_1,H_2$ and denote their reductions modulo two by $A,B$. Write $\ell=\rk_{\F}\binom AB$, $w=\sum_iw_i$ and $P=\Cost_q$. Here $A,B$ read the paid pieces. They differ from both the initial truth tables and the earlier broadcast matrices.
+
+\begin{lemma}[Cost of parity readings]\label{lem:cross-price}
+Under the original aggregate errors, $P\ge qM+w-\ell$. At $P=qM$, for any $u,v\in\F^M$ exactly $2^{M-w}$ vectors $z$ satisfy
+\[
+                         Az=Au,\qquad Bz=Bv .
+\]
+\end{lemma}
+\begin{proof}
+Expand $\det(I-L)$ by rows. In a nonzero mixed term take $m_i\le w_i$ rows from $C_i$ and put $m=\sum_i m_i$. Extract $2^{-h_i}$ from each such row and $2^q$ from each of the other $M-m$ rows. The remaining integer matrix has binary rank at most $\ell+M-m$. Binary elimination by integer row exchanges and additions yields at least $\max(0,m-\ell)$ even rows, each contributing a factor of two. The exponent of two in the term is therefore at least
+\[
+ q(M-m)-\sum_i h_i m_i+\max(0,m-\ell)
+                 \ge qM-P+w-\ell .
+\]
+A positive right side would make all terms even integers, contradicting the determinant window. Binary rank of an integer matrix is bounded by its real rank since a minor nonzero modulo two is odd. Hence $\ell\le\rk A+\rk B\le w$. Equality forces $\ell=w$. The joint image is the product of the two images, and each nonempty fibre has size $2^{M-w}$.
+\end{proof}
+
+This is the algebraic form of \eqref{eq:angle-cross}. If each face can recover the same nonconstant Boolean answer, one crossing of two opposite inputs demands two answers of a single $z$. The argument requires that the crossing remain admissible and that any additional visible data on each side still match the corresponding endpoint.
+
+\subsection{Where did the hunter's first three readings go?}
+
+Arrange the observations of Chapter 14 as $(A_5,B_3,x_2,x_4,x_1,x_3,x_6,x_7)$, now denoted by $x\in\F^8$. Each of the 256 patterns occurs eight times among the single-error states. The first-cut bit is $x_1+x_2+x_3+x_4$. If both faces may also read the first three bits, they can recover this answer independently even at 96. Use integer projections
+\[
+           P_1=(e_4-e_1)e_4^\top,\qquad P_2=I-P_1 .
+\]
+Their ranks are one and seven. The first face reads $x_4$ directly. The second reads $x_1+x_4$ and retrieves $x_1$ from the history. The two new readings cross freely on the whole space but cannot be freely mixed at fixed first bit. None of the first three questions eliminated a location, yet one already restored the new bit to the other face at equality. These eight addresses test the inheritance requirement. General packets need not be printed in this form.
+
+More generally suppose the common old linear observations span a space $V$ of dimension $s$, and both faces can thereby recover $d$ common parity bits independent modulo $V$. For the row spaces $U_1,U_2$ of $A,B$,
+\[
+ s+d\le\dim((U_1+V)\cap(U_2+V))\le w+2s-\ell ,
+ \qquad P\ge qM+\max(0,d-s).
+\]
+A linear bit determined by linear readings belongs to their row space. The dimension formula gives the second inequality. With three old bits separately available, isolating a single final bit does not force a surcharge by this bound.
+
+\section{Reading once and reading after addition}\label{sec:merge-price}
+
+Passing an early distinction to both bills has several meanings. For an exact comparison keep the targets $I-D,D$ unchanged. Given paid parts $C^{(1)},C^{(2)}$ and aggregate errors $G,L$ with total $I$, take
+\[
+ G_1=I-D-C^{(1)},\quad G_2=G-G_1,\quad L_1=0,\quad L_2=L .
+\]
+Both nominal targets hold with the same aggregate errors. The decoders in these tests receive no extra readings of the errors.
+
+\subsection{The first extra unit for a common parity}
+
+To recover a Boolean word from exact integer readings, use on each pair of coordinates
+\[
+  \begin{pmatrix}3&6\\-1&-2\end{pmatrix},
+  \qquad\begin{pmatrix}-2&-6\\1&3\end{pmatrix}.
+\]
+Both have rank one and they sum to the identity. The readings $x_1+2x_2$ and $x_1+3x_2$ each distinguish all four words. The total in eight dimensions is 96. With arbitrary multiplicities the same readings admit collisions.
+
+Let $g$ indicate a nonempty proper subset. Require each face to recover $g^\top x\bmod2$ from its own $H_i x$ for all nonnegative integer vectors. Write an integer kernel vector as its positive part minus its negative part. The two parts have equal signals and hence equal target parity. The bit therefore induces a homomorphism from the image group $H_i\mathbb Z^M$ to $\F$. All recoverable parities form a space $V_i$ containing the binary row space of the side. Distinct bits give distinct homomorphisms. The image group is free abelian of rank at most the width of the side. Consequently
+\[
+  \ell\le\dim(V_1+V_2)\le w-\dim(V_1\cap V_2),\qquad P\ge qM+1 .
+\]
+For recovery on the full Boolean cube from binary signals alone, use the two binary row spaces directly, with the same conclusion.
+
+The bound is attained. Write $Q_0=2^q$, choose $g_k=1,\ g_j=0$ and $a\notin\{j,k\}$. Put
+\[
+ t=Q_0e_j+g,\quad u_i=e_i-g_i e_k,\quad v=e_j+Q_0e_k .
+\]
+Pay the first two terms on the first bill and the third on the second:
+\[
+ \sum_{i\notin\{j,k,a\}}u_i e_i^\top,\qquad
+ u_a(e_a^\top+t^\top/2),\qquad
+ (v-Q_0u_a/2)t^\top/Q_0 .
+\]
+The two contributions containing $u_at^\top/2$ cancel, leaving $I+Q_0e_k e_j^\top+e_jg^\top/Q_0$. The last two terms can be cancelled by the aggregate errors. After clearing denominators, row $a$ of the second term and row $j$ of the third both reduce to $g^\top$. The total is $q(M-3)+(q+1)+2q=qM+1$, or 97 at eight rows.
+
+For recovery of the integer count $g^\top x$ from each exact signal, apply the positive and negative parts argument with integer equality. Clear denominators of rational kernel vectors to see that $g^\top$ belongs to both rational row spaces. The aggregate paid rank is at most $w-1$, so \eqref{eq:rankprice} requires at least $qM+q$. Set $P_0=e_k g^\top$ and pay $I+P_0,-P_0$ respectively. Multiply the first output by $g^\top/2$ on the left and negate coordinate $k$ of the second. The exact price at eight rows is 108.
+
+We can now revisit a refund already made. Take $S=\{1,2,3,4\}$ and $g=1_S$ in the order of the eight observation coordinates of Chapter 14. Pay the two nominal targets exactly first. They have ranks four and five, for a total of 108. Sum the first four outputs of the first bill. The broadcast occurs four times, leaving $g^\top x$ modulo two. On the second bill add any one of the first four rows to the last four rows to obtain the same bit. Move the opposite broadcasts out of payment. The paid parts become $P_S,I-P_S$ at 96. The second bill now sees only the last four bits. The very result of the first split has disappeared from that side. If both sides need to retain just that one parity after merging, the construction at 97 applies on the same targets.
+
+\subsection{What does a change at one corner require us to recover?}\label{sec:real-ticket}
+
+Consider the gate price on one verification relation. Among valid addresses for source $x$ take the all-zero fallback and the prescribed addresses carrying valid witnesses as candidates. The lexicographically greatest candidate is the inactive ticket. All other addresses are active. Gate value $d(x,a)=1$ means rejection. A sound gate passes only active tickets, so its original price is
+\[
+      C_d(x)=1+2\,\#\{a:\ a\text{ is active and }d(x,a)=1\}.
+\]
+For the three-literal formula $\Phi(i,j)$ pinning the same variables to $i$ and $j$ in its two blocks, the all-zero ticket is active exactly when $i=j$. Denote its rejection bit by $d_{ij}$. Off the diagonal it must be one. If $d_{ii}=1$ then $C_d(\Phi(i,i))\ge3$. This counts an extra rejection of a live ticket on a single input, without adding charges across sources.
+
+Fix a $b$-bit row label $\lambda$ before the column challenge, with $b<E$. For distinct rows $i,j$ of one label put
+\begin{equation}\label{eq:truth-mask}
+ \begin{aligned}
+ F_{ij}(v)&=\sum_k(d_{ik}+d_{jk})v_k\\
+          &=(1-d_{ii})v_i+(1-d_{jj})v_j\quad\text{in }\F .
+ \end{aligned}
+\end{equation}
+For a column pair $v=e_i+e_t$ with $t\notin\{i,j\}$ three of the four entries are off the diagonal, so $F_{ij}(v)=1-d_{ii}$. If the ticket passes, the four corners must exhibit odd parity. If the same square requires zero parity, the ticket incurs an extra rejection. This specifies the reading needed to direct a sign change to a live ticket. The circuit of Chapter 16 must be located under that reading. An arbitrary negative circuit is not yet this square.
+
+\subsection{Two units that appear only after merging}\label{sec:two-pairs}
+
+Let $M=8,q=12$. Two advance bits group the rows as $(1,2),(3,4),(5,6),(7,8)$. Suppose first that no live diagonal ticket is rejected. The four row differences form
+\[
+        \Gamma(v)=(v_1+v_2,v_3+v_4,v_5+v_6,v_7+v_8).
+\]
+A single column pair gives 29 masks of weight zero or two. Adding two pairs first gives 99 masks of weight zero, two or four. Require each face independently to recover $\Gamma$ from \emph{its own merged signal}. The row pair to be queried may be specified. No column identity, prior signals or history is provided separately. Decoding each input before adding changes the price.
+
+Every even mask is a sum of two even masks of weight at most four. Correctness on the 99 inputs thus forces $\Gamma$ to vanish on the even kernel of each signal. Indeed if $u+v$ is in that kernel, the decoder sees the same reading at $u,v$, so $\Gamma(u)=\Gamma(v)$. On the even subspace $W$ the three independent components of $\Gamma$ therefore belong to the intersection of the restricted row spaces. The joint rank falls by at most one from $\ell$, giving $3\le w-\ell+1$. Lemma \ref{lem:cross-price} gives $P\ge98$.
+
+For attainment let a unimodular transformation $V$ replace each odd-numbered coordinate by its pair sum and retain the even coordinate. In the new basis use $(k,j,a)=(1,2,6),(3,4,8)$. For each triple set $t=Q_0e_j+e_k$ and pay respectively
+\[
+ e_a(2e_a+t)^\top/2,\qquad
+       (e_j+Q_0e_k-Q_0e_a/2)t^\top/Q_0 .
+\]
+Add projection 5 to the first bill and projection 7 to the second. Each triple sums to its identity plus $Q_0e_ke_j^\top+e_j e_k^\top/Q_0$. Conjugating each term back as $V^{-1}CV$ leaves the large terms on their lattice and the small terms on disjoint supports of amplitude at most $1/Q_0$. After denominator clearing both sides obtain new coordinates 1 and 3 and each has 5 or 7. The four components sum to zero, so each side recovers the fourth. The price is $2[(q+1)+2q]+2q=98$.
+
+For single pairs take the integer matrix $U$ with columns given by these binary masks, low bit first:
+\[
+                       3,\ 12,\ 245,\ 1,\ 48,\ 192,\ 95,\ 16 .
+\]
+The determinant has absolute value one. Conjugate complementary coordinate projections of rank four by this matrix, taking the first four columns for the first kernel and the last four for the second. The bills sum to $I$ and cost 96. For either kernel enumerate the sixteen binary sums of its four columns. Every sum of even weight at most four has $\Gamma=0$, proving readability on all 29 single inputs. With two pairs merged the first side cannot distinguish masks $120,129$ and the second cannot distinguish $46,65$, although the required readings differ.
+
+\begin{table}[!htb]\centering\small
+\caption{Eight rows at precision twelve. Four retention requirements on the same nominal targets}\label{eq:price-split}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Quantity each side must recover from its own signal & Minimum\\\midrule
+Four differences on a single pair, decoded separately & 96\\
+One common nontrivial parity for arbitrary multiplicities & 97\\
+Four differences, two column pairs merged before decoding & 98\\
+One common nontrivial integer count for arbitrary multiplicities &108\\\bottomrule
+\end{tabularx}
+\end{table}
+The rows of Table \ref{eq:price-split} vary the recovery obligation. The second does not require the four differences, nor does the third require integer counts. The final 108 and the earlier 108 for exact individual bills come from different constraints.
+
+\section{Two marked edges after a turn and a double exit}\label{sec:dual-exit}
+
+We can now state the two expectations behind turning the bag. If the right angle disappears and its missing corner is a live ticket that should have passed, then $C_d\ge3$. If the right angle survives and both sides at the same history must add before decoding the two differences, the eight-row four-pair example gives $98>96$. The first branch must still identify the missing corner with rejection of a live ticket. The second must make the surviving crossing constrain the time of decoding. Absence of an extra rejection does not by itself make every algebraic crossing a legal input. We first count in general and then reduce the two requirements to one test.
+
+Let the advance labels have $K$ nonempty groups. Suppose $j$ live diagonal tickets are rejected and $G$ is the set of other rows. Soundness makes the passage matrix diagonal with diagonal $1_G$. Taking all differences of two rows in one group gives a space of dimension
+\[
+ r=|G|-\#\{U:U\text{ is a label group and }U\subseteq G\}.
+\]
+In a fully passing group the differences span its even subspace. In every other group a zero row supplies a reference for each passing unit vector. Upon restriction to even masks only the all-ones direction can disappear. Thus $s=r-\eta$ dimensions are needed, where $\eta=1$ exactly when $j=0$ and every group has even size, and is zero otherwise. By the preceding argument, whenever the two sides can recover all differences independently after merging,
+\[
+ P-qM\ge\max(0,s-1),\qquad
+ \begin{cases}
+  P-qM\ge M-K-2,&j=0,\\
+  P-qM+j\ge M-K,&j>0 .
+ \end{cases}
+\]
+This is a trade-off under one set of extra obligations. The second line uses the fact that with a rejection at most $K-1$ groups pass in full. The number $j$ counts distinct inputs. Gate price is still measured on each instance separately.
+
+\subsection{Testing a single ticket}\label{sec:one-real-ticket}
+
+We need not first find an entire decoder. Ask just whether the merged answer vanishes when the same even mask is completely invisible on one side.
+
+\begin{theorem}[Locating a ticket and preserving one zero at equality]\label{thm:dual-exit}
+Let $E\ge3$. Fix any $b<E$ advance label bits and any numbering of rows. If the same accurate decomposition costs $P=qM$, one can choose $i,j,v$ before choosing the sound gate, with
+\begin{equation}\label{eq:blind-corner}
+ \lambda(i)=\lambda(j),\quad v\in W,\quad
+ (Av=0\ \lor\ Bv=0),\quad v_i=1,\quad v_j=0 .
+\end{equation}
+At this location every sound gate satisfies $F_{ij}(v)=1-d_{ii}$. Thus agreement with the merged answer of the empty mask on the blind side gives $C_d(\Phi(i,i))\ge3$. At an arbitrary price assume the accurate decomposition satisfies
+\[
+ \mathcal Z:\quad\forall i,j,\ \lambda(i)=\lambda(j),\ i\ne j,\quad
+ \forall v\in W,\quad
+           (Av=0\ \lor\ Bv=0)\Rightarrow F_{ij}(v)=0 .
+\]
+Then for the same decomposition and gate,
+\begin{equation}\label{eq:gate-or-excess}
+ \mathcal Z\quad\Longrightarrow\quad
+ \left(\exists i,\ C_d(\Phi(i,i))\ge3\right)\ \lor\ P>qM .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lemma \ref{lem:cross-price} the two row spaces form a direct sum on the whole Boolean space at equality. On the even subspace the restricted row spaces intersect in at most one dimension, since the quotient removes only the all-ones direction. If \eqref{eq:blind-corner} had no witness, interchanging the rows would show that every within-group difference $v_i+v_j$ vanishes on both even kernels. All such differences would then belong to both restricted row spaces on $W$.
+
+But $K\le M/2$. Pairing rows within each group leaves at most $K$ unmatched. We may choose two disjoint same-label pairs and one position $t$ outside those four rows. Pair the first row of either pair with $t$ to obtain even masks giving $(1,0),(0,1)$ on the two differences. The intersection would have dimension at least two, a contradiction. Thus the location can be chosen from the labels, numbering and quotation alone. Substituting in \eqref{eq:truth-mask} gives the gate conclusion. Away from equality the original lower bound already gives strict excess.
+\end{proof}
+
+Condition $\mathcal Z$ asks only for agreement with the empty mask in one kind of test. Even here merging must precede decoding. The value 98 has a specific eight-row domain, a four-pair grouping and a two-sided merging obligation. The second branch of \eqref{eq:gate-or-excess} asserts only strict excess in general.
+
+\subsection{One gate exhibiting a twist without an extra rejection}\label{sec:gate-control}
+
+Construct one fixed polynomial-time gate sound on all sources. Pass a noncandidate address directly. For a candidate seek a strictly larger legal candidate in lexicographic order and pass only if one is found. One larger candidate suffices for soundness. Missing an available choice cannot cause the greatest candidate to pass.
+
+For every allowed witness length scan the input, assign the values forced by unit conditions and set free bits to one. Admit only outputs passing the original verifier to the menu. On $\Phi(i,j)$ this gives the greatest witness of each feasible length. Start the address with one, double each payload bit, use delimiter $10$ and pad with ones to the prescribed width. Of the two terminating delimiters $10$ is larger than $01$. Comparing the full addresses across lengths with the zero fallback yields the greatest candidate on the equality family. This gate $d_*$ requires only the actual public word and address and costs one on every $\Phi(i,j)$ at every scale. The unit scan is not claimed to solve arbitrary formulas.
+
+Apply the release set $S$ of Chapter 16 to this gate. Supply $\Phi(i,t)$ on locked rows and $\Phi(i,i)$ on released rows. Take the passage bit $R_S(i,t)$ at the zero address, then the kernel test on eight selected positions. Indexing by these positions themselves gives
+\[
+  R_S(i,t)=[i\in S\lor i=t],\qquad
+  K_S(i,j)=[\exists t\ne j,\ R_S(i,t)=1] .
+\]
+Before releasing the first corner $k$, $R_S(k,k)=1$ and none of the seven other columns can substitute. Afterwards the old ticket still passes and all seven others can substitute. Thus $K_S(k,k)$ changes from zero to one. In the first-row eight-corner example the kernel changes from $\mathtt{0x001}$ to $\mathtt{0x6EA}$ with gate price one throughout. The twist detects availability of a different column. Rejection of the original ticket is a different event.
+
+Use the two rank-four projections above to price the same nominal targets. They still cost 96. For rows 1 and 2, masks 120 and 129 both give 143 on the first face while the required merged answers are zero and one respectively. Their XOR is mask 249 on columns $1,4,5,6,7,8$. Thus $Av=0$ but $F_{12}(v)=1$. Decoding individual challenges before addition can still exploit the distinction between the original replies. Given only the merged paid signal, that distinction is gone. We have returned to the question of what was copied onto the palm before the sheet was folded.
+
+\subsection{Returning to the common input of Chapter 1}\label{sec:outside-menu}
+
+Patch $d_*$ on a finite list of exceptional inputs with the exact answers on all their valid tickets. This is still a fixed polynomial-time program sound everywhere. Thus a law tested solely through answers on the equality family and finitely many extra inputs must allow this patched gate. Its answers there coincide with the ideal exact ones. To draw a further constraint from the same program's global correctness, we return to the original order allowing the counterexample to depend on the program.
+
+Fix the original board construction, any finite menu $\mathcal D$ of globally sound gates and a finite exceptional set $S_0$. Combine the patched gate with that menu, rejecting only on unanimous rejection. If this gate misses a live zero ticket, the source lies outside the equality family and $S_0$, and every member incurs at least three on the same ticket. Conversely, if the combined gate passes the zero ticket on every satisfiable source, soundness makes its decision exact. Under the selection obstruction of Chapter 1 we may therefore write the evidence sought as
+\[
+\begin{gathered}
+ \forall\mathcal D,S_0\ \exists x,w,\quad
+ x\notin S_0\cup\{\Phi(i,j):i,j\text{ of equal length}\},\qquad R(x,w),\\
+ \forall d\in\mathcal D,\quad d(x,0^{2|x|+6})=1,\qquad C_d(x)\ge3 .
+\end{gathered}
+\]
+Here $R$ is the original three-literal verifier. A single exact gate as a one-element menu would refute this display. The transfer controls where a counterexample must occur. The original double exit has brought us to a specific question. Which distinctions must the final action crossing the net merge before the two faces read them back, and what may each face retain before the merger?
+

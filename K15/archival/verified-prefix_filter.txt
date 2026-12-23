@@ -1,0 +1,7 @@
+Fixed length 78 : F has witness 0001 then zeros; (generated, types, kept) [(2, 2, 2), (4, 1, 0)]
+Every genuine output must begin 00 or 10; either would violate a two-row test at this level.
+First four bits alone: frontier empty at depth 6
+Additional prefix mark for 0000 then zeros: 78 levels, success False
+Additional prefix mark for 0001 then zeros: 78 levels, success True
+Toy mark-preservation and soundness checks: 6144
+PASS: a fixed low-level failure is not an all-level argument.

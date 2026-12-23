@@ -1,0 +1,119 @@
+{
+  "exhaustive": {
+    "families": 65535,
+    "changes": 343552,
+    "chosen_gains": 382976,
+    "requiring_restoration": 152064,
+    "pinned_losses": 506304
+  },
+  "example": {
+    "all_maximal": true,
+    "old": "AB",
+    "submitted": "RS",
+    "gain_kept": "R",
+    "improved": "AR",
+    "forced_loss": "B",
+    "can_keep_R_and_B": true,
+    "can_keep_A_R_B": false
+  },
+  "physical_slots": [
+    {
+      "width": 8,
+      "slot_and_companion": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ]
+      ]
+    },
+    {
+      "width": 16,
+      "slot_and_companion": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          16,
+          9
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+\sect{Quantifier comparisons and two small examples}
+Let \(s\) denote a supply, and \(u\) the original two-bill object using its kernel.
+\begin{align}
+\Rone:\quad &\operatorname{Nonempty}(\Supply)\ \Longrightarrow\nonumber\\
+ &\exists s:\Supply,\ \exists n,q,\ \exists u:\operatorname{Joint}(s,n),\quad
+ n>0\land q\ge12n\land\Acc_q(u)\land\Cost_q(u)<q\,2^{3n}.\label{eq:r1}
+\end{align}
+Write \(\mathsf{Discounted}\) for the consequent. It asks for the existence of a supply in the conclusion. It does not require an algorithm for every input supply. Our equality result holds on any given supply, but still lacks the strict inequality.
+
+By \eqref{eq:lower} we have \(\neg\mathsf{Discounted}\), so
+\[
+ \Rone\ \Longleftrightarrow\ \neg\operatorname{Nonempty}(\Supply)
+       \ \Longleftrightarrow\ \sepP .
+\]
+For the second equivalence, collapse provides a fixed reader, and a fixed correct reader decides the NP-complete prefix language. 
+
+\sub{One pair under ten public transformations}
+Take a family \(\mathcal F\) of ten fixed public maps. One prints the new intermediate board of Chapter 7, one prints the original raw \bits{01} request, and eight print the four six-bit requests in each of the two directions. Fix any legal layout and anchor. An equivalent target is
+\begin{equation}\label{eq:ports}
+ \forall B\ \exists k\ge B\ \exists x,y,\quad
+ \begin{aligned}
+ &|x|=|y|,\quad x\in\SAT,\quad y\notin\SAT,\\
+ &\forall f\in\mathcal F,\quad\Sig_k(f(x))=\Sig_k(f(y)).
+ \end{aligned}
+\end{equation}
+Assuming separation first, finitely many applications of Theorem \ref{thm:level} pull the tests back to the same pair of equally long source words and give \eqref{eq:ports}. Conversely, given a supply, choose \(B\) to be its reader level. The old raw \bits{01} request alone separates the signs. The strengthened formal version also specifies forced replies on both batches and requires the old complete board that leaked the answer in Chapter 7 to be distinguishable at that level. This is compatible with equal signatures on the old raw requests, since the input words differ.
+
+\section{Two assertions about the very same quotation}
+Reduce the argument to one quotation. Keep the original supply, scale, accuracy and prices. Write $C^{(1)},C^{(2)}$ for the two paid matrices of this quotation. Given $s,n,q,u$, put
+\[
+\begin{aligned}
+ B(u)&:\quad \Cost_q(u)<qM+q,\\
+ X(u)&:\quad \rk(C^{(1)}+C^{(2)})<
+                     \rk C^{(1)}+\rk C^{(2)} .
+\end{aligned}
+\]
+By Theorem \ref{thm:rankprice} no accurate quotation can satisfy both $B$ and $X$. The original strict discount problem admits the following formulation in terms of a common witness.
+
+\begin{proposition}[One quotation must bear both obligations]\label{thm:lastpair}
+Under the original definitions the following statements are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $\Rone$ holds.
+\item If a supply exists, there are a supply $s$, a positive integer $n$, a precision $q\ge12n$ and an accurate $u:\operatorname{Joint}(s,n)$ satisfying $B(u)$ and $X(u)$ together at $M=2^{3n}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By (ii), a supply would violate the aggregate rank bound. Thus no supply exists and \eqref{eq:r1} follows. Conversely (i) together with $\neg\mathsf{Discounted}$ excludes a supply, making the antecedent of (ii) false. This last direction constructs no quotation. The equivalence holds because each consequent is impossible.
+\end{proof}
+
+\section{\bi{可以手算的两行例子}{A two-row check by hand}}
+\noindent\bi{取 \(E=1,M=2,q=4\)，令两段历史相同，即 \(D=0\)。这个最小例子只使用 \bi{独立的矩阵模型}{standalone matrix model}。原 \bi{联合模型}{joint model} 要求 \(E=3n\)，其首个正规模是八行。}{Set \(E=1,M=2,q=4\) and use identical histories, so \(D=0\). This smallest example concerns \bi{独立的矩阵模型}{standalone matrix model}. The original \bi{联合模型}{joint model} requires \(E=3n\) and its first positive scale has eight rows.}
+\[
+ \underbrace{\begin{pmatrix}1\\16\end{pmatrix}
+   \begin{pmatrix}1&1/16\end{pmatrix}}_{C}
+ +\underbrace{\begin{pmatrix}0&0\\-16&0\end{pmatrix}}_{G}
+ +\underbrace{\begin{pmatrix}0&-1/16\\0&0\end{pmatrix}}_{L}
+ =\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+\bi{第一笔取图示分解，第二笔为空。左下角的 16 被大误差消去，右上角的 \(1/16\) 被小误差消去。把 \(C\) 乘以 16 才能清掉分母，故宽度一的价格是 \((4+4)\cdot1=8\)。直接支付单位阵的价格也是 \((4+0)\cdot2=8\)。当小误差界改成 \(1/32\) 时，图中分解失效。定理 \ref{thm:spectrum} 还排除了所有别的一列等价分解。}{Use the displayed decomposition for the first bill and an empty second bill. The large error cancels the lower-left 16. The small error cancels the upper-right \(1/16\). Clearing denominators of \(C\) needs a factor of 16, so the one-column price is \((4+4)\cdot1=8\). Paying for the identity directly also costs \((4+0)\cdot2=8\). At a small-error limit of \(1/32\) the displayed decomposition fails. Theorem \ref{thm:spectrum} also rules out every other one-column optimum.}
+
+\par\smallskip
+\noindent\bi{作为另一个快速检查，取 \(E=3,q=12\)。总宽度为 \(w=1,\ldots,8\) 时，旧精度等号处必须支付的高度费如下。第二行加第三行恒为 96。}{As a second quick check let \(E=3,q=12\). At the original accuracy an optimum of width \(w=1,\ldots,8\) must pay the following height cost. The last two rows always sum to 96.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(w\)&1&2&3&4&5&6&7&8\\
+\midrule
+\(qw\)&12&24&36&48&60&72&84&96\\
+\(H=q(M-w)\)&84&72&60&48&36&24&12&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+

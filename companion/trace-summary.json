@@ -1,0 +1,118 @@
+{
+  "mode": "assembled sources",
+  "totals": {
+    "source_lines": 4503,
+    "units": 1641,
+    "withdrawn_units": 15,
+    "displays": 348,
+    "retained_displays": 346,
+    "labels": 422,
+    "retained_labels": 418
+  },
+  "handling": {
+    "chapter-heading": 10,
+    "matched": 1583,
+    "recast": 21,
+    "recast-heading": 3,
+    "relocated": 2,
+    "notation-updated": 1,
+    "removed-by-author": 15,
+    "related-argument": 2,
+    "recast-together": 2,
+    "acknowledgments": 2
+  },
+  "by_chapter": {
+    "1": {
+      "source_lines": 205,
+      "units": 69,
+      "withdrawn_units": 0,
+      "displays": 15,
+      "retained_displays": 15,
+      "labels": 22,
+      "retained_labels": 22
+    },
+    "2": {
+      "source_lines": 202,
+      "units": 73,
+      "withdrawn_units": 0,
+      "displays": 13,
+      "retained_displays": 13,
+      "labels": 19,
+      "retained_labels": 19
+    },
+    "3": {
+      "source_lines": 163,
+      "units": 58,
+      "withdrawn_units": 0,
+      "displays": 12,
+      "retained_displays": 12,
+      "labels": 16,
+      "retained_labels": 16
+    },
+    "4": {
+      "source_lines": 473,
+      "units": 158,
+      "withdrawn_units": 0,
+      "displays": 41,
+      "retained_displays": 41,
+      "labels": 41,
+      "retained_labels": 41
+    },
+    "5": {
+      "source_lines": 375,
+      "units": 142,
+      "withdrawn_units": 0,
+      "displays": 28,
+      "retained_displays": 28,
+      "labels": 30,
+      "retained_labels": 30
+    },
+    "6": {
+      "source_lines": 270,
+      "units": 100,
+      "withdrawn_units": 0,
+      "displays": 24,
+      "retained_displays": 24,
+      "labels": 32,
+      "retained_labels": 32
+    },
+    "7": {
+      "source_lines": 1409,
+      "units": 499,
+      "withdrawn_units": 0,
+      "displays": 116,
+      "retained_displays": 116,
+      "labels": 119,
+      "retained_labels": 119
+    },
+    "8": {
+      "source_lines": 718,
+      "units": 268,
+      "withdrawn_units": 15,
+      "displays": 53,
+      "retained_displays": 51,
+      "labels": 75,
+      "retained_labels": 71
+    },
+    "9": {
+      "source_lines": 357,
+      "units": 142,
+      "withdrawn_units": 0,
+      "displays": 23,
+      "retained_displays": 23,
+      "labels": 36,
+      "retained_labels": 36
+    },
+    "10": {
+      "source_lines": 331,
+      "units": 132,
+      "withdrawn_units": 0,
+      "displays": 23,
+      "retained_displays": 23,
+      "labels": 32,
+      "retained_labels": 32
+    }
+  },
+  "source": "K15 original ten chapters",
+  "location_scope": "TeX source lines, not printed folios. Recast or related arguments are not a promise of verbatim reproduction."
+}

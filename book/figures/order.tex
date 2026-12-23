@@ -1,0 +1,60 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  woHead/.style={font=\sffamily\bfseries\fontsize{10}{11}\selectfont,inner sep=1pt},
+  woNum/.style={font=\sffamily\fontsize{9.2}{10.4}\selectfont,inner sep=1pt}]
+\foreach \s/\title in {0/{\bi{先固定查询，再等待}{Fix the query and wait}},7.94/{\bi{先固定时刻，再取超滤}{Fix the time and test membership}}}{
+ \begin{scope}[shift={(\s,0)}]
+  \node[woHead,anchor=west] at (0,6.98){\title};
+  \draw[wire,line width=.6pt] (0,6.63)--(7.13,6.63);
+  \node[tag] at (.39,6.18){\(j\backslash t\)};
+  \foreach \i in {1,...,7}{
+   \node[woNum,text=soft] at (.61+.64*\i,6.18){\(\i\)};
+   \node[woNum,text=soft] at (.39,6.14-.64*\i){\(\i\)};
+  }
+  \node[woNum,text=soft] at (5.86,6.18){\(\cdots\)};
+  \node[woNum,text=soft] at (.39,1.02){\(\vdots\)};
+  \foreach \j in {1,...,7}{
+   \foreach \t in {1,...,7}{
+    \begin{scope}[shift={(.61+.64*\t,6.14-.64*\j)}]
+     \ifnum\t<\j
+       \fill[ink!3] (-.30,-.30) rectangle (.30,.30);
+     \else
+       \fill[sea!10] (-.30,-.30) rectangle (.30,.30);
+     \fi
+    \end{scope}
+   }}
+  \draw[soft!60,line width=.7pt] (.93,5.82)--(.93,1.34) (.93,5.82)--(5.41,5.82);
+  \draw[sea!78,line width=.85pt] (.93,5.18)--++(.64,0)--++(0,-.64)--++(.64,0)--++(0,-.64)--++(.64,0)--++(0,-.64)--++(.64,0)--++(0,-.64)--++(.64,0)--++(0,-.64)--++(.64,0)--++(0,-.64)--++(.64,0);
+  \foreach \j in {1,...,7}{
+   \foreach \t in {1,...,7}{
+    \ifnum\t<\j
+     \draw[wire,line width=.57pt] (.61+.64*\t,6.14-.64*\j) circle[radius=.058];
+    \else
+     \fill[sea] (.61+.64*\t,6.14-.64*\j) circle[radius=.074];
+    \fi}}
+  \foreach \t in {1,2,4,5,6,7}{
+   \node[text=soft] at (.61+.64*\t,1.03) {\(\vdots\)};
+   \node[text=soft] at (5.84,6.14-.64*\t) {\(\cdots\)};}
+ \end{scope}}
+% The same success table is inspected along two different axes.
+\node[text=soft] at (2.53,1.03){\(\vdots\)};
+\draw[defense,line width=1pt] (.955,3.92) rectangle (5.40,4.52);
+\draw[defense,line width=.87pt,dashed,-Stealth] (5.42,4.22)--(6.23,4.22);
+\fill[defense] (6.60,4.22) circle[radius=.24];
+\node[text=white] at (6.60,4.22){\(\mathbf1\)};
+\node[text=defense,woNum] at (6.57,4.86){\(t\to\infty\)};
+\node[text=soft] at (13.78,4.22) {\(\cdots\)};
+\draw[defense,line width=1pt] (10.17,1.36) rectangle (10.77,5.80);
+\draw[defense,line width=.87pt,dashed,-Stealth] (10.47,1.34)--(10.47,.80);
+
+\draw[defense,fill=white,line width=1pt] (10.47,.49) circle[radius=.24];
+\node[text=defense] at (10.47,.49){\(\mathbf0\)};
+\node[woNum,text=defense,anchor=west] at (11.00,.51) {\(H_3\notin\mathcal U\)};
+\node[text=defense,anchor=west] at (.87,.43) {\(t\ge j\ \Rightarrow\ x_j\in H_t\)};
+\draw[wire,line width=.58pt] (0,-.03)--(7.13,-.03) (7.94,-.03)--(15.07,-.03);
+\node at (3.54,-.50){\(\{x_j:\forall^{\ast} t,\ x_j\in H_t\}=X\in\mathcal U\)};
+\node at (11.51,-.50){\(\forall t,\quad H_t=\{x_1,\ldots,x_t\}\notin\mathcal U\)};
+\end{tikzpicture}
+\figcap{order}{\bi{取可数无限集 \(X=\{x_1,x_2,\ldots\}\) 上的自由超滤 \(\mathcal U\)。两图取同一张表中的前七行七列，实点表示 \(x_j\in H_t\)。沿任一行，最终全为实点。沿任一列，实点只有有限个。因而在这个例子中 \(H_{\rm time}=1\)，\(H_{\rm space}=0\)。}{Let \(\mathcal U\) be a free ultrafilter on a countably infinite set \(X=\{x_1,x_2,\ldots\}\). Both panels show the first seven rows and columns of the same table. Solid dots mark \(x_j\in H_t\). Every row is eventually solid, but each column has only finitely many solid dots. Hence \(H_{\rm time}=1\) and \(H_{\rm space}=0\) in this example.}}
+\end{figure}

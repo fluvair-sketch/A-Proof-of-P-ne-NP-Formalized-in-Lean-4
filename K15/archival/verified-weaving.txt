@@ -1,0 +1,12 @@
+GF(4096): modulus 0x1053, zeta = 0x2
+F8:    000 001 3a8 3a9 4ae 4af 706 707
+kappa: 081 0fe d1a 914 b0f 407 9f5 28d
+Face equation: 128 odd fillings x 128 even supports;
+  only the full support passes for each filling.
+Directions: 63 nonzero pairs from 17,920 choices;
+  23,224,320 complete tables per odd filling.
+List bounds: a=2, d=2, all 2,825 subspaces checked.
+List bounds: a=2, d=3, all 417,199 subspaces checked.
+  r=3: left factors [1], labels [1, 2, 4, 7].
+  r=3: left factors [1, 2], labels [1, 2, 4].
+All finite checks passed.

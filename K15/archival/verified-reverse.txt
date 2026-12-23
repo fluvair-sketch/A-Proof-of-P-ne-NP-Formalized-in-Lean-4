@@ -1,0 +1,42 @@
+Exhaustive odd cycles 3,5,...,15: both inverses and both bit circuits OK
+GF(128), 0x83: ranks A,B,C = 63,63,63; rerandomization identity OK
+Deterministic 63-bit words: 131 round trips OK
+Exact ANF: chi is a permutation; 63 independent degree-32 heads; 2^63 records/code
+ANDs for h: legal record 0, x 1, c 31
+ANDs for whole words: record -> c 0, x -> c 63, c -> x 93
+Wire spaces modulo affine: ranks (31, 31, 61); intersection = span of [h]
+Stage costs V_j and L_j: j ANDs, 0 <= j <= 31 (degree on L_j, circuit on V_j)
+31x31 rows in hex, low bit = column 1; M(g)=M(d)=P, D=upgrades
+   1  7fffffff  00000001
+   2  7ffffffe  00000002
+   3  7ffffffc  00000004
+   4  7ffffff8  00000008
+   5  7ffffff0  00000010
+   6  7fffffe0  00000020
+   7  7fffffc0  00000040
+   8  7fffff80  00000080
+   9  7fffff00  00000100
+  10  7ffffe00  00000200
+  11  7ffffc00  00000400
+  12  7ffff800  00000800
+  13  7ffff000  00001000
+  14  7fffe000  00002000
+  15  7fffc000  00004000
+  16  7fff8000  00008000
+  17  7fff0000  00010000
+  18  7ffe0000  00020000
+  19  7ffc0000  00040000
+  20  7ff80000  00080000
+  21  7ff00000  00100000
+  22  7fe00000  00200000
+  23  7fc00000  00400000
+  24  7f800000  00800000
+  25  7f000000  01000000
+  26  7e000000  02000000
+  27  7c000000  04000000
+  28  78000000  08000000
+  29  70000000  10000000
+  30  60000000  20000000
+  31  40000000  40000000
+31 -> 1 on L_1: values 0001, XOR 1; full-space degree 32 -> 2, lambda_31 1 -> 0
+PASS: all finite certificates and regression tests

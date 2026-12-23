@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="284" viewBox="0 0 1140 284" role="img" aria-labelledby="title desc">
+<title id="title">One public question. Two choices of witness.</title>
+<desc id="desc">For fixed public input 00, two auxiliary words produce different reverse targets. On 11 the selected witness changes, while the original verifier still accepts.</desc>
+<rect width="1140" height="284" rx="17" fill="#102938"/>
+<g font-family="Arial, sans-serif" fill="#f7f7ef">
+<text x="42" y="45" font-size="15" font-weight="bold" fill="#80dcca" letter-spacing="2.3">CHAPTER 18   /   A FOUR-INPUT TEST</text>
+<g font-family="Georgia,serif" font-size="39"><text x="42" y="108">A witness disappears.</text><text x="42" y="156">Does the verifier reject?</text></g>
+<text x="43" y="214" font-size="20" fill="#e7eeeb">Fix x = 00. Change only the diagnostic word y.</text>
+<text x="43" y="246" font-size="20" fill="#80dcca">The selected witness changes. Acceptance survives.</text>
+<g transform="translate(563,36)"><rect width="537" height="212" rx="12" fill="#173947"/>
+<g font-size="17" font-weight="bold" text-anchor="middle" fill="#c6d9df"><text x="39" y="38">x</text><text x="107" y="38">y</text><text x="191" y="38">Target</text><text x="322" y="38">Selection</text><text x="463" y="38">Original</text></g>
+<path d="M20 55H517M20 120H517" stroke="#40606b"/>
+<g font-family="monospace" font-size="24" text-anchor="middle">
+<text x="39" y="96">00</text><text x="107" y="96">01</text><text x="191" y="96">0</text>
+<text x="39" y="165">00</text><text x="107" y="165">11</text><text x="191" y="165" fill="#ffc677" font-weight="bold">1</text></g>
+<g font-size="21" text-anchor="middle"><text x="322" y="96">Keep</text><text x="322" y="165" fill="#ffc677">Switch</text><text x="463" y="96" fill="#80dcca">Accept</text><text x="463" y="165" fill="#80dcca">Accept</text></g>
+</g></g></svg>

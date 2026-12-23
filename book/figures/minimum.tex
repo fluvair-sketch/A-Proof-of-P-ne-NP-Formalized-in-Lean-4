@@ -1,0 +1,68 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ every node/.style={text=ink,inner sep=0pt,font=\sffamily\fontsize{9.4}{11.4}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (15.36,6.88);
+\node[anchor=west,font=\sffamily\bfseries\small] at (.06,6.61){\bi{等价线}{Equal-price lines}\enspace \(J_R(k,d)\)};
+\node[anchor=west,font=\sffamily\bfseries\small] at (8.94,6.61){\bi{固定总宽度}{Fixed total width}\enspace \(w=5\)};
+\draw[wire,line width=.6pt] (8.54,.32)--(8.54,6.06);
+\begin{scope}[shift={(.69,.82)},x=.74cm,y=.494cm]
+ % Admissible lattice is w >= k. The coloured diagonals lie in that half-plane.
+ \fill[ink!5] (.5,.5)--(8.5,.5)--(8.5,8.5)--cycle;
+ \fill[amber!10] (0,4.62) rectangle (8.5,5.38);
+ \foreach \i in {1,...,8}{
+   \draw[wire!65,line width=.4pt] (\i,.5)--(\i,10);
+   \node[below=4pt] at (\i,.5) {\(\i\)};
+ }
+ \foreach \i in {1,...,10}{
+   \draw[wire!65,line width=.4pt] (0,\i)--(8.5,\i);
+   \node[anchor=east,xshift=-4pt] at (0,\i) {\(\i\)};
+ }
+ \draw[ink,line width=.75pt,-Stealth] (0,.5)--(8.69,.5) node[anchor=west,xshift=4pt] {\(k\)};
+ \draw[ink,line width=.75pt,-Stealth] (0,.5)--(0,10.68) node[anchor=east,xshift=-4pt] {\(w\)};
+ \draw[ink,line width=.8pt,dashed] (0,5)--(8.4,5);
+ \node[anchor=west] at (8.48,5){\(w=5\)};
+ \node[fill=ink!5,text=soft,inner sep=1pt] at (6.65,2.43){\(w<k\)};
+ \foreach \d/\col/\val in {0/sea/96,1/barrier/108,2/defense/120}{
+   \draw[\col,line width=1.18pt] (1,1+\d)--(8,8+\d);
+   \node[text=\col,anchor=west] at (8.42,8+\d){\(\val\)};
+   \foreach \i in {1,...,8}{
+     \begin{scope}[shift={(\i,\i+\d)}]
+     \ifnum\d=0
+       \fill[sea,draw=white,line width=.45pt] (0,0) circle[radius=2.55pt];
+     \fi
+     \ifnum\d=1
+       \draw[barrier,fill=white,line width=1.03pt] (-.105,-.157) rectangle (.105,.157);
+     \fi
+     \ifnum\d=2
+       \fill[defense,draw=white,line width=.45pt] (0,.235)--(.157,0)--(0,-.235)--(-.157,0)--cycle;
+     \fi
+     \end{scope}
+   }
+   \pgfmathtruncatemacro{\bmk}{5-\d}
+   \draw[\col,line width=.69pt] (\bmk,5) circle[radius=5.28pt];
+ }
+ \fill[white] (.20,7.34) rectangle (1.966,9.993);
+ \node[anchor=west,text=defense] at (.44,9.77){\(d=2\)};
+ \node[anchor=west,text=barrier] at (.44,8.76){\(d=1\)};
+ \node[anchor=west,text=sea] at (.44,7.75){\(d=0\)};
+ \fill[defense] (1.73,10.005)--(1.887,9.77)--(1.73,9.535)--(1.573,9.77)--cycle;
+ \draw[barrier,line width=1.03pt,fill=white] (1.625,8.603) rectangle (1.835,8.917);
+ \fill[sea] (1.73,7.75) circle[radius=2.55pt];
+\end{scope}
+% Compare three ranks on exactly the same width-five section.
+\foreach \k/\h/\total/\bmcol/\y in {3/60/120/defense/5.08,4/48/108/barrier/3.48,5/36/96/sea/1.88}{
+ \node[anchor=west] at (8.99,\y+.49){\(k=\k\)};
+ \node[anchor=east,text=\bmcol] at (15.04,\y+.49){\(\textcolor{sea}{60}+\textcolor{amber}{\h}=\total\)};
+ \fill[ink!5] (8.99,\y-.22) rectangle (15.04,\y+.22);
+ \fill[sea] (8.99,\y-.22) rectangle (12.015,\y+.22);
+ \fill[amber!82] (12.015,\y-.22) rectangle ({12.015+\h*6.05/120},\y+.22);
+ \foreach \j in {1,...,9}{\draw[white,line width=.69pt] ({8.99+.605*\j},\y-.23)--++(0,.46);}
+}
+\draw[soft,line width=.63pt] (12.015,1.55)--(12.015,1.41)--(8.99,1.41)--(8.99,1.55);
+\node[text=sea] at (10.50,1.10) {\bi{宽度费}{Width cost}\ \(\,qw\)};
+\node[text=amber] at (13.54,1.10) {\bi{高度费}{Height cost}\ \(\,H\)};
+\node at (12.02,.46) {\(\displaystyle H_{\min}=12(8-k)\)};
+\end{tikzpicture}
+\figcap{minimum}{\bi{八阶板上的最低价，\(q=12\)。左图各点的纵坐标是总宽度 \(w\)，与合计秩 \(k\) 之差即为冗余 \(d\)。同一斜线上的最低价相同。右图取虚线上圈出的三点。固定宽度为五，合计秩每增加一，最低高度费便减少 \(12\)。}{Minimum price for \(M=8\) and \(q=12\). On the left, the difference between total width \(w\) and aggregate rank \(k\) gives the surplus \(d\). Each diagonal has a constant price. The right panel takes the three circled points on the dashed line. At width five, each unit increase in rank reduces the minimum height cost by \(12\).}}
+\end{figure}

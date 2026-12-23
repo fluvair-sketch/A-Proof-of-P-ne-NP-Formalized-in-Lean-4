@@ -1,0 +1,200 @@
+\begin{figure}[!p]
+\centering
+\begin{tikzpicture}[
+ x=.0134cm,y=-.0134cm,draw=black,line width=.785pt,line cap=round,line join=round,
+ every node/.style={font=\rmfamily\itshape\fontsize{14.7}{15.1}\selectfont,
+                   inner sep=0pt,outer sep=0pt,align=center,text=black},
+ fgPaper/.style={black!10,line width=.25pt,dash pattern=on 1.1pt off .37pt},
+ fgDash/.style={dash pattern=on 3.9pt off 2.6pt},
+ fgCap/.style={font=\rmfamily\itshape\fontsize{15.6}{16}\selectfont},
+ fgPort/.style={font=\rmfamily\itshape\fontsize{13.25}{14}\selectfont},
+ fgBit/.style={font=\rmfamily\itshape\fontsize{10.8}{11}\selectfont},
+ fgWide/.style={font=\rmfamily\itshape\fontsize{16.7}{17}\selectfont},
+ fgLeg/.style={font=\rmfamily\itshape\fontsize{11.65}{12}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (1168,1346);
+% The paper coordinates run from the upper left to the lower right.
+\foreach \xx in {18,48,77,105,134,163,192,219,246,273,302,332,361,390,420,449,478,507,537,567,597,627,656,687,716,745,774,803,831,860,889,919,948,978,1007,1037,1066,1094,1123,1150}
+ \draw[fgPaper] (\xx,13)--(\xx,1336);
+\foreach \yy in {15,44,73,102,131,161,189,218,247,276,305,333,361,389,417,445,473,500,528,556,584,611,639,667,695,723,751,779,807,835,863,891,919,947,975,1003,1031,1059,1087,1115,1143,1171,1199,1227,1255,1283,1310,1335}
+ \draw[fgPaper] (17,\yy)--(1152,\yy);
+% Five planar knots: three above the waist, two beneath the NP ends.
+\foreach \xx/\yy in {195/84,586/81,973/84,194/380,972/380}{
+ \begin{scope}[shift={(\xx,\yy)}]
+  \foreach \v in {-18,-6,6,18}{
+   \draw (\v+12,-23+.35*\v)--(\v-12,23+.35*\v)
+     (-25-.52*\v,\v-8.75)--(25-.52*\v,\v+8.75);}
+ \end{scope}}
+\node[fgCap] at (195,31){\bi{解空间}{\fontsize{12.6}{13}\selectfont Solution space}};
+\node[fgCap] at (583,30){\bi{问题空间}{\fontsize{12.6}{13}\selectfont Problem space}};
+\node[fgCap] at (973,30){\bi{解空间}{\fontsize{12.6}{13}\selectfont Solution space}};
+% Upper returns are dashed at both NP ends.
+\draw[fgDash] (166,89)..controls (139,95) and (123,115)..(118,136)
+ (225,89)..controls (246,97) and (260,112)..(266,136)
+ (121,187)..controls (129,202) and (144,213)..(164,220)
+ (226,218)..controls (243,211) and (256,201)..(264,187)
+ (942,89)..controls (923,94) and (909,110)..(902,135)
+ (1002,89)..controls (1021,96) and (1036,114)..(1041,136)
+ (907,185)..controls (913,201) and (926,212)..(944,219)
+ (1007,219)..controls (1025,212) and (1036,201)..(1043,186);
+\draw (117,162) ellipse[x radius=25.8,y radius=25.5]
+ (268,161) ellipse[x radius=26.2,y radius=25.3]
+ (902,160) ellipse[x radius=25.8,y radius=25.2]
+ (1043,160) ellipse[x radius=26.5,y radius=25.7];
+\foreach \xx/\yy/\zlabel/\elabel in {117/162/困/D,268/161/量/Q,902/160/困/D,1043/160/量/Q,
+   124/312/量/Q,260/314/困/D,907/312/量/Q,1042/313/困/D}
+ \node[fgPort] at (\xx,\yy){\bi{\zlabel}{\elabel}};
+% The central question has a pair of empty upper ovals.
+\draw[fgDash] (557,88)..controls (529,94) and (510,113)..(506,136)
+ (615,88)..controls (639,96) and (656,113)..(659,136)
+ (508,170)..controls (515,191) and (531,207)..(549,214)
+ (618,215)..controls (642,202) and (653,186)..(659,165);
+\draw (504,150) ellipse[x radius=30.3,y radius=14.5]
+ (659,150) ellipse[x radius=29.8,y radius=14.3];
+% Single translation label before each tall suppression oval.
+\draw[fgDash] (100,234)--(154,234) (1016,234)--(1068,234);
+\draw (144,227)--(156,234)--(144,242)
+ (227,235)--(259,235) (327,235)--(341,235)
+ (431,235)--(545,235) (533,227)--(546,235)--(533,242)
+ (621,235)--(658,235) (724,235)--(736,235)
+ (826,235)--(936,235) (925,227)--(938,235)--(925,242);
+\draw (192,234) ellipse[x radius=35.5,y radius=23.3]
+ (584,234) ellipse[x radius=37.3,y radius=23.2]
+ (974,234) ellipse[x radius=35.7,y radius=23.3];
+\node[fgPort] at (192,234){NP};
+\node[fgPort] at (584,234){P};
+\node[fgPort] at (974,234){NP};
+\foreach \xx in {293,691}
+ \node[fgPort] at (\xx,234){\bi{\fontsize{12.35}{13}\selectfont 转译}{\fontsize{8.55}{9}\selectfont Trans.}};
+\draw (385.5,235) ellipse[x radius=45.05,y radius=94.2]
+ (781,236) ellipse[x radius=45.1,y radius=95.1];
+\foreach \xx in {385.5,781}{
+ \ifzh
+  \foreach \yy/\word in {176/压,214/制,252/技,291/术}
+    \node at (\xx,\yy) {\word};
+ \else
+  \node[fgLeg,rotate=90] at (\xx,235) {Suppression};
+ \fi}
+\draw (228,83)--(391,83)--(391,141)
+ (619,81)--(781,81)--(781,141);
+% Both lower NP branches are solid, including the arcs ending at the knots.
+\draw (166,250)..controls (145,257) and (133,272)..(127,286)
+ (216,251)..controls (236,256) and (251,271)..(257,288)
+ (127,338)..controls (133,356) and (147,370)..(164,377)
+ (259,340)..controls (253,357) and (242,369)..(222,377)
+ (948,249)..controls (930,256) and (916,270)..(910,286)
+ (998,249)..controls (1017,254) and (1032,271)..(1038,287)
+ (908,338)..controls (914,356) and (927,370)..(942,376)
+ (1040,339)..controls (1034,357) and (1021,370)..(1003,377);
+\draw (124,312) ellipse[x radius=26.1,y radius=25.9]
+ (260,314) ellipse[x radius=25.8,y radius=25.5]
+ (907,312) ellipse[x radius=26.4,y radius=26]
+ (1042,313) ellipse[x radius=26.7,y radius=26.1];
+% The two foot returns fold LEFT and terminate on the corresponding mesh.
+\draw (390,329)--(390,384)--(211,384)
+ (780,331)--(780,384)--(630,384);
+\node[fgCap] at (196,433){\bi{问题空间}{\fontsize{12.5}{13}\selectfont Problem space}};
+\node[fgCap] at (976,433){\bi{问题空间}{\fontsize{12.5}{13}\selectfont Problem space}};
+% The three paired coordinates all lead to the 3 by 3 by 3 solution cube.
+\draw (554,247)..controls (526,252) and (510,265)..(498,286)
+ (584,257)--(584,286)
+ (613,248)..controls (640,253) and (661,269)..(669,287)
+ (490,333)..controls (490,356) and (508,377)..(538,387)
+ (584,333)--(584,359)
+ (678,333)..controls (675,356) and (657,378)..(630,385);
+\foreach \xx/\pairz/\paire in {490/时-难/T--D,585/观-解/O--S,679/观-自/O--F}{
+ \draw (\xx,309.5) ellipse[x radius=42.95,y radius=23.4];
+ \node[fgBit] at (\xx,309.5) {\bi{\pairz}{\paire}};}
+\begin{scope}[shift={(538,382.8)}]
+ \draw (0,0)--(25,-23.5)--(92.4,-23.5)--(92.4,43.2)--(67.4,64.3)--(0,64.3)--cycle
+  (0,0)--(67.4,0)--(92.4,-23.5) (67.4,0)--(67.4,64.3);
+ \foreach \a in {.333333,.666667}{
+  \draw[line width=.68pt] (67.4*\a,64.3)--(67.4*\a,0)--++(25,-23.5)
+    (0,64.3*\a)--(67.4,64.3*\a)--(92.4,-23.5+66.7*\a)
+    (25*\a,-23.5*\a)--++(67.4,0)--(67.4+25*\a,64.3-21.1*\a);}
+\end{scope}
+\node[fgCap] at (584,471){\bi{解空间}{\fontsize{11.6}{12}\selectfont Solution space}};
+% Rectangular open return enclosing all three diagrams.
+\draw (93,344)--(62.6,344)--(62.6,497.4)--(1104.7,497.4)--(1104.7,342)--(1070,342);
+\draw (347,475.4)..controls (272,493) and (219,551)..(209.4,608.6)
+ (820,476)..controls (890,492) and (940,548)..(939.1,608.6)
+ (209,690)..controls (214,737) and (254,784)..(308,837)
+ (939,690)..controls (936,739) and (894,783)..(858,837);
+\draw (80,608.6) rectangle (363,690.5) (803,608.6) rectangle (1087.8,690.5);
+\node[fgCap] at (221.5,649){\bi{时间困难保持}{\fontsize{11.2}{12}\selectfont Persistence in time}};
+\node[fgCap] at (945,649){\bi{空间困难保持}{\fontsize{11.2}{12}\selectfont Persistence in space}};
+\node[fgWide] at (592,542){\bi{莫比乌斯环-异常纤维}{\fontsize{14.8}{15}\selectfont Möbius strip---anomalous fibre}};
+\node[font=\rmfamily\itshape\fontsize{15.85}{16}\selectfont] at (583,657){\bi{正设的自我强化}{\fontsize{9.65}{10}\selectfont Self-reinforcement of\\[-.43em]\fontsize{9.65}{10}\selectfont the positive assumption}};
+% The open rhombi at (421,837),(529,837),(637,837),(745,837)
+% are collinear. Each fibre passes through one and continues as a cube edge.
+\draw[dash pattern=on 2.58pt off 2.02pt,line width=.79pt]
+ (583,493)--(583,520) (583,566)--(583,621) (583,689)--(583,832);
+% Plane of the manuscript. Each stroke is a full straight segment. There is
+% no outline. Intercepts on the horizontal centre alternate with the fibres.
+\foreach \xx/\yy in {421/996,529/924,637/996,745/924}
+ \draw[line width=.82pt] (\xx,837)--(\xx,\yy);
+\begin{scope}[shift={(583,837)}]
+ \foreach \k in {-5.5,-4.5,...,5.5}{
+  \draw[white,line width=1.81pt] (54*\k-83,-32)--(54*\k+83,32)
+                                    (54*\k-57,51)--(54*\k+57,-51);}
+ \foreach \k in {-5.5,-4.5,...,5.5}{
+  \draw[black,line width=.66pt] (54*\k-83,-32)--(54*\k+83,32)
+                                    (54*\k-57,51)--(54*\k+57,-51);}
+\end{scope}
+\foreach \xx in {421,745}{
+ \draw[line width=.81pt,preaction={draw=white,line width=2.18pt}] (\xx,584)--(\xx,837);}
+\foreach \xx in {529,637}{
+ \draw[line width=.81pt,preaction={draw=white,line width=2.18pt}]
+   (\xx,584)--(\xx,621) (\xx,689)--(\xx,837);}
+\fill[black] (583,837) circle[radius=7.4];
+\node[fgCap] at (288,926){\bi{防御网}{\fontsize{11.5}{12}\selectfont Defence net}};
+\definecolor{cubetop}{HTML}{F1C446}
+\definecolor{cubefront}{HTML}{347EB2}
+\definecolor{cuberight}{HTML}{C44737}
+% A single corner is twisted by a third turn, with the other 26 cubies fixed.
+% Right -> top, top -> front, front -> right.
+% The same four fibres terminate at the four top corners. Face coordinates
+% are affine. Rounded facelets leave the narrow dark mechanical joints visible.
+\begin{scope}[shift={(421,996)}]
+ \path[fill=black!94,draw=black,line width=.83pt,line join=round]
+ (0,0)--(108,-72)--(324,-72)--(324,144)--(216,216)--(0,216)--cycle;
+ \def\facelet{(1.7,8.9)..controls(1.7,3.7)and(3.7,1.7)..(8.9,1.7)
+ --(63.1,1.7)..controls(68.3,1.7)and(70.3,3.7)..(70.3,8.9)--(70.3,63.1)
+ ..controls(70.3,68.3)and(68.3,70.3)..(63.1,70.3)--(8.9,70.3)
+ ..controls(3.7,70.3)and(1.7,68.3)..(1.7,63.1)--cycle}
+ \foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+  \begin{scope}[shift={(72*\c,72*\r)}]
+   \def\facet{cubefront}
+   \ifnum\r=0\ifnum\c=2\def\facet{cubetop}\fi\fi
+   \path[draw=black!94,fill=\facet,line width=.26pt] \facelet;
+   \draw[white,opacity=.48,line width=.6pt] (4,60)--(4,11) ..controls(4,6)and(6,4)..(12,4)--(60,4);
+   \draw[black,opacity=.24,line width=.46pt] (10,68)--(62,68)..controls(67,68)and(68,66)..(68,61)--(68,12);
+  \end{scope}}}
+ \begin{scope}[shift={(216,0)},cm={.5,.333333,0,1,(0,0)}]
+   \foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+    \begin{scope}[shift={(72*\c,72*\r)}]
+      \def\facet{cuberight}
+      \ifnum\r=0\ifnum\c=0\def\facet{cubefront}\fi\fi
+      \path[fill=\facet,draw=black!96,line width=.32pt] \facelet;
+      \clip \facelet;
+      \foreach \t in {-20,-13,...,111}{\draw[black,opacity=.33,line width=.21pt]
+        (\t,0)--++(-48,72);}
+      \draw[white,opacity=.46,line width=.53pt](5,65)--(5,8)--(10,4)--(64,4);
+    \end{scope}}}
+ \end{scope}
+ \begin{scope}[cm={1,0,-.5,-.333333,(0,0)}]
+  \foreach \r in {0,1,2}{\foreach \c in {0,1,2}{
+   \begin{scope}[shift={(72*\c,72*\r)}]
+     \def\facet{cubetop}
+     \ifnum\r=0\ifnum\c=2\def\facet{cuberight}\fi\fi
+     \path[draw=black,line width=.28pt,fill=\facet] \facelet;
+     \draw[white,opacity=.64,line width=.52pt] (5,58)--(5,12)..controls(5,8)and(7,6)..(14,6)--(61,6);
+   \end{scope}}}
+ \end{scope}
+ \draw[black,line width=.92pt](0,0)--(216,0)--(324,-72) (216,0)--(216,216);
+ \draw[black,line width=.85pt](0,0)--(108,-72)--(324,-72)--(324,144)--(216,216)--(0,216)--cycle;
+\end{scope}
+\node[fgCap] at (\bi{886}{924},1102){\bi{外部柯西核}{\fontsize{11.25}{12}\selectfont External Cauchy kernel}};
+\node[fgWide] at (583,1283){\bi{最终正交编织}{\fontsize{15.4}{16}\selectfont Final orthogonal weave}};
+\end{tikzpicture}
+\figcap{cube}{\bi{两次立方编织。上方三线交会处对应第 8 章。下方四股纤维穿过斜交防御网。魔方右前上角绕体对角线转过 \(120^\circ\)，三个面在这一个角上循环换位，其余各块不动。网心的黑点标记同一次交接。}{The two cubic weaves. The three upper strands meet as in Chapter 8. Four fibres pass through the defence net below. The upper front right corner turns \(120^\circ\) about its body diagonal, cycling the three face colours while all other pieces stay fixed. The dot in the net marks the common handover.}}
+\end{figure}

@@ -1,0 +1,307 @@
+\sect[self]{The fourth barrier and the power of the assumed solver}
+\label{d:ch:reverse}
+
+Orthogonal weaving lets us recognize one verified record through several projections. We were therefore led to compile the test itself into the instance. Surely a submission that had passed every test would give us more to work with. But once we print the address, are we still looking at one submission?
+
+Trace the data of the two calls backwards from the solver. If the inputs are $(x,a)$ and $(x,a')$, even the two instances may differ. We have to obtain the submission before giving the address. This takes the reverse weave back to the solution space.
+
+\sub{Weaving the question back into solution space}
+Temporarily suppose \(\eqP\). Every NP predicate then has a polynomial-time decider. If the constructor can print an extra constraint as a new extension request in polynomial time, the hypothetical solver can perform the same printing and invoke a decider. Given a fixed NP verifier and a polynomial bound on witness length, successive extension tests can recover a full witness. This is search-to-decision self-reduction. Each query is charged at its actual length.
+
+Give the constructor the same power and the symmetry becomes visible. The constructor might invoke the hypothesis to find a witness exposed by a particular test. Once the test is public, the solver can invoke that very hypothesis to search for a different witness that passes it. In this sense the hypothesis strengthens its own defence.
+
+\section{Which side keeps the orthogonal address?}\label{d:sec:fourth}
+
+A test intended to expose a solver can also tell the solver what to do. Suppose a verifier accepts either of two records. A proof asks a question about the first record, then a question about the second, and compares the answers as if the solver had first committed to one record. If the question was part of the input, the solver may have made a different choice on each call. The proposed experiment has supplied precisely the extra variable on which the escape depends.
+
+We call this the fourth barrier. It arises within the construction. In Section~\ref{d:sec:barriers} we considered errors that could result from a change of computational model. Here the model can stay fixed. Adding a polynomially verifiable condition to the instance produces another choice problem and, under the same hypothesis, another selector. A finer test may leave the old selector entirely unconstrained.
+
+Here is the smallest example. Let both bits be legal answers and let $a$ be a bit chosen by the tester. No fixed answer $w$ passes $w=a$ for both values of $a$. The rule $w(a)=a$ always passes. Moving $a$ across the choice of $w$ changes the statement from $\exists w\,\forall a$ to $\forall a\,\exists w$. An invertible change of basis on the answers does not reverse that change of quantifiers.
+
+Fix the public input and move the orthogonal test to the side on which a response has already been received. Following the records forward, we can project one legal record to an instance and obtain a record back by solving it. Looking for a counterexample, we start from the actual response and trace the requirements on the solver backwards. These are two readings of one circuit of relations. Its five positions prescribe no execution order for the program.
+
+\begin{equation}\label{d:eq:cycle}
+ \begin{array}{ccc}
+ &\text{Solution space}&\\
+ \nearrow&&\searrow\\
+ \text{Constructor}&&\text{Cauchy projection}\\
+ \uparrow&&\downarrow\\
+ \text{Orthogonal test}&\longleftarrow&\text{Solver}
+ \end{array}
+\end{equation}
+
+In \eqref{d:eq:cycle} the constructor can start with a legal record, project it to a public word, and ask for an answer. Only after receipt does the constructor choose a test of that answer. The solver may know every formula in this experiment. It does not receive the test address, a stage number, a second copy of the hidden record, or a demand to reproduce the constructor's preferred witness. If a later experiment changes the public word, that is a new instance. The solver may then choose again.
+
+This removes one specific source of extra power. It gives the proof no right to charge a postprocessing computation to the solver. Both sides of this distinction will matter in Chapter~\ref{d:ch:assembly}.
+
+\sub{Compressing in solution space}
+
+Once a test has been chosen on the solution side, we must decide what to carry back to the public instance. Carrying the answer back with the test would repeat the previous mistake. Erasing every solution coordinate would lose the wiring preserved in Chapter~\ref{d:ch:transfer}. We first try returning just the joint support on selected positions.
+For a set \(W_x\) of witnesses, retain the support relation on a set \(A\) of positions,
+\[
+   U_x(A,\eta)=\br{\exists w\in W_x,\ w|_A=\eta}.
+\]
+This is a suppression. The record may change, but each retained question must keep its answer. Each local yes may be supplied by a different extension. We must still ask whether they fit one extension. Forming the board also has a cost. If one public position already gives the hardest reading, the reader needs only one lookup and the work has passed to the constructor. Chapter 7 locates such a position in the original encoding and moves the request to a fourth control.
+\includefig{press}
+
+\sub{Fixing the reader before all the batches}
+
+There is also an order question. Choosing a new reader with every new record would give us a series of local experiments. The instances may vary, but the reader must be fixed before any batch arrives. This is exactly the uniformity supplied by the hypothesis.
+A reader consists of a fixed level \(k\) and a decoder. It acts on the finite signature of the paired word \(\langle x,p\rangle\). Correctness requires the right answer to \(\Live(x,p)\) for every \(x,p\). A \(\Supply\) records this reader, an admissible anchor table, a finite signature alphabet and an exact hit on every batch with a live entry. Correctness furnishes the remaining data, even with a prescribed odd origin row. A supply in turn contains its reader. Consequently,
+\[
+  (\exists s:\Supply)\quad\Longleftrightarrow\quad
+  \exists r\ \forall x,p,\quad r(x,p)=\br{\Live(x,p)} .
+\]
+The quantifier over \(r\) ranges over the specified reader type. Its decoder operates on a finite range independent of input length. Chapter 6 explains how this type accommodates ordinary polynomial-time decision.
+
+\section{The return map on a witness fibre}\label{d:sec:retraction}
+
+Let $Y^+$ consist of the legal records of a fixed verification relation, $X^+=\pi(Y^+)$ its solvable inputs, and $S$ a deterministic selector on $X^+$. These may first be read as sets of finite words. The two compositions are
+
+\begin{equation}\label{d:eq:section-return}
+ \pi S=\mathrm{id}_{X^+},\qquad P_S=S\pi,\qquad P_S^2=P_S.
+\end{equation}
+
+Thus the return map selects a representative in each nonempty fibre. It need not be the identity on that fibre. When the maps are polynomial-time on the standard domains, with the selector totalized and tested for legality, the equalities extend to the appropriate closures by Lemma~\ref{d:lem:stone}. In particular, starting from the whole verification block in Chapter~\ref{d:ch:projection} gives a section over its projected image whenever the assumed selector solves the relation there.
+
+\begin{proposition}[Which quantities survive every legal return?]\label{d:prop:survival}
+For a function $h$ on $Y^+$, the following are equivalent: $h$ is constant on every fibre; $h=\bar h\pi$ for a unique function $\bar h$ on $X^+$; and $h=hP_S$ for some section $S$ of $\pi$. In that case the last equality holds for every section. This is a set-theoretic statement and places no efficiency requirement on $\bar h$.
+\end{proposition}
+\begin{proof}
+If $h$ is constant on fibres, assign their common values to $\bar h$. Surjectivity onto $X^+$ gives uniqueness. The identity $\pi S=\mathrm{id}$ then gives $hP_S=h$. Conversely, $h=hP_S$ makes $h$ equal to $hS$ applied to the projected input. A set-theoretic section on finite words can always be obtained by choosing the first legal record in a fixed length-lexicographic order.
+\end{proof}
+
+For a multivalued obligation the corresponding rule is weaker. If every returned record has to pass some test, the particular successful test may depend on the record. A valid negative certificate may have the form
+\[
+ \forall w\in W(c)\ \exists a:\ D(c,w,a)=1.
+\]
+The constructor need not find the same $a$ for all $w$. To turn this into a contradiction one must also prove that a correct return excludes that defect. The existence of a test distinguishing $w$ from some other legal witness is not, by itself, a defect.
+
+\subsection{How the intermediate board arises}\label{sec:public-middle}
+
+Let $r$ be a complete solution record and $B(r)$ its public representation on the problem side. If a reading $g(r)$ can be obtained from the representation, it factors as $g=D\circ B$. Thus $B(r)=B(r')$ implies $g(r)=g(r')$. Conversely, when $g$ is constant on every nonempty fibre, that common value defines $D$ there. This gives a well-defined function. A polynomial-time reading still requires an implementation of $D$ on the stated encoding.
+
+This tells us why the second leg starts at the intermediate board. Denote the public word formed on the first leg by $b=B(r)$. To issue a request $q$ from $b$, the program may reread $b$, recompute its consequences and even recover the original instance from it. Suppose we also need a wire $a(r)$ from the original record and two records with the same board give that wire different values. The input has then changed from $b$ to $(b,a)$. Even if $a$ is constant on each fibre, we still have to obtain its value from $b$ before its first use. What the intermediate board preserves determines which question the second leg is solving.
+
+When $b$ recovers the original instance, the hypothesis allows a new solution to be chosen from it. Simply erasing part of the presentation is insufficient. We must check two properties of one projection. The public side must still be able to pose the intended question. The returned solution must suffice for the reverse test without an advance announcement of its direction. We now write those requirements as equations.
+\section{Putting only the Cauchy projection on the public side}\label{d:sec:public-code}
+
+Let $L$ be a fixed system of Boolean equations at one length. Each coordinate is an affine form in a record $w$ plus at most one product of two coordinates of $w$. The equations to be solved are $L(w)=\theta$. On the problem side give only
+
+\begin{equation}\label{d:eq:only-code}
+ c=K\theta,
+\end{equation}
+
+where $K$ is a fixed invertible Cauchy matrix in a binary extension field, expanded in a fixed binary basis. The record and right-hand side can be padded to a whole number of symbols by prescribed zero bits. Every occurrence of a matrix of this kind below uses disjoint sets of distinct row and column points. The matrix with entries $(a_i-b_j)^{-1}$ is invertible: a dependence would give a rational function vanishing at all row points. Clearing the distinct denominators gives a polynomial of degree less than the number of row points. Evaluation at the column points then kills all coefficients of the dependence.
+
+There is no secrecy claim in \eqref{d:eq:only-code}. The solver can recover $\theta$ by a fixed linear map. All restrictions on the answer come from the publicly specified equations $L$. The statement that the problem space uses only the Cauchy projection means that the \emph{varying word supplied to the solver} is $c$. The layout and the verification rule are known. The nonlinear equations have not been made linear by choosing a Cauchy basis.
+
+\begin{proposition}[Uniform compilation with no probe input]\label{d:prop:only-code}
+Every fixed verifier of Chapter~\ref{d:ch:projection} has a polynomial-size, uniformly constructible presentation of the form \eqref{d:eq:only-code}. Accepted candidates and completed records correspond bijectively. No orthogonal query address is needed in the public word.
+\end{proposition}
+\begin{proof}
+At a fixed input length compile the deterministic verifier with public data and candidate wires both left as inputs. Set aside a fixed candidate block large enough for that length, enforcing canonical padding and the correct length for the public data. Add a variable for each gate. The rows of $L$ specify the data pins, the affine gate equations, the equations $w_l+w_iw_j=0$ for products, and an accepting output. Thus the right-hand side contains the varying data and fixed zero and one bits. Each candidate has a unique gate trace before the acceptance condition is imposed. An accepted record projects back by reading the candidate wires. Reversible coding of the right-hand side does not alter these facts.
+
+For a uniform family one may use a direct sum of a fixed small Cauchy block with zero padding. Alternatively choose the least binary field size at least twice the bit length of the right-hand side, rounded up to a power of two. There are enough field elements for the two point sets even before packing. An irreducible polynomial can be found by exhaustive trial division in time polynomial in this field size. Inversion of the resulting binary linear map is also polynomial. The original verifier's input length is part of the public format, for instance as a self-delimiting prefix inside the coded data, with the block size determined by the total word length. No probe or witness coordinate has been supplied as advice.
+\end{proof}
+
+One unambiguous implementation of the last convention is to pad the right-hand side to a strictly increasing polynomial bound in the original length and use the fixed block option. The decoder then determines the template from the length, not from a hidden choice of matrix. Completing a bare witness to its trace still costs the work of verification. The claim of a free linear change of coordinates concerns only the right-hand side.
+
+\section{Orthogonal tests of a returned record}\label{d:sec:post-test}
+
+At a fixed length let $z$ be any $l$-bit string computable from an accepted record after it is returned. For example it can be a prefix, the full witness, or a collection of certified differences. Define $\phi_z(a)=(-1)^{a\cdot z}$ on $\mathbb F_2^l$. Then
+\begin{equation}\label{d:eq:external}
+ 2^{-l}\sum_a\phi_z(a)\phi_{z'}(a)=\mathbf 1_{\{z=z'\}}.
+\end{equation}
+For $z\ne z'$ translation by a unit vector at a differing position pairs terms of opposite sign. This is an identity of functions of an external argument. It does not say that one call to $S(c)$ evaluated the entire sum. A chosen bit of the record gives a single separating character without enumerating all characters.
+
+The Cauchy construction also allows two pages to refer to exactly the same completed witness. Here is an explicit version which distinguishes a change of the witness from a change of a representative. Suppose a legal record $r$ determines an answer $w(r)$ and a bit $e(r)$. Give the answer keys and record keys disjoint binary tags, inject them into one sufficiently large binary field, and reserve five distinct, disjoint evaluation points $t_1,\ldots,t_5$. Denote by $C_w$ and $D_r$ the columns
+\[
+ J(p)=\big((p-t_i)^{-1}\big)_{i=1}^5
+\]
+for the two kinds of keys. Define, on the solution side only,
+\[
+ X_r=D_r+e(r)C_{w(r)},\qquad Y_r=D_r+(1+e(r))C_{w(r)}.
+\]
+
+\begin{lemma}[Cancellation of a common record]\label{d:lem:pages}
+For legal records $r,r'$ and an answer key $w$,
+\[
+ X_r+Y_{r'}=C_w\quad\Longleftrightarrow\quad r=r'\ \text{ and }\ w(r)=w.
+\]
+\end{lemma}
+\begin{proof}
+At most five distinct columns occur after moving all terms to one side. Every such set is independent by the denominator argument of Section~\ref{d:sec:public-code}. If $r\ne r'$, the two record columns cannot be canceled by answer columns. For $r=r'$ the record columns disappear and the remaining coefficient on $C_{w(r)}$ is one. Distinct answer columns are different.
+\end{proof}
+
+One can test the equality in the lemma by applying \eqref{d:eq:external} to the binary expansions of the two sides. One need not form the family of all columns. For completeness, field elements for $l$-bit keys can be represented with $O(l+1)$ bits by taking the degree to be a sufficiently large power of two. A uniform tower construction starts with $\mathbb F_2$ and an element $a$ of absolute trace one. Adjoin a root $u$ of $X^2+X+a$. The image of $z\mapsto z^2+z$ is the trace-zero hyperplane, so the quadratic is irreducible. The relative trace of $u$ is one, and $au$ has absolute trace one for the next step. Schoolbook arithmetic up the tower has polynomial cost in the final degree. There is no need for a search over the whole field.
+
+These pages are useful precisely when a shared record is required. If the original relation distinguishes only $w$ and allows two different completions, a failure of the stronger page test is not a failure of that original relation. The constructor must either retain the actual completion or deliberately pass to the answer quotient.
+
+\section{A closed example with a single public word}\label{d:sec:chi}
+
+Take $n=2t+1\ge3$, with indices starting at zero and read cyclically. We use the odd-length Boolean map of the form known as the $\chi$ step in permutation design; the familiar five-bit instance appears in \cite{sha3}. All inverse formulas and circuit costs used here are proved below. Define
+\begin{equation}\label{d:eq:chi}
+ q_i(x)=(1+x_{i+1})x_{i+2},\qquad \chi_i(x)=x_i+q_i(x),\qquad h(x)=q_0(x).
+\end{equation}
+All additions of Boolean words are XOR. Form a Cauchy matrix in three square blocks $[A\ B\ C]$ of equal width after binary expansion. For an arbitrary fixed odd $n\ge3$ one can use a one-row, three-column Cauchy matrix over $\mathbb F_{2^n}$; each entry acts by an invertible binary linear map on $n$ bits. The circuit arguments require just these fixed invertible linear maps. Our concrete Cauchy instance uses $n=63$, nine symbols over $\mathbb F_{128}$ with modulus $X^7+X+1$, row points $0,\ldots,8$ and column points $9,\ldots,35$. Points are numbered by their binary coefficient words. The modulus has no roots in the fields of sizes two, four or eight, as is seen by reducing the seventh power on the nonzero elements. A reducible polynomial of degree seven would have a factor of degree at most three. Each nine-symbol block therefore gives an invertible 63-bit map.
+
+The solution space contains triples $(x,v,r)$ satisfying $Bv=Aq(x)+Cr$. The coordinate $r$ is free. Problem formation consists of the linear projection
+\begin{equation}\label{d:eq:projection-chi}
+ c=Ax+Bv+Cr=A\chi(x).
+\end{equation}
+Thus $r\mapsto r+\delta$, $v\mapsto v+B^{-1}C\delta$ changes the representative without changing the public word. The problem asks whether there exists a legal record over $c$ with $h(x)=1$. In particular it does not ask whether an arbitrary legal record exists.
+
+\begin{lemma}[Odd-cycle inversion]\label{d:lem:inverse-chi}
+With $y=A^{-1}c$ there is exactly one $x$ with $y=\chi(x)$. Its coordinates are
+\begin{equation}\label{d:eq:inverse-chi}
+ x_i=\sum_{j=0}^{t} y_{i+2j}\prod_{k=1}^{j}(1+y_{i+2k-1}).
+\end{equation}
+Consequently every $c$ has $2^n$ legal triples before testing $h$, and all give the same answer bit.
+\end{lemma}
+\begin{proof}
+Multiplication of $y_{i+1}+x_{i+1}$ by $x_{i+2}$ gives zero. Therefore $x_i=y_i+(1+y_{i+1})x_{i+2}$. Iterating produces \eqref{d:eq:inverse-chi} with remainder
+\[
+ x_{i+1}\prod_{k=0}^{t}(1+y_{i+2k+1}).
+\]
+If it were one, $x_{i+1}=1$ and the listed $y$ coordinates would all vanish. From $x_j=1,y_j=0$ the forward equation forces $x_{j+2}=1$. Starting at $i+1$ and advancing by two yields $x_i=1$ because the last index in the product is $i$ modulo $n$. But $x_{i+1}=1$ forces $y_i=x_i=1$. This contradicts the vanishing last coordinate. The formula is a left inverse on a finite set of equal input and output sizes, hence an inverse. Each free $r$ gives exactly one $v$.
+\end{proof}
+
+The public relation can also be given in 3-CNF. For any fixed $c$, forbid the four local triples inconsistent with each bit $y_i$ of the forward equation. This takes $4n$ clauses for the inverse search relation. The extra condition $h=1$ can be written as the two unit conditions $x_1=0,x_2=1$, padded by repeated literals. To use $c$ directly as the public prefix of a single template, encode the linear maps by deterministic gate equations. The template is fixed before any test is chosen. All these particular instances can be inverted in polynomial time. Their purpose is to measure a direction of computation, not to assume difficulty of inversion.
+
+\section{Suppressing the gate inputs before deletion}\label{d:sec:seal}
+
+We first specify the reference order of the argument. Chapter~\ref{d:ch:assembly} will also reverse the order and then impose the two conditions together. First suppress the information that would let a circuit choose its answer after seeing a test. Then suppress a product only when the modified circuit still solves the public problem on its entire stated domain. Only after both operations have finished may the proof choose a smaller set of inputs and use a gate-deletion theorem. The distinction is that the first operation must preserve the original task; the last operation will extract a different one.
+
+Let $y$ range over a fixed nonempty domain $\Omega$ and write $c=Ay$, $x=D(y)=\chi^{-1}(y)$. Allow a parameter $r$ and a second answer $w\in W(r+Lx)$, with $L$ linear and $W(p)$ a nonempty set of legal answers at every $p$. A constant second task gives decoding alone. The public circuit must return $(x,w)$ on every $(r,c)$. It receives no position, test direction, program number or proposed branch. Products are binary AND gates; affine operations over the binary field are free.
+
+\subsection{Suppress the accessible solution wires}
+
+In \eqref{d:eq:projection-chi} rename the free representative word $\rho$, and put
+\begin{equation}\label{d:eq:sealed-record}
+ Bv=Aq(x)+C\rho,\qquad m=C\rho,\qquad c=Ax+Bv+C\rho=A\chi(x).
+\end{equation}
+For each fixed $c$ the existing freedom in $\rho$ lets $m$ run over every word. The constructor may keep $x$. If a copy must cross a boundary in the implementation, pass $z=x+m$ without the mask. This is a statement about input wires, not about secrecy. For every legal public input the visible value $z=0$ is possible. We may therefore fix $z=0$ throughout an implementation that works for every representative. We do not set $m=0$: that would reveal $x$.
+
+All visible affine observations of the record, stacked together and with known affine terms in $r$ suppressed, have the form
+\begin{equation}\label{d:eq:affine-side}
+ z=b_0+Jc+Tx+Pm,\qquad k=\operatorname{rank}[P\ T]-\operatorname{rank}P.
+\end{equation}
+Indeed $Bv=c+Ax+m$. A previous observation that is still accessible is a row of this same display, with the same mask wherever that mask is reused.
+
+\begin{theorem}[Uniform suppression before the first product]\label{d:thm:first-suppression}
+The visible task of \eqref{d:eq:affine-side} is equivalent, by affine input substitutions in both directions, to the public task with $k$ independent forms $Hx$ supplied. In particular, if $\operatorname{im}T\subseteq\operatorname{im}P$, the single substitution $z=b_0+Jc$ works simultaneously for every $r,y$. It introduces no product and uses no answer. This conclusion does not assume a gate-deletion theorem.
+\end{theorem}
+\begin{proof}
+Choose $Q$ with $\ker Q=\operatorname{im}P$. Take a basis $H$ of the row space of $QT$. Its row count is $k$. From $Q(z+b_0+Jc)$ one can read $Hx$. Conversely write $QT=SH$ and lift $S$ to $U$ with $QU=S$; this is possible since $H$ has a right inverse, so $S$ takes values in the image of $Q$. Then $z=b_0+Jc+UHx$ is a legal visible value because $Q(T+UH)=0$. Both simulations consist only of affine wires. For $k=0$ the term $UHx$ disappears. A hidden $m$ witnessing legality need not be computed by the public circuit.
+\end{proof}
+
+The answer has to be available at the public output. If the constructor instead decodes an arbitrary string by adding back a private mask, the inner program could echo $z$ and leave the original inversion to the constructor. We require $A\chi(x)=c$ of the word actually returned. We also require correctness on every legal representative, not only on a representative chosen in advance for each input by an uncharged procedure.
+
+\subsection{Suppress a gate on the whole domain}
+
+Flatten each product leg into an affine form in the primary inputs and earlier products. For a circuit $G$ let $G[g\leftarrow a]$ replace the selected product everywhere by a fixed affine form in its earlier wires. All later gates are evaluated again. The special case $a=0$ simply suppresses the gate. Write $\mathcal R$ for the required public input-output relation. The criterion for a legal suppression is
+\begin{equation}\label{d:eq:whole-suppression}
+ \forall r\ \forall y\in\Omega:\quad
+ \mathcal R\big((r,Ay),G[g\leftarrow a](r,Ay)\big).
+\end{equation}
+The test is on the new output and the original inputs, not on the old value of the suppressed gate. After any number of successful tests there is still one circuit on the entire promised domain. This follows immediately by induction. When several gates are suppressed, test the successive circuits, or verify their joint replacement as a whole. Separate tests on an earlier version do not certify the combined intervention.
+
+For explicit polynomial-time verification and domain membership, failure of \eqref{d:eq:whole-suppression} has a short certificate: one pair $(r,y)$, followed by direct evaluation. Under the equality hypothesis the original prefix reader can decide whether such a counterexample exists, by the compilation of Section~\ref{d:sec:public-code} and a reduction to 3-SAT. The reader may thus reject an unsafe suppression. Its correctness gives no reason for a requested suppression to be safe. We will also allow global resynthesis, subject to this same universal check, before we start deleting gates.
+
+\subsection{Suppress the branch as a public input}
+
+There is a particularly economical way to put the choice of an initial bit back into the solution record. It will let us check whether a count of surviving verifier gates can also count the gates of a solver. Use $n=63$ and write $h(y)=D_0(y)+y_0$ in this subsection. This is the solution-side bit $q_0(x)$ as a function of the public coordinates. By \eqref{d:eq:inverse-chi} it does not involve $y_0$.
+
+An internal candidate bit $b$ gives $z=y+be_0$. Here $z$ denotes a temporary word of the verifier, not the masked side input in \eqref{d:eq:affine-side}. Start with $X_0=z_0$. For $i=61,59,\ldots,1,62,60,\ldots,2$, in that order, compute
+\begin{equation}\label{d:eq:open-loop}
+ X_i=z_i+(1+z_{i+1})X_{i+2}.
+\end{equation}
+All indices are cyclic. In particular the switch at $i=62$ uses $1+z_0=1+X_0$. After these 62 products compute $H=(1+X_1)X_2$. Accept exactly when $b=H$.
+
+\begin{lemma}[A unique closing bit]\label{d:lem:closing-bit}
+For either proposed bit the final product is $H=h(y)$, and $\chi(X)=y+(b+h(y))e_0$. Consequently exactly one proposal closes the computation. The accepted record gives $X=D(y)$. The public problem is unchanged.
+\end{lemma}
+\begin{proof}
+The map $T(x)=(x_0,\chi_1(x),\ldots,\chi_{62}(x))$ has inverse \eqref{d:eq:open-loop}. On input $T(x)$ the usual inverse recurrence works at every step except that at index 62 one uses the forward equality $x_{62}=y_{62}+(1+x_0)x_1$. Thus the traversal is a left inverse on a finite set of the same size. Let $J_0(y)=y+h(y)e_0$. Since $h$ does not depend on coordinate zero, $J_0$ is an involution and $T=J_0\chi$. Hence $X=D(J_0(z))$ and $H=h(J_0(z))=h(y)$, proving the claim.
+\end{proof}
+
+The 63 products just written are an acyclic computation on $(y,b)$. The equality with its last gate is a test on a candidate, not an input wire carrying a known bit. Suppressing the public branch means retaining this distinction. Before applying deletion we need an acyclic computation of the accepted answer on the public input alone.
+
+\subsection{A return with no new challenge}
+
+One may also keep the whole starting record, provided it is not already a free answer to the instance under test. For a legal $R=(s,v,\rho)$ define two readings
+\begin{equation}\label{d:eq:cross-ports}
+ c_0=As+Bv+C\rho=Ay_0,\qquad c_1=As+Bv=Ay_1.
+\end{equation}
+Here $y_0,y_1$ denote two words, not coordinates of a word. For any ordered pair in $\Omega^2$ there is exactly one such record:
+\[
+ s=D(y_0),\qquad \rho=C^{-1}A(y_0+y_1),\qquad v=B^{-1}A(s+y_1).
+\]
+Give the solver $(r,c_1)$. On return of $x=D(y_1)$ and $w\in W(r+Lx)$ form
+\begin{equation}\label{d:eq:cross-return}
+ R'=(x,B^{-1}(Ax+c_0),\rho),\qquad r'=r+L(s+x).
+\end{equation}
+The record is legal since $Ax+c_0=Aq(x)+C\rho$. The readings are interchanged, $r'+Ls=r+Lx$, and the second return gives the original $(R,r)$. Equality of the two choices of $w$ is not required. The unmarked record map after two steps is the identity, but the mark $s+x$ recovers the intermediate answer by a free XOR with $s$.
+
+The previous answer can be suppressed before any inspection of the gates. Fix a single $y_0\in\Omega$ and its constant solution $s$. The displayed $v,\rho$ are then affine in the entire new word $y_1$; the parameter $r$ remains free. The same substitution works for every $y_1$. The other direction uses only the public call and affine recombination. This construction swaps two possibly different public words. The mask construction of \eqref{d:eq:sealed-record}, by contrast, leaves the original word unchanged.
+
+\section{A private obstruction on an actual answer path}\label{d:sec:path}
+
+Return to the prefix problem. Let $W(F,w)$ be a fixed 3-SAT witness predicate, and let $m(F)$ be its polynomial length cap. Write $p\preceq w$ for the prefix relation and put
+\[
+ \operatorname{Live}(F,p)=[\exists w:\ p\preceq w,\ W(F,w)].
+\]
+The fixed-length convention of Chapter~\ref{d:ch:projection} is allowed. To compare with the R1 formulation we also allow shorter certificates: a missing variable is assigned zero when evaluating a word, and valid words have length at most $|F|+1$. We use a standard explicit formula encoding in which a satisfying assignment can be given within the cap. Ill-formed formulas have no witness. The two versions give equivalent polynomial-time decision tasks via the usual prefix tests; they need not give identical observations at a fixed level.
+
+For each fixed $k$ let $\sigma_k(F,p)$ be the signature of the publicly encoded pair under Lemma~\ref{d:lem:triangle}. A reader is a fixed level $k$ and one Boolean table on its finite set of signatures. Its answer $r(F,p)$ is to equal $\operatorname{Live}(F,p)$ on every input. A table is never chosen after seeing a particular pair. Existence of some correct reader is equivalent to $\mathsf P=\mathsf{NP}$: prefix extension is in NP; conversely the empty prefix decides 3-SAT. Absorption applies to the paired input with its complete encoding.
+
+For a true extension $w$ of $p$, at positions $|p|\le i<|w|$ define the private data
+\begin{equation}\label{d:eq:path}
+ s_i=\sigma_k(F,w_{<i}0),\qquad b_i=w_i.
+\end{equation}
+A repeated signature with opposite required bits is an externally checkable disagreement. If $M_w$ has one row for each step, the unit row of its signature, the two offending positions give a binary vector $\lambda$ of weight two with
+\[
+ \lambda^\top M_w=0,\qquad \lambda^\top b=1.
+\]
+No position, pair of positions, or coefficient of $\lambda$ is a new field in the reader's input.
+
+An arbitrary successful path can take a one even when zero is also live. One must therefore either analyze the particular path chosen by a correct greedy reader or exclude every legal path. We take the latter option. For each signature count changes of bit in its successive occurrences along \eqref{d:eq:path}. Let $v_k(w;p)$ be the maximum count, zero for an empty path.
+
+\begin{theorem}[A path criterion with changes of policy]\label{d:thm:path}
+There is no correct reader at any fixed level if and only if
+\begin{equation}\label{d:eq:paths-quantified}
+ \forall k,b\ \exists(F,p)\ \text{live}:\quad
+ \forall w\succeq p\ \text{with }W(F,w),\quad v_k(w;p)>b,
+\end{equation}
+where $k\ge1$ and $b\ge0$ are integers. It suffices to establish the assertion for $b=0$ at every level.
+\end{theorem}
+\begin{proof}
+A correct reader can stop as soon as the current prefix is itself a witness. Otherwise try zero, taking it if live and taking one if not. At every subsequent step on this path $b_i=1-r(F,w_{<i}0)$. Thus the bit is constant on each signature. This rules out even the case $b=0$ of the displayed assertion at that level.
+
+Conversely suppose fixed $k,b$ suffice to give at least one path with at most $b$ changes per signature on every live pair. For each signature guess an initial bit and a list of at most $b$ occurrence numbers at which to switch it. Unused slots can be filled by a sentinel. With $A_k$ signatures and cap $m$, at most $[2(m+2)^b]^{A_k}$ schedules need be tried. Enumerate them deterministically. For each schedule start at the given prefix, verify the current word before extending it, and compute the trial-zero signature on the actual current prefix. Stop at a valid word or at the cap. One schedule follows the hypothesized path or succeeds earlier. A dead prefix can never give a verified answer. Overlong starting prefixes are rejected.
+
+This is polynomial time for fixed $k,b$. Absorption gives a correct reader at some fixed level, which need not equal $k$. This proves the equivalence and the assertion about $b=0$.
+\end{proof}
+
+\subsection{Equal-length public inputs}
+
+There is an equivalent version in which even the lengths of the trial prefixes are not exposed as different input lengths. For each formula length $n$, pack $F$, a padded prefix, its length and the format checks into a fixed-length word. Apply an invertible Cauchy change of basis. A uniformly constructed formula $U_n$ takes this word $c_n(F,p)$ as its first variable block. The remaining variables express a bounded witness, its length if necessary, prefix agreement and deterministic verification. Then
+\[
+ \operatorname{Live}(U_n,c_n(F,p))=\operatorname{Live}(F,p).
+\]
+A satisfying completion decodes a legal extension, and every legal extension supplies a completion. Inside \eqref{d:eq:path} use the actual signatures of the recompiled queries. The two directions of Theorem~\ref{d:thm:path} still apply: a correct reader works on the compiled inputs, while enumeration computes the fixed compilation anew. The only varying public field at this length is the projected word. It is not legitimate to transport an old collision without recomputing its signatures.
+
+\section{What the reversal removes}\label{d:sec:reverse-limit}
+
+The return map in \eqref{d:eq:section-return} accounts for freedom to change the witness. The change of basis in \eqref{d:eq:only-code} accounts for the public input. The readout in \eqref{d:eq:external} and the path test in \eqref{d:eq:path} account for the proof's right to inspect a returned record. The three operations have different types. In particular the selector is not asked to return an answer and a description of the circuit that computed it.
+
+At this point suppression withholds the next test address from the assumed solver. The accounting question has also reversed. If we choose a test after submission, we cannot charge the solver in advance for performing it. What useful work can we identify among the operations it actually performed? We first distinguish an actual submission on the source instance from a candidate we have changed by hand. Chapter~\ref{d:ch:assembly} then follows the wires of one implementation. The four cases in Sections~\ref{d:sec:p163}--\ref{d:sec:solver-first} start from the public input convention of Section~\ref{d:sec:seal}.
+
+\section{K15\quad The same answer on both sides of a test}\label{d:sec:K-six}
+
+Return to the marking $x^*$ and the changed word $x^-$. Their full character correlation in \eqref{d:eq:external} is zero: flipping the address bit of vertex 1 pairs the 32,768 terms with opposite signs. This says that the records differ. To find out whether the change was legal, apply the original kernel readout to each row, complement its acceptance bit and pack the resulting fifteen residuals in two blocks of eight. Use a zero last pad; the first bit of each block occupies coefficient zero. The two words for $x^*$ are $\mathrm{000},\mathrm{000}$; for $x^-$ they are $\mathrm{29A},\mathrm{000}$. The first discrepancy is $\kappa(0)+\kappa(3)+\kappa(4)$. The same three bad rows were recovered from the public integer equation in \eqref{d:eq:K-syndrome}.
+
+The code of the answer itself, not its residual, is $\mathrm{974},\mathrm{060}$ for $x^*$ and $\mathrm{98A},\mathrm{060}$ for $x^-$. The verifier needs neither of these codes on the input. The construction gives a test of any actual return; it does not presume that an arbitrary solver returns $x^-$. On the K15 marking relation the correct effective word is unique. In a larger instance with multiple solutions, a changed marking is not rejected merely for differing from a particular solution.
+
+For comparison, the actual greedy return $y_G$ of \eqref{d:eq:K-calls} fails rows $0,5,7,8,10,11,13,14$ and packs to $\mathrm{60B},\mathrm{97D}$ in residual coordinates. The successful repair packs to zero in both blocks. Only the actual return, not the chosen one-bit intervention, can be used against its program.

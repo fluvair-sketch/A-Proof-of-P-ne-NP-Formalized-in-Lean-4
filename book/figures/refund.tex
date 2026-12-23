@@ -1,0 +1,105 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+  every node/.style={text=ink,inner sep=0pt,font=\sffamily\fontsize{9.5}{11.6}\selectfont,align=center}]
+\path[use as bounding box] (0,0) rectangle (15.42,7.05);
+% Abstract glyphs for the three distinct cards. A paired casting can return
+% both minions. Only the cards needed to repeat the cycle are depicted.
+\def\bfstep{%
+ \draw[defense,line width=1.1pt] (-.17,-.10)..controls(-.09,-.18)and(.18,-.12)..(.13,.045)
+ ..controls(.10,.14)and(-.015,.18)..(-.13,.125);
+ \fill[defense] (-.19,.085)--(-.05,.067)--(-.13,.20)--cycle;
+ \draw[defense,line width=.65pt] (-.18,-.015)..controls(-.09,-.06)and(.005,-.07)..(.046,.006);}
+\def\bfpupil{%
+ \path[draw=self,fill=self!9,line width=.67pt] (0,.10)
+ ..controls(-.06,.16)and(-.14,.16)..(-.20,.14)--(-.20,-.10)
+ ..controls(-.14,-.12)and(-.06,-.085)..(0,-.15)
+ ..controls(.06,-.085)and(.14,-.12)..(.20,-.10)--(.20,.14)
+ ..controls(.14,.16)and(.06,.16)..(0,.10)--(0,-.15);
+ \draw[self,line width=.47pt] (-.143,.06)--(-.059,.056) (.143,.06)--(.059,.056)
+ (-.143,-.015)--(-.059,-.019) (.143,-.015)--(.059,-.019);}
+\def\bfdancer{%
+ \path[draw=sea,fill=sea!7,line width=.72pt] (-.211,-.138) rectangle (.211,.137);
+ \draw[sea,line width=.6pt] (-.211,-.138)--(-.064,.02) (.211,-.138)--(.064,.02);
+ \path[draw=sea,fill=white,line width=.68pt] (-.211,.137)--(0,-.026)--(.211,.137)--cycle;
+ \fill[sea] (0,-.025) circle[radius=1.08pt];}
+\def\bfcard#1#2#3#4#5#6{%
+ \begin{scope}[shift={(#1,#2)},rotate=#3]
+ \fill[ink!12,rounded corners=1pt] (-.274,-.472) rectangle (.339,.394);
+ \path[draw=#4,fill=white,line width=.76pt,rounded corners=1.5pt] (-.312,-.427) rectangle (.312,.427);
+ \path[fill=#4!9,rounded corners=.7pt] (-.262,-.084) rectangle (.262,.37);
+ \begin{scope}[shift={(0,.138)}]#6\end{scope}
+ \draw[#4!56,line width=.42pt] (-.226,-.12)--(.226,-.12);
+ \node[font=\sffamily\fontsize{8.7}{9}\selectfont\bfseries,text=#4] at (0,-.276){#5};
+ \end{scope}}
+\def\bfcoin#1#2{%
+ \begin{scope}[shift={(#1,#2)}]
+ \fill[amber!25,draw=amber,line width=.6pt] (0,-.032) circle[radius=.24cm];
+ \draw[amber,fill=white,line width=.67pt] (0,0) circle[radius=.24cm];
+ \draw[amber,fill=amber!13,line width=.45pt] (0,0) circle[radius=.183cm];
+ \draw[amber,line width=1.08pt] (-.083,0)--(.083,0) (0,-.083)--(0,.083);
+ \end{scope}}
+\def\bfgem#1#2#3{%
+ \begin{scope}[shift={(#1,#2)}]
+ \path[draw=#3,fill=#3!15,line width=.67pt]
+ (0,.19)--(.135,0)--(0,-.19)--(-.135,0)--cycle;
+ \fill[#3!90] (0,.19)--(.135,0)--(0,-.19)--(-.022,0)--cycle;
+ \draw[#3,line width=.43pt] (-.135,0)--(.135,0);
+ \end{scope}}
+% Persistent key, initial and final states have the same hand and board.
+\bfcard{.43}{6.55}{0}{defense}{S}{\bfstep}
+\node[anchor=west] at (.93,6.55){\bi{暗影步}{Shadowstep}};
+\bfcard{4.41}{6.55}{0}{self}{P}{\bfpupil}
+\node[anchor=west] at (4.91,6.55){\bi{潮池学徒}{Tidepool Pupil}};
+\bfcard{8.36}{6.55}{0}{sea}{D}{\bfdancer}
+\node[anchor=west] at (8.86,6.55){\bi{邮箱舞者}{Mailbox Dancer}};
+\bfcoin{12.58}{6.55}
+\node[anchor=west] at (12.99,6.55){\bi{幸运币}{The Coin}};
+\draw[ink!62,line width=.65pt] (.1,5.87)--(15.31,5.87);
+\foreach \x/\lab in {2.50/{\bi{起手}{Start}},4.87/{\bi{收回学徒}{Return P}},7.24/{\bi{收回舞者}{Return D}},9.61/{\bi{打出舞者}{Play D}},11.98/{\bi{打出双币}{Play both Coins}},14.35/{\bi{打出学徒}{Play P}}}{
+  \node at (\x,5.45){\lab};
+}
+\foreach \x in {2.5,4.87,7.24,9.61,11.98}{
+ \draw[wire!80!ink,line width=.8pt,-{Stealth[length=1.65mm,width=1.55mm]}] (\x+.953,4.46)--(\x+1.431,4.46);
+}
+\foreach \x in {2.5,14.35}{
+ \bfcard{\x-.326}{4.455}{9}{defense}{S}{\bfstep}
+ \bfcard{\x+.326}{4.455}{-9}{defense}{S}{\bfstep}}
+\bfcard{4.544}{4.455}{9}{defense}{S}{\bfstep}
+\bfcard{5.196}{4.455}{-9}{self}{P}{\bfpupil}
+\bfcard{6.914}{4.455}{9}{self}{P}{\bfpupil}
+\bfcard{7.566}{4.455}{-9}{sea}{D}{\bfdancer}
+\bfcard{9.17}{4.455}{0}{self}{P}{\bfpupil}
+\bfcoin{9.89}{4.54}
+\bfcoin{10.20}{4.32}
+\bfcard{11.98}{4.455}{0}{self}{P}{\bfpupil}
+\draw[wire,line width=.55pt] (.1,3.72)--(15.31,3.72) (.1,2.45)--(15.31,2.45);
+\node[anchor=west] at (.1,4.46){\bi{手牌}{Hand}};
+\node[anchor=west] at (.1,3.09){\bi{场上}{In play}};
+\node[anchor=west] at (.1,1.98){\bi{法力}{Mana}};
+\foreach \x in {2.50,4.87,7.24,9.61,11.98,14.35}{
+ \foreach \off in {-.38,.38}{
+  \draw[wire!80!soft,densely dotted,line width=.73pt] (\x+\off,3.09) circle[radius=.283cm];}
+}
+\foreach \x in {2.50,14.35}{
+ \begin{scope}[shift={(\x-.38,3.09)}]
+ \draw[self,line width=.7pt,fill=white] (0,0) circle[radius=.283cm];
+ \bfpupil\end{scope}}
+\foreach \x in {2.50,4.87,9.61,11.98,14.35}{
+ \begin{scope}[shift={(\x+.38,3.09)}]
+ \draw[sea,line width=.7pt,fill=white] (0,0) circle[radius=.283cm];
+ \bfdancer\end{scope}}
+\foreach \x in {2.5,4.87,7.24,9.61}{\node at (\x,1.98){\(m\)};}
+\foreach \x in {11.98,14.35}{
+ \node[text=self] at (\x,1.98){\(m+2\)};
+}
+\draw[self,line width=.81pt,-{Stealth[length=1.6mm]}] (10.02,1.98)--(11.22,1.98);
+\bfgem{10.43}{2.23}{self}\bfgem{10.77}{2.23}{self}
+\draw[sea,line width=.93pt,-{Stealth[length=2.3mm,width=1.95mm]}]
+ (14.35,1.64)--(14.35,1.20)..controls(14.35,.70)and(13.99,.63)..(13.54,.63)
+ --(3.31,.63)..controls(2.86,.63)and(2.5,.70)..(2.5,1.20)--(2.5,1.64);
+\node[fill=white,text=sea,inner xsep=6pt] at (8.43,.63)
+ {\bi{两张暗影步回到手中，学徒与舞者回到场上}{Both Shadowsteps back in hand, Pupil and Dancer back in play}};
+\end{tikzpicture}
+\figcap{refund}{\bi{铜须在场时的一轮回费。两次暗影步先后收回学徒和舞者。舞者再次登场带来两枚幸运币，学徒在手中见到第二次暗影步和两次用币。若回手减费生效，学徒两次都能选到暗影步，且尚有两点法力空间，则关键手牌和场上随从复位，可用法力从 \(m\) 增至 \(m+2\)。}{One cycle with Brann in play. Shadowstep returns the Pupil first, then the Dancer. The Dancer supplies two Coins. In hand, the Pupil sees the second Shadowstep and both Coins played. With the return discounts, two successful picks of Shadowstep and room for two mana, the key cards and minions return to their starting positions while mana rises from \(m\) to \(m+2\).}}
+\end{figure}

@@ -1,0 +1,6 @@
+3 x 3 banks: 4096 states, 2048 two-point displays, 2048 active centers.
+All 4 relative load/restore cases and 64 exact first-gain cases passed.
+Three-bit nonempty truth sets x 5 reports: 1275 cases; 187 misses, all with actual opposite losses.
+All 40 marked paths survived after enriching the report.
+Only 01 live: equal-width trials ('00', '01', 1) ('01', '10', 0) at depth 2 with the empty report.
+PASS: finite certificates, not a test for nonemptiness at all levels.

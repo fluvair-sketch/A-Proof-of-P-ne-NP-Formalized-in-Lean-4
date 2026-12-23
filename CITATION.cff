@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the specific research preprint and its version."
+title: "Toward a Proof of P ≠ NP in Lean 4"
+type: software
+version: "0.4.0-pre4"
+authors:
+  - family-names: "Liu"
+    given-names: "Chang"
+    email: "fluvair@gmail.com"
+repository-code: "https://github.com/fluvair-sketch/A-Proof-of-P-ne-NP-Formalized-in-Lean-4"

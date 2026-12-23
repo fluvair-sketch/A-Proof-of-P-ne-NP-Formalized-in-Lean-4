@@ -1,0 +1,7 @@
+Compiled variables 948 clauses 1644 tautologies 54 prefix 624
+Common formula bits 4798662 SHA256 9367e2af5fa388ac9ddd92a200dcba4d4e6607a3108b78ea4b7ab8e5c36a05b6
+Recompiled 0001 0000 truths 1/0, same 9597950 bits and 1026 identical level-2 entries.
+Recompiled 00 01 truths 1/0, same 9597950 bits and 1026 identical level-2 entries.
+Recompiled 00 11 truths 1/0, same 9597950 bits and 1026 identical level-2 entries.
+Witness, residual and clause checks: 1536
+PASS: actual Case-IV endpoints, one fixed formula. No all-level extrapolation.

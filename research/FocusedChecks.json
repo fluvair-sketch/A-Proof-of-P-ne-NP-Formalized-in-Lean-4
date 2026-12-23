@@ -1,0 +1,1657 @@
+{
+ "toolchain": "leanprover/lean4:v4.35.0-rc3",
+ "scope": "Focused checks with previously compiled imports, before removal of private provenance identifiers from comments in eight dependency files. All checked declaration files retain their recorded digests. The eight edited files have identical Lean code and imports after omitting comments. No full rebuild or new axiom audit was performed for the comment cleanup.",
+ "groups": {
+  "reproduced": {
+   "modules": [
+    "FWReverseSlice"
+   ],
+   "method": "Re-elaborated the distributed source with Lean and compared all of its printed axiom lists."
+  },
+  "queried": {
+   "modules": [
+    "FWAfterAddress",
+    "FWAfterBook",
+    "FWAfterChoice",
+    "FWAfterClosure",
+    "FWAfterCore",
+    "FWAfterDirect",
+    "FWAfterEnd",
+    "FWAfterFibre",
+    "FWAfterHalf",
+    "FWAfterImprove",
+    "FWAfterPolicy",
+    "FWAfterScale",
+    "FWAfterSelect",
+    "FWAfterTurn",
+    "FWAfterTypes",
+    "FWAlign",
+    "FWAlignActual",
+    "FWAlignSlice",
+    "FWBorrow",
+    "FWBorrowIssued",
+    "FWBorrowReturn",
+    "FWBorrowSquare",
+    "FWBorrowTerminal",
+    "FWLastArchive",
+    "FWLastCapacity",
+    "FWLastChoice",
+    "FWLastEnd",
+    "FWLastMixed",
+    "FWLastReplay",
+    "FWLastStep",
+    "FWLoopCase",
+    "FWLoopClock",
+    "FWLoopCount",
+    "FWLoopCuts",
+    "FWLoopEnd",
+    "FWLoopGate",
+    "FWLoopLower",
+    "FWLoopMax",
+    "FWLoopPeak",
+    "FWLoopPrice",
+    "FWLoopStable",
+    "FWLoopXor",
+    "FWMergeBills",
+    "FWMergeLimit",
+    "FWParityEnd",
+    "FWParityGate",
+    "FWParityGraph",
+    "FWParityHalt",
+    "FWParityLink",
+    "FWParityLive",
+    "FWParityOrder",
+    "FWParityRead",
+    "FWParityTime",
+    "FWParityWindow",
+    "FWQuantBook",
+    "FWQuantCount",
+    "FWQuantDirection",
+    "FWQuantEnd",
+    "FWQuantIsolate",
+    "FWQuantJoint",
+    "FWQuantLift",
+    "FWQuantNames",
+    "FWQuantProject",
+    "FWQuantRows",
+    "FWQuantSwap",
+    "FWRefundTag",
+    "FWReverseBoundary",
+    "FWReverseExample",
+    "FWReverseFold",
+    "FWReverseGlobal",
+    "FWReverseImage",
+    "FWReverseNet",
+    "FWReversePorts",
+    "FWReversePrefix",
+    "FWReversePublic",
+    "FWReverseSlice",
+    "FWShoreAllocation",
+    "FWShoreBound",
+    "FWShoreLocal",
+    "FWShorePocket",
+    "FWShoreRepair",
+    "FWShoreSix",
+    "FWShoreTen",
+    "FWShoreUpstream",
+    "FWSourceAdaptive",
+    "FWSourceBalance",
+    "FWSourceBins",
+    "FWSourceBit",
+    "FWSourceEscape",
+    "FWSourceJoint",
+    "FWSourceLast",
+    "FWSourcePanel",
+    "FWSourceScale",
+    "FWSourceShift",
+    "FWSourceSlack",
+    "FWSourceStop",
+    "FWSourceView",
+    "FWSquareChain",
+    "FWSquareCut",
+    "FWSquareDual",
+    "FWSquareExact",
+    "FWSquareExtra",
+    "FWSquareFold",
+    "FWSquareInfo",
+    "FWSquareLayer",
+    "FWSquareMask",
+    "FWSquareOpposite",
+    "FWSquarePairs",
+    "FWSquarePrice",
+    "FWSquareProbe",
+    "FWSquareQuery",
+    "FWSquareXor",
+    "FWSquareXorBits",
+    "FWStopClock",
+    "FWStopCross",
+    "FWStopJoint",
+    "FWStopPair",
+    "FWStopParity",
+    "FWThree",
+    "FWThreeFinal",
+    "FWThreeFresh",
+    "FWThreeMenu",
+    "FWThreeSeven",
+    "FWWeftBack",
+    "FWWeftBit",
+    "FWWeftEnd",
+    "FWWeftFibre",
+    "FWWeftNative",
+    "FWWeftOutside",
+    "FWWeftPrepare",
+    "FWWeftRun",
+    "FWWeftShatter"
+   ],
+   "roots": [
+    "FWAlignActual",
+    "FWReverseSlice",
+    "FWSquareCut",
+    "FWSquareProbe",
+    "FWSquareXorBits",
+    "FWThreeSeven"
+   ],
+   "count": 473,
+   "method": "Reissued the fully qualified axiom queries after importing the six roots. Compared with successful module checks and matching source text. The additional source dependencies were not separately re-elaborated."
+  },
+  "retained": {
+   "modules": [
+    "ClockCut",
+    "StopConclusion",
+    "PositiveConclusion",
+    "LiftPassengers",
+    "PaperHistory",
+    "FWMenuEnd",
+    "FWShoreControl"
+   ],
+   "count": 28,
+   "method": "Prior focused results retained for identical source digests. These queries were not repeated."
+  }
+ },
+ "count": 501,
+ "results": {
+  "ClockCut": {
+   "file": "src/ClockCut.lean",
+   "sha256": "bf8888c08fdb2f4298f1a3bdb9e388597dd3c413e2b9588c392299395605a061",
+   "declarations": {
+    "BarrierRoundTrip.Boundary.adjacent": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Boundary.exchange": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Boundary.fixed_before": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Boundary.selector_iff": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Boundary.location": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Boundary.separate_even_if_easy": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterAddress": {
+   "file": "src/FWAfterAddress.lean",
+   "sha256": "02bc67253ad672a41b6bfd0b3cff69647513e49b1169df32d7f62e5dcb24b2a6",
+   "declarations": {
+    "FinalWeave.After.encode": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Address.separate": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Address.native": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Address.gate": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterBook": {
+   "file": "src/FWAfterBook.lean",
+   "sha256": "5f438999257a6ee26ecea49667e2a4d332e016190714631decf49f785c5e122f",
+   "declarations": {
+    "FinalWeave.After.pair_test": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.ready": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.three": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterChoice": {
+   "file": "src/FWAfterChoice.lean",
+   "sha256": "30d1d04afd44a082b047e9268f73ce07eb899b92d777c0b2008d7eafdce2400b",
+   "declarations": {
+    "FinalWeave.After.Turn.order": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Turn.answer": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.align": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterClosure": {
+   "file": "src/FWAfterClosure.lean",
+   "sha256": "a4dd8d11ef5ab98bab293bd24ce9e65e2ea0fab5b7d26bd9a05801f10b5c986b",
+   "declarations": {
+    "FinalWeave.After.frozen_loss": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.loss_core": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.closure": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.uniform_closure": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterCore": {
+   "file": "src/FWAfterCore.lean",
+   "sha256": "1fe3db2f2c4d58d956701b66d4a805697b932b286a60917ed1ba8c4acff9eaf0",
+   "declarations": {
+    "FinalWeave.After.exists_best": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.indivisible": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.iff_pinned": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.common_core": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.solo": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterDirect": {
+   "file": "src/FWAfterDirect.lean",
+   "sha256": "fc6d7d2f12540c5db5bd7cbee9a7c295948d2a1a270aa6e7ac21c86c876d7f54",
+   "declarations": {
+    "FinalWeave.After.exact_loss": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.at_slot": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.price_or_loss": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterEnd": {
+   "file": "src/FWAfterEnd.lean",
+   "sha256": "5d754c25e31324e8f0dda5f50462165e8747494f68f8ca4188e8d09c8b1f08a9",
+   "declarations": {
+    "FinalWeave.After.join": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterFibre": {
+   "file": "src/FWAfterFibre.lean",
+   "sha256": "2008019348f303c9b6262428d907f2a329f779ee6fad3e7174840da643f86cfa",
+   "declarations": {
+    "FinalWeave.AfterFibre.large": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterHalf": {
+   "file": "src/FWAfterHalf.lean",
+   "sha256": "afbe81798d079b1bd966ee4438242ee1550aa426b93f180bfe930167e897e962",
+   "declarations": {
+    "FinalWeave.AfterFibre.half": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterImprove": {
+   "file": "src/FWAfterImprove.lean",
+   "sha256": "56598f38d4fd6296c5cd39841395c57e1d29ff8635278530b83bce5eed9475ca",
+   "declarations": {
+    "FinalWeave.AfterImprove.shared_fp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterImprove.best_fp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterImprove.verifies_P": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterImprove.selector": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterPolicy": {
+   "file": "src/FWAfterPolicy.lean",
+   "sha256": "d32ef0078f3b913fb960133e0401e46e0a38f0468edf2ed1c8aa8c52196dbfb3",
+   "declarations": {
+    "FinalWeave.After.early": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.late": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.cycle": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.policies": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.refute": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterScale": {
+   "file": "src/FWAfterScale.lean",
+   "sha256": "354ca0daf4aa0cf98df4b576f3b792ac567c31b72c418152affe67a627ed1b86",
+   "declarations": {
+    "FinalWeave.AfterScale.room": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterSelect": {
+   "file": "src/FWAfterSelect.lean",
+   "sha256": "afcef5207e1d20ed88a3399ed21d4d67fcf38ec31efc21e13b29046355eac55e",
+   "declarations": {
+    "FinalWeave.AfterSelect.demand_fp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterSelect.reader": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterSelect.triple": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.AfterSelect.uniform": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterTurn": {
+   "file": "src/FWAfterTurn.lean",
+   "sha256": "a43305247775c1106dd31b0893ad537cc462ba4e3d61e1b2236c2f141eed0c17",
+   "declarations": {
+    "FinalWeave.After.programs": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.normalize": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.turn": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.after": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Turn.outside": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Turn.mandatory": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.After.Turn.price": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAfterTypes": {
+   "file": "src/FWAfterTypes.lean",
+   "sha256": "a7d8339f67fc515b9b026f1d920c482829008f6e20024e0d46eaa8c02bd5bcee",
+   "declarations": {},
+   "exit": 0
+  },
+  "FWAlign": {
+   "file": "src/FWAlign.lean",
+   "sha256": "e8624570a38d6ef64ddc6994b35cd97cae6b515c0f58b7a6423b610b5f5c6bf4",
+   "declarations": {
+    "FinalWeave.Alignment.board_bound": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.no_square": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.cover_bound": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.block_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.context_only": "propext, Quot.sound",
+    "FinalWeave.Alignment.transcript": "propext",
+    "FinalWeave.Alignment.forced_miss": "propext, Quot.sound",
+    "FinalWeave.Alignment.cofinal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAlignActual": {
+   "file": "src/FWAlignActual.lean",
+   "sha256": "2c53a2cfd2b5dfdb0cd7bbaa55dd5e27d285495e8687c721ff323d5f8570e0a7",
+   "declarations": {
+    "FinalWeave.Alignment.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWAlignSlice": {
+   "file": "src/FWAlignSlice.lean",
+   "sha256": "d1e28955bcb95364299f33c7c3c60349dca5feebb06e6699dcedff2255e17361",
+   "declarations": {
+    "FinalWeave.Alignment.embedded": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.board_tags": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Alignment.compare": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWBorrow": {
+   "file": "src/FWBorrow.lean",
+   "sha256": "577687e7f42b36d57b7de49c768a0f4d8374fd4069f349cd7c6a073412a8f8d1",
+   "declarations": {
+    "FinalWeave.Borrow.missing": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.opposite": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.single_collision": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.only_or": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWBorrowIssued": {
+   "file": "src/FWBorrowIssued.lean",
+   "sha256": "14d9fe9fb2c57a66f086c9c466f339a44e92f6fac9b52a3e7dc9bea7424bd649",
+   "declarations": {
+    "FinalWeave.Borrow.new_failure": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.coverage": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.price": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.typed_fault": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.installed": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWBorrowReturn": {
+   "file": "src/FWBorrowReturn.lean",
+   "sha256": "c4a415e18f2eb1cd780cbe3d07b45a556408ba0e81bfe3219ec2e22d93c6897f",
+   "declarations": {
+    "FinalWeave.Borrow.equal_panels": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.compiled": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.return_to_cube": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWBorrowSquare": {
+   "file": "src/FWBorrowSquare.lean",
+   "sha256": "b58bed45a284a1d5cd8f1745d25613b148dfbc58c25e351c5a27ec80f0ca7787",
+   "declarations": {
+    "FinalWeave.Borrow.indispensable": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.odd": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWBorrowTerminal": {
+   "file": "src/FWBorrowTerminal.lean",
+   "sha256": "a8d87841ce207ca9123b442dbdaaeb841b56bf8719422af57f0d66f1bf22a0d1",
+   "declarations": {
+    "FinalWeave.Borrow.last_row": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.stops": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Borrow.old_mixed": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastArchive": {
+   "file": "src/FWLastArchive.lean",
+   "sha256": "7cb6386a60279307991947cca56d4efed0218feca540cabfea75a9f26d2b538a",
+   "declarations": {
+    "FinalWeave.LastStep.actual": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.all_codes": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.global_gate": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastCapacity": {
+   "file": "src/FWLastCapacity.lean",
+   "sha256": "9d63602fbcdfa48c6557df90d81c0d040e00593c5e9f2db4f07bb2f4e306b341",
+   "declarations": {
+    "FinalWeave.LastStep.exact_tags": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.quadratic": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastChoice": {
+   "file": "src/FWLastChoice.lean",
+   "sha256": "da2cc80b79ca3ef8643cdf6de98d6ef58c3aaf1b69da29428df9145f32702f04",
+   "declarations": {
+    "FinalWeave.LastStep.complete": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.no_escape": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.step_all_iff": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastEnd": {
+   "file": "src/FWLastEnd.lean",
+   "sha256": "e2a7bbcc5f3d0352288925bf288f7760d8eeb2d93ae1479869a13e84aa8eef19",
+   "declarations": {
+    "FinalWeave.LastStep.capacity": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.at_end": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.strength": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.local_control": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastMixed": {
+   "file": "src/FWLastMixed.lean",
+   "sha256": "d18c8a9d5be5991f1758ddd2ae481ddfa67c4de6f580e803fff31bd24c9306b2",
+   "declarations": {
+    "FinalWeave.LastStep.held": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.two_faults": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.mixed_at": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.last_two_mixed": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.physical_last": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastReplay": {
+   "file": "src/FWLastReplay.lean",
+   "sha256": "7d86d713e1f8edd99d10cf17cdf82e0e91481aed229a811f91cd17290992dd04",
+   "declarations": {
+    "FinalWeave.LastStep.same_answers": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.same_run": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.same_four": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.common_price": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.all_terminal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLastStep": {
+   "file": "src/FWLastStep.lean",
+   "sha256": "977a48e137f66d6c8e0aa10efba99e519aef529edefcbd9e4047993f35078606",
+   "declarations": {
+    "FinalWeave.LastStep.on_core": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.advance_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.next_code": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LastStep.terminal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopCase": {
+   "file": "src/FWLoopCase.lean",
+   "sha256": "6ca2e4a21ae0546a48d6e2e0041d0e5f706752f7e36018b160c1ab0a975c9b95",
+   "declarations": {
+    "FinalWeave.Loop.resume": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.three": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.residual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopClock": {
+   "file": "src/FWLoopClock.lean",
+   "sha256": "9b00781d3240fa7b68e3ab2b70f727683cee2fc26ee29d39b4fc70a9a45ad13a",
+   "declarations": {
+    "FinalWeave.LoopClock.difference": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.separate": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.adjacent": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.answer": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.value_change": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.pair_change": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopClock.probe_change": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopCount": {
+   "file": "src/FWLoopCount.lean",
+   "sha256": "5f80dcf1a7b5374c1a21c5f36afad12e7f68912182e1d4e169bdf95bc98a9bd3",
+   "declarations": {
+    "FinalWeave.LoopCount.product_bound": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopCount.bound": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopCount.bits": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopCuts": {
+   "file": "src/FWLoopCuts.lean",
+   "sha256": "55be9100590232a0fa6b2b8f57018de7879fe878d875eb4fbf55b4aa29b711e2",
+   "declarations": {
+    "FinalWeave.Loop.pair": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.interior": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.every_other": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopEnd": {
+   "file": "src/FWLoopEnd.lean",
+   "sha256": "5ff7cfec4a3bf5aea83f9afa9f5ebb55a9fc0c9738aa754183c36ebfb0900642",
+   "declarations": {
+    "FinalWeave.Loop.link": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopGate": {
+   "file": "src/FWLoopGate.lean",
+   "sha256": "c3a1a96039b19543209035905594bbbbed453aee0af52c5c22c8e668e8f06287",
+   "declarations": {
+    "FinalWeave.Loop.arbitrary": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.half": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.activated": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.withHistory": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopLower": {
+   "file": "src/FWLoopLower.lean",
+   "sha256": "97cad72e6f1b3d93b87ee54109cad9bcc5c050c8bb4d95c37eadcfec0b664a77",
+   "declarations": {
+    "FinalWeave.Loop.threshold": "propext",
+    "FinalWeave.Loop.priced": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.lose": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.full": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.lower": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopMax": {
+   "file": "src/FWLoopMax.lean",
+   "sha256": "a56ab813a76b5638949f6a1edaee862d12865c6f9649e50a45665146b240d49d",
+   "declarations": {
+    "FinalWeave.LoopMax.preserves_fp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopMax.maximal_fp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopMax.verifies_P": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.LoopMax.uniform": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopPeak": {
+   "file": "src/FWLoopPeak.lean",
+   "sha256": "5d67d9f99fe6b0afd53e6f600e02b749d6ba058e2fc3e3fe3a3a0a6708b9b31e",
+   "declarations": {
+    "FinalWeave.Loop.extend": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.meet": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.count_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.one": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopPrice": {
+   "file": "src/FWLoopPrice.lean",
+   "sha256": "0598416fbb7957ae1ca28ee8194ae19455b8ef19cec0e6db22f2205555ac6969",
+   "declarations": {
+    "FinalWeave.Loop.exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.fork_needed": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopStable": {
+   "file": "src/FWLoopStable.lean",
+   "sha256": "4ca398bfedcba0cc93170c22af3bc512da8e11b8453ed4058da2a3c5d2f65775",
+   "declarations": {
+    "FinalWeave.Loop.upgrade": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.freeze": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.trade": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Loop.query": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWLoopXor": {
+   "file": "src/FWLoopXor.lean",
+   "sha256": "8e3336d43af0fcfe7c03167d4d775d10edc4ca837dff03765252a5ffc654c27f",
+   "declarations": {
+    "FinalWeave.LoopXor.attain": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWMenuEnd": {
+   "file": "src/FWMenuEnd.lean",
+   "sha256": "5b9a9b27d916413372613fd60bc5f4c05f44d69ae48c89ca1cf91277439d940b",
+   "declarations": {
+    "FinalWeave.Endgame.ready_all": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Endgame.hits_all": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Endgame.outside_menu": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Endgame.transfer": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWMergeBills": {
+   "file": "src/FWMergeBills.lean",
+   "sha256": "382de566964863029e84bd0901f839a565c2e22ce1d0a8c1d004adf6f694090c",
+   "declarations": {
+    "FinalWeave.MergeBills.lost": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.MergeBills.post": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.MergeBills.terminal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWMergeLimit": {
+   "file": "src/FWMergeLimit.lean",
+   "sha256": "7b04e921d532bf9506c98bc71fb51da2934f0b71294247c7749fc80cf7bffb3c",
+   "declarations": {
+    "FinalWeave.MergeLimit.decompose": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.MergeLimit.extend": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.MergeLimit.excess": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityEnd": {
+   "file": "src/FWParityEnd.lean",
+   "sha256": "d23333ab411ad5dc4ef9d2f9eb579240f0230090b9bd7e227ec08c8d4b03bf66",
+   "declarations": {
+    "FinalWeave.Parity.endgame": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.pair_end": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.same_page": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityGate": {
+   "file": "src/FWParityGate.lean",
+   "sha256": "60717c483f6bcfed1e9b78028f340a4cb191014a27a4fe4e27478fddb05d34a6",
+   "declarations": {
+    "FinalWeave.Parity.reduce": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.public_output": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.gate_exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.table": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.even_gap": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityGraph": {
+   "file": "src/FWParityGraph.lean",
+   "sha256": "8487678e91cddb1dee66e220dc3609dd2f1dbafe9b1d2d8a237c2453e343f222",
+   "declarations": {
+    "FinalWeave.ParityGraph.alternates": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityGraph.split_pair": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityGraph.no_arrow": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityGraph.odd": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityGraph.even_control": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityHalt": {
+   "file": "src/FWParityHalt.lean",
+   "sha256": "d20f4356c650f67a4831dbcf85b8ee2787023b19b70186ba75d42d8042b26f78",
+   "declarations": {
+    "FinalWeave.ParityHalt.no_repeat": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityHalt.two_step_tag_ne": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityHalt.tag_injective": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityHalt.period_two_injective": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityHalt.period_two_bits": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityLink": {
+   "file": "src/FWParityLink.lean",
+   "sha256": "c65d7de9382aa8b2c23d6c33c516e850576ce51305ea7bf2a6dafbc1355e769a",
+   "declarations": {
+    "FinalWeave.Parity.actualBase": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.odd_check": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.ordered": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.delivered": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.cancellation_gap": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityLive": {
+   "file": "src/FWParityLive.lean",
+   "sha256": "89f20fbf5ca4fbe9a68ca500beba04cdf939ff7896b5fa5178deeb682e56f1d9",
+   "declarations": {
+    "FinalWeave.Parity.off": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.forward_odd": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.split_live": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.same_live_question": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.positive_gap": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityOrder": {
+   "file": "src/FWParityOrder.lean",
+   "sha256": "9021b3ff2b9740ad6f879519266bb96b4e522aed42421d29cbc9c766f7180723",
+   "declarations": {
+    "FinalWeave.Parity.expires": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.index": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.endpoint": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.faces": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.two_codes": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityRead": {
+   "file": "src/FWParityRead.lean",
+   "sha256": "cc21a2e38f7b774f37710e532af7b3ea4240742bccc421b102272576fc51cd7c",
+   "declarations": {
+    "FinalWeave.ParityRead.at_stop": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ParityRead.both": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityTime": {
+   "file": "src/FWParityTime.lean",
+   "sha256": "1e785dc7b521c5ee8c92c57a7aec441afbdd23a3bcf7b2a7c3f56c2b6625e0d3",
+   "declarations": {
+    "FinalWeave.Parity.actual_reads": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.closed": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.timeline": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWParityWindow": {
+   "file": "src/FWParityWindow.lean",
+   "sha256": "5600b9e5f2497787886e46d3a1acac923f35770d9e6b7e3f493b43e0884c5064",
+   "declarations": {
+    "FinalWeave.Parity.Window.equal_length": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.Window.truth": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.listed": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Parity.last_two": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantBook": {
+   "file": "src/FWQuantBook.lean",
+   "sha256": "18baa6a5e20e69cbb67260e654b91fc74ea322c12ce070cbd313c08677588183",
+   "declarations": {
+    "FinalWeave.QuantBook.realize": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantCount": {
+   "file": "src/FWQuantCount.lean",
+   "sha256": "10122b6b7f0690ce035438c03c96a3ebafa9f5682ad960354c2d007452ad376b",
+   "declarations": {
+    "FinalWeave.QuantCount.onto": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantCount.each": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantCount.count": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantDirection": {
+   "file": "src/FWQuantDirection.lean",
+   "sha256": "e9645c5ead6fc3e3b29d9e5dd543a379f4ee355fe98ff081dce27c1ddd71d76a",
+   "declarations": {
+    "FinalWeave.QuantDirection.fit_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantDirection.local_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantDirection.propagate": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantDirection.escape": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantDirection.exact": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantEnd": {
+   "file": "src/FWQuantEnd.lean",
+   "sha256": "6c627e0b25308065e36a8b358f6bc1b4d8c0afadaa3f2355e0d9d24e0ef7fc9b",
+   "declarations": {
+    "FinalWeave.QuantEnd.aligned": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantEnd.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantIsolate": {
+   "file": "src/FWQuantIsolate.lean",
+   "sha256": "5f4d3409c6e44350b0b97fb68029bafdfdcd9c2fa0fd03fb7dc2b46739e2f85a",
+   "declarations": {
+    "FinalWeave.QuantIsolate.kernel": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantIsolate.oriented": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantIsolate.isolate": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantJoint": {
+   "file": "src/FWQuantJoint.lean",
+   "sha256": "b16df65be465ced02f57323e30a0ffadf2bcbd90440788cf052f841df29508fc",
+   "declarations": {
+    "FinalWeave.QuantJoint.same": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantJoint.exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantJoint.order": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantJoint.finite_menu": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantLift": {
+   "file": "src/FWQuantLift.lean",
+   "sha256": "1a0db99eadd395a832cd7dd99a656ea3ccc5573388b94aaf13699dcd75e32a7f",
+   "declarations": {
+    "FinalWeave.QuantLift.lift": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantNames": {
+   "file": "src/FWQuantNames.lean",
+   "sha256": "0a454142295ef6e8a530e5ede9a214db4e0d80fb93a834a5f14fa117c767361c",
+   "declarations": {
+    "FinalWeave.QuantNames.passes": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantNames.transport": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantNames.outside": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantNames.renamed": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantNames.persists": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantNames.terminal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantProject": {
+   "file": "src/FWQuantProject.lean",
+   "sha256": "3f6b2641fb1ecd6e5e5ef17e277ea59a320e1a97febdb3e5607e335bef44fe92",
+   "declarations": {
+    "FinalWeave.QuantProject.act": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantProject.retains": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantProject.idempotent": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantProject.reduce": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantProject.reduce_compl": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantRows": {
+   "file": "src/FWQuantRows.lean",
+   "sha256": "49020cf36af164144b697f854ab2978566ac9ef4494d7f86dbc82006933a5bc2",
+   "declarations": {
+    "FinalWeave.QuantRows.smaller": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantRows.row_gap": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantRows.any_length": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantRows.any_map": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantRows.order": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWQuantSwap": {
+   "file": "src/FWQuantSwap.lean",
+   "sha256": "acdd2bb1db65f758bb080dc98cf8f63ad4277f4e8b8b2093cb2ad2386c2d47e4",
+   "declarations": {
+    "FinalWeave.QuantSwap.transfer": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantSwap.all_local": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantSwap.trap": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.QuantSwap.can_move": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWRefundTag": {
+   "file": "src/FWRefundTag.lean",
+   "sha256": "da17741104f4c6c6efb79f0a8f3289197c0341f68182b24709bce4b24cf342f6",
+   "declarations": {
+    "FinalWeave.RefundTag.positive": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.RefundTag.fixed_bank": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.RefundTag.every_round": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.RefundTag.unchanged": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.RefundTag.price": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseBoundary": {
+   "file": "src/FWReverseBoundary.lean",
+   "sha256": "a5f35ebecc245ee67ae2f958b04e3c129307d529eda1d8b80d1ce470e9d5a196",
+   "declarations": {
+    "FinalWeave.Reverse.no_force": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.strength": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.source_iff": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseExample": {
+   "file": "src/FWReverseExample.lean",
+   "sha256": "c96af470580d65a80c64905c8fef222f5bb949ebeb305fb76337ae9f7cdfdfc4",
+   "declarations": {
+    "FinalWeave.ReverseExample.private_witness": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReverseExample.on_core": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReverseExample.family": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReverseExample.sample": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseFold": {
+   "file": "src/FWReverseFold.lean",
+   "sha256": "9f72c60f14b17944bef10b091a444a8dababf9530a4661b308e384194e3de255",
+   "declarations": {
+    "FinalWeave.Reverse.survives_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.keep_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.change": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.switch_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.same_pick_iff": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseGlobal": {
+   "file": "src/FWReverseGlobal.lean",
+   "sha256": "28a25a88c670534c41074d476be1d6d4aefacd75a779e3b5fa635f50d7bec3bd",
+   "declarations": {
+    "FinalWeave.Reverse.read_target": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.on_page": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.every_circuit": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseImage": {
+   "file": "src/FWReverseImage.lean",
+   "sha256": "0eed4b13fc1f32c82310ac638323b0cf41c80bb89a57cff78501750ef1dc0e3b",
+   "declarations": {
+    "FinalWeave.Reverse.one_trace": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.compiled": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.pair_values": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.ordinary": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.incompatible": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.actual_pair": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.separate": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseNet": {
+   "file": "src/FWReverseNet.lean",
+   "sha256": "ec4c0dc3b8c49758173214e9a3d3997f3208366bf92d53655904d855c61c87d8",
+   "declarations": {
+    "FinalWeave.Reverse.read_network": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.fixed_slice": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.fail_network": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReversePorts": {
+   "file": "src/FWReversePorts.lean",
+   "sha256": "6e315afe0d9ddbe90b42f5fcbb78f11cafe3b6480e09f0adb6b5a80257dfc92d",
+   "declarations": {
+    "FinalWeave.Reverse.ports": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReversePrefix": {
+   "file": "src/FWReversePrefix.lean",
+   "sha256": "b353c97566a8a2665d71f9f582819ab6d6fee2a19865aae37f4e43be0b84c313",
+   "declarations": {
+    "FinalWeave.ReversePrefix.reduce": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReversePrefix.price_one": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReversePrefix.gate_exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ReversePrefix.missed": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReversePublic": {
+   "file": "src/FWReversePublic.lean",
+   "sha256": "b8bdc6af8365f01a05ffb4418acdce9665b9d9d5bd518a97279cf47f7717068d",
+   "declarations": {
+    "FinalWeave.Reverse.evaluate": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.original": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.together": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.different": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.counterexample": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWReverseSlice": {
+   "file": "src/FWReverseSlice.lean",
+   "sha256": "35905cb103ee759853410fcc70b5221c3c0d8e74e82e6d538541866235957999",
+   "declarations": {
+    "FinalWeave.Reverse.finite_programs": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.fixed_first": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.minimum_case": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Reverse.global_network": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreAllocation": {
+   "file": "src/FWShoreAllocation.lean",
+   "sha256": "5e5deb4add687a729b5cfc4f2e8a049b141a9e45bb01558cde8eed483e031bd5",
+   "declarations": {
+    "FinalWeave.Allocate.invoice": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Allocate.invisible": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Allocate.fixed_price": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Allocate.fixed": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreBound": {
+   "file": "src/FWShoreBound.lean",
+   "sha256": "fc59bfaacba93f97d44800c99408cde8fa0d6ad8525111ead3085a6a813b78a0",
+   "declarations": {
+    "FinalWeave.ShoreGuard.pay_six": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.supporting": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.small_groups": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.local_to_code": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.short_core": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreControl": {
+   "file": "src/FWShoreControl.lean",
+   "sha256": "d04a6e533ea6c55f7a0f42abd8075462100171e99bd0be1c5e457f7afcb45341",
+   "declarations": {
+    "FinalWeave.ShoreControl.surface": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreControl.example_family": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreLocal": {
+   "file": "src/FWShoreLocal.lean",
+   "sha256": "995ea3b74ccaf5d1799c57bc8b40547155308b7d45dd8befb29d7dcabd4ba6f7",
+   "declarations": {
+    "FinalWeave.ShoreGuard.six_criterion": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.small_obstruction": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.pay_once": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.obstruction": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShorePocket": {
+   "file": "src/FWShorePocket.lean",
+   "sha256": "fc79200d7e115420ec6ee5709fda2d16a7a7af134d5002d461bc2619f9e47a84",
+   "declarations": {
+    "FinalWeave.ShoreGuard.check_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.obstruction_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.small_code": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.every_cheap_fails": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreRepair": {
+   "file": "src/FWShoreRepair.lean",
+   "sha256": "3291484b71ee6b1acbd11a93e59dff8c96ad9adf6883c87ba409c679fe4d3da2",
+   "declarations": {
+    "FinalWeave.ShoreGuard.repair_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.complete_repairs": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.core_at_price": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreSix": {
+   "file": "src/FWShoreSix.lean",
+   "sha256": "41426db27f64f97a3c84d0b5101aaba7ea0f7be381791012efbf144454c388e8",
+   "declarations": {
+    "FinalWeave.ShoreGuard.six": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreTen": {
+   "file": "src/FWShoreTen.lean",
+   "sha256": "78e2eaedea5372ea98a9b29705a186539af7ec83f9fa20bcbba9d5e4c6c4cacb",
+   "declarations": {
+    "FinalWeave.ShoreGuard.separate_groups": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.ten_positions": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.escape_ten": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.many_groups": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWShoreUpstream": {
+   "file": "src/FWShoreUpstream.lean",
+   "sha256": "3d411ed86494408df4ba788d2344deb7253e478323ecd092734b175f75fb73b7",
+   "declarations": {
+    "FinalWeave.Upstream.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceAdaptive": {
+   "file": "src/FWSourceAdaptive.lean",
+   "sha256": "37e7fe764be65ad5b288d05029163b28be24be74766ed5e213c81df31ea8a9b9",
+   "declarations": {
+    "FinalWeave.SourceView.late_path": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.diagonal_cap": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceBalance": {
+   "file": "src/FWSourceBalance.lean",
+   "sha256": "dbe78eb5f98c029970711dd44aa8e7b6006512b076ae1da8029f36e7486af7ba",
+   "declarations": {
+    "FinalWeave.SourceBalance.uniform": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceBalance.crossing": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceBins": {
+   "file": "src/FWSourceBins.lean",
+   "sha256": "f257fffc625a6073fde184dd954d11fa02e9df98a4d8054a7c9106775dbe18d6",
+   "declarations": {
+    "FinalWeave.SourceBins.pattern": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceBins.bins": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceBit": {
+   "file": "src/FWSourceBit.lean",
+   "sha256": "273b62b92b9cd6eac12e665b277ad29ba5f4da17efdd6cd09a2141cfdc04c4a5",
+   "declarations": {
+    "FinalWeave.SourceView.upper_one": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.zero_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.one_cut_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.terminal_bit": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceEscape": {
+   "file": "src/FWSourceEscape.lean",
+   "sha256": "957455a34979948c902f7d8dd37d0810b39f4df10a14ee6a52dbe4ecf94bf01b",
+   "declarations": {
+    "FinalWeave.SourceView.nonzero": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceJoint": {
+   "file": "src/FWSourceJoint.lean",
+   "sha256": "a0d110306e23b976839efa8387291e61d2f44d796599239e395dd4901085c54c",
+   "declarations": {
+    "FinalWeave.SourceView.prices": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.two_prices": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.same_instance": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceLast": {
+   "file": "src/FWSourceLast.lean",
+   "sha256": "efe596e9a96a29ea954dd69e99c168900f390fbc2ae8b69abc000d69eec35751",
+   "declarations": {
+    "FinalWeave.SourceView.extend_words": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.target_inj": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.fresh": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.boundary": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourcePanel": {
+   "file": "src/FWSourcePanel.lean",
+   "sha256": "6dce5cff3c9923453b8002b1a3c58b6bb637d60d59508c37dc07eb2d7529e37b",
+   "declarations": {
+    "FinalWeave.SourcePanel.actual": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourcePanel.separated_any": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourcePanel.separated": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceScale": {
+   "file": "src/FWSourceScale.lean",
+   "sha256": "26ec253f873a8b2c091057064e7849df3432d7cdf3f1f0c6d8e5e3fd7c6d0abe",
+   "declarations": {
+    "FinalWeave.SourceScale.keep": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceScale.family": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceScale.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceShift": {
+   "file": "src/FWSourceShift.lean",
+   "sha256": "6afb3dd57eb5affe5df80a1c3f00e38ee5d204eb0d84b0d21ff72a47f48aec48",
+   "declarations": {
+    "FinalWeave.SourceShift.family": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceSlack": {
+   "file": "src/FWSourceSlack.lean",
+   "sha256": "732ac5b665214b1e2539c269639e0b2d9d49ad66acb1fba6a162fea0a89918a7",
+   "declarations": {
+    "FinalWeave.SourceView.late_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.vacancies": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.extend_last": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceStop": {
+   "file": "src/FWSourceStop.lean",
+   "sha256": "d5bbbb60c73d3dd5211a952a98fe1b8d5419690a832bd5ca648a80f020f819ae",
+   "declarations": {
+    "FinalWeave.SourceStop.grid_exhausted": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceStop.after_grid": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceStop.frozen_twist": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSourceView": {
+   "file": "src/FWSourceView.lean",
+   "sha256": "6c976ac9f458673af423350d0a3bf6462e3706d2323dbee0dfde7a21d421c0d7",
+   "declarations": {
+    "FinalWeave.SourceView.common": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.read_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.common_price": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.erase_common": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.cut_price": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.side_cost": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SourceView.cannot_factor": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareChain": {
+   "file": "src/FWSquareChain.lean",
+   "sha256": "48b5a28bcfdc5ac97a1d7366be3fd52bd0964a012807b6ff666e8e50fa3a5140",
+   "declarations": {
+    "FinalWeave.SquareMask.total_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.scalar_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.on_chain": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.odd_step": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.distinguishes": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.fixed_size": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.actual_price": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareCut": {
+   "file": "src/FWSquareCut.lean",
+   "sha256": "658b989fdfeaec1aa94eccfe4f439e077230456f55be6b7d2dae9893bf615822",
+   "declarations": {
+    "FinalWeave.SquareCut.odd_prefix": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareCut.no_double": "propext, Quot.sound",
+    "FinalWeave.SquareCut.no_equal": "propext, Quot.sound",
+    "FinalWeave.SquareCut.strict": "propext, Quot.sound",
+    "FinalWeave.SquareCut.eight": "propext, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareDual": {
+   "file": "src/FWSquareDual.lean",
+   "sha256": "4787722084614fae5630a9ee21994a60f3acb2f050efbd5a567d8ba3cf5fda04",
+   "declarations": {
+    "FinalWeave.SquareMask.from_trace": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.twin_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.joint_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.opposite_price": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareExact": {
+   "file": "src/FWSquareExact.lean",
+   "sha256": "261fa89d233d77f3c730587fbf8c4b9d42612a85b4b26c739216498bc22cb5bb",
+   "declarations": {
+    "FinalWeave.SquareMask.block_id": "propext, Quot.sound",
+    "FinalWeave.SquareMask.upper": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.sharp": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareExtra": {
+   "file": "src/FWSquareExtra.lean",
+   "sha256": "d55cb3700d44ca27f52a860ecfefd35412ec7a2d1ef78be38094ec277567f3ca",
+   "declarations": {
+    "FinalWeave.SquareMask.zero_capacity": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.extra": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.ticket": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareFold": {
+   "file": "src/FWSquareFold.lean",
+   "sha256": "5bd15b25cd6973b9718b622488104f3a39ea6eff862ba3ef4b3d44bc62a0a173",
+   "declarations": {
+    "FinalWeave.SquareMask.at_depth": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.square_prefix": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.from_total": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.folded_size": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareInfo": {
+   "file": "src/FWSquareInfo.lean",
+   "sha256": "20e529e83e4fa692acafeb2b46bbf3acbc746e41f371ed0223d01aa7c17e9eb9",
+   "declarations": {
+    "FinalWeave.SquareInfo.exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareInfo.capacity": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareInfo.recover_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareInfo.locate": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareInfo.with_bank": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareLayer": {
+   "file": "src/FWSquareLayer.lean",
+   "sha256": "2986c613f2b3ac05779ddee3c32171792807ea31a75a67c3373aa38e06efabc8",
+   "declarations": {
+    "FinalWeave.SquareMask.in_layer": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.layer_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.gain": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.count_seen": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.last_size": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.maximum": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.exact_threshold": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareMask": {
+   "file": "src/FWSquareMask.lean",
+   "sha256": "6b7e895038a4e5df721c1ede295a007066fed47a4c15a99dc27406a807d72073",
+   "declarations": {
+    "FinalWeave.SquareMask.output": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.reset": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.rank_le": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.subtract_first": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.credit_injective": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareOpposite": {
+   "file": "src/FWSquareOpposite.lean",
+   "sha256": "d35d01775313e7716c372fe9500f9a30b43f2233696a2a4511b1d50963f2f3f7",
+   "declarations": {
+    "FinalWeave.SquareMask.trace_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.determined": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.zero_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.tone_count": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquarePairs": {
+   "file": "src/FWSquarePairs.lean",
+   "sha256": "de2d098a95c2a91c0c2c6179708b56a0eabf8fcbf6a41499ae073178adaeadcc",
+   "declarations": {
+    "FinalWeave.SquarePairs.count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquarePairs.bound": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquarePrice": {
+   "file": "src/FWSquarePrice.lean",
+   "sha256": "768aa7d1af8a8cd6c879a9d91162521895abe4ac4cbbab5312f23ce28c769ecb",
+   "declarations": {
+    "FinalWeave.SquareMask.group_range": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.group_size": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.fold_cost": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.dyadic": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.archive": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareProbe": {
+   "file": "src/FWSquareProbe.lean",
+   "sha256": "46c88b8cdfbef5aca16e6dc130a9312f81c06d7b36c907c70a6d78356eccfe93",
+   "declarations": {
+    "FinalWeave.SquareMask.yes_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.yes_count": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.unbalanced": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.overload": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareQuery": {
+   "file": "src/FWSquareQuery.lean",
+   "sha256": "6e405349bac0a18f56564828c85db640ecbc84225e1fbd9130fc9d8180b9e60e",
+   "declarations": {
+    "FinalWeave.SquareMask.same_part": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.zero_path": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.lower": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareXor": {
+   "file": "src/FWSquareXor.lean",
+   "sha256": "dffd0af4730ad35afc95d8a1ac42a62cbeb164bcd4198dc4a011cfa5713f4afa",
+   "declarations": {
+    "FinalWeave.SquareMask.skew": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.bit_eq": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.mask_bit": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.event_flip": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.position_inj": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.SquareMask.cut": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWSquareXorBits": {
+   "file": "src/FWSquareXorBits.lean",
+   "sha256": "9aeb384b6374ec39b21b8fc3bc756d9f0a1a697fe6d13c5325dcdebcd67f8c88",
+   "declarations": {
+    "FinalWeave.XorBits.reconstruct": "propext, Quot.sound",
+    "FinalWeave.XorBits.cost": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWStopClock": {
+   "file": "src/FWStopClock.lean",
+   "sha256": "eccfcde1e77d09f2d0737f15fa736e4a728e632a586c0ff1725b50d3d5ad0fe4",
+   "declarations": {
+    "FinalWeave.StopClock.split": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopClock.actual": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopClock.last_successor": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopClock.rewind": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWStopCross": {
+   "file": "src/FWStopCross.lean",
+   "sha256": "31d86e7d9eca4b6a4b3e1b489398d1fce1f3618e878db5e983f6b0dd8caf4acc",
+   "declarations": {
+    "FinalWeave.StopCross.no_iff": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopCross.halts": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopCross.closed_conflict": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopCross.two_cuts": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopCross.one_cut": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWStopJoint": {
+   "file": "src/FWStopJoint.lean",
+   "sha256": "fe6f784d695af01a728ea44b9ab8f0e936b417c28887071fb7a2745eebf21fc9",
+   "declarations": {
+    "FinalWeave.StopJoint.every_time": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopJoint.at_clock": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopJoint.reject": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopJoint.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWStopPair": {
+   "file": "src/FWStopPair.lean",
+   "sha256": "810f5ffbe6bb5a1414359b1c58044de9d3eb565543d144963c0771840efacd04",
+   "declarations": {
+    "FinalWeave.StopJoint.first_and_half": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWStopParity": {
+   "file": "src/FWStopParity.lean",
+   "sha256": "9d5f50d30340d9a2ddc5cee64fba859eed4d1ebb25caf86f103754fb8c9241d8",
+   "declarations": {
+    "FinalWeave.StopParity.cmp": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopParity.outside": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopParity.shared": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.StopParity.incompatible_inputs": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWThree": {
+   "file": "src/FWThree.lean",
+   "sha256": "b94af9d06ab7e049cd8ea57a5cbeeb7b2f50a6ff64ef5c08e63bdd4fdbf8cb75",
+   "declarations": {
+    "FinalWeave.Three.Test.switched": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.Test.trilemma": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.Test.remaining": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWThreeFinal": {
+   "file": "src/FWThreeFinal.lean",
+   "sha256": "ec98f0601d452a430cfa005bd5bd208405821bb632e354ffa7e2ed44b25a1d01",
+   "declarations": {
+    "FinalWeave.Three.hit_origin": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.accept_attempt": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.actual_block": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.simultaneous": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.strength": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWThreeFresh": {
+   "file": "src/FWThreeFresh.lean",
+   "sha256": "08fa00de40402c262532284bb38cfd3b04755075fd808237cb5e8fe85179077e",
+   "declarations": {
+    "FinalWeave.Three.scale_size": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.large_scene": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.fresh": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWThreeMenu": {
+   "file": "src/FWThreeMenu.lean",
+   "sha256": "52ae66ea9aea6a2863ea2b11aae723e3774109db31d3a4d2e3be04b688f6da74",
+   "declarations": {
+    "FinalWeave.Three.adapt": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.to_code": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.Test.three_ways": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.local_strength": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Three.common_obstacle": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWThreeSeven": {
+   "file": "src/FWThreeSeven.lean",
+   "sha256": "437682ced9f61536d3b086bc67313f27ac65798824951d173575f19573c6e813",
+   "declarations": {
+    "FinalWeave.ShoreGuard.seven_exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.ShoreGuard.seven_code": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftBack": {
+   "file": "src/FWWeftBack.lean",
+   "sha256": "2a4c88545ccdb0dc8a0e8257898baa6e14313b82783260d076f5e6cf16a9ed46",
+   "declarations": {
+    "FinalWeave.Weft.earlier": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.test": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftBit": {
+   "file": "src/FWWeftBit.lean",
+   "sha256": "034a750d097672d012fd0d412e8cca459fe112bb2f4bd201cc40b6d126ebfa2d",
+   "declarations": {
+    "FinalWeave.Weft.literal": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.via_bit": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.rescue": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.necessary": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftEnd": {
+   "file": "src/FWWeftEnd.lean",
+   "sha256": "9bef28e3914cf157ab7c4de0d6cc9cafeff8fcd085ee97f361ce8f55bc9b02ce",
+   "declarations": {
+    "FinalWeave.Weft.join": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.actual": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftFibre": {
+   "file": "src/FWWeftFibre.lean",
+   "sha256": "7c0342a2dce058357ceb55c5744fb1f770c6f26afe665381bf4b0b638b8049e9",
+   "declarations": {
+    "FinalWeave.WeftFibre.cap": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftFibre.small": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftFibre.extract": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftNative": {
+   "file": "src/FWWeftNative.lean",
+   "sha256": "20adf33597f682f615ab7eb393d40899daa8be7c64108cf629b5c712f5fb0337",
+   "declarations": {
+    "FinalWeave.Weft.Panel.inj": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.Panel.sum": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.Panel.early": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.adversary": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.Panel.contrast": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.Weft.Panel.motion": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftOutside": {
+   "file": "src/FWWeftOutside.lean",
+   "sha256": "cf407c20251b18a85689809ddb09a23c9b55dc47c8c2506287e2436afb123c0a",
+   "declarations": {
+    "FinalWeave.WeftOutside.at_row": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftOutside.exact": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftOutside.terminal": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftPrepare": {
+   "file": "src/FWWeftPrepare.lean",
+   "sha256": "849f8bbd1c98448e6efcfc8c0e25295c597fd2d52755200026c038ead2accc6b",
+   "declarations": {
+    "FinalWeave.Weft.prepare": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftRun": {
+   "file": "src/FWWeftRun.lean",
+   "sha256": "277cdf652a880b4655d7e6ec6dc33e311b2de4ad0b38b7d3b91b9c37cf2282e9",
+   "declarations": {
+    "FinalWeave.WeftRun.same_answers": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftRun.same_run": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftRun.embedding": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftRun.place": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "FWWeftShatter": {
+   "file": "src/FWWeftShatter.lean",
+   "sha256": "fb20f4f6d65a14a3fff7f7c95329177e53e3d27fe7b9f41fb5ca5c092485402a",
+   "declarations": {
+    "FinalWeave.WeftShatter.pajor": "propext, Classical.choice, Quot.sound",
+    "FinalWeave.WeftShatter.rich": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "LiftPassengers": {
+   "file": "src/LiftPassengers.lean",
+   "sha256": "9d8719636b812d5e256c1143083f9a54deb3b50c13544cb2d93b6e981bd265d9",
+   "declarations": {
+    "Elevator.Travel.pooled": "propext, Classical.choice, Quot.sound",
+    "Elevator.Travel.solo": "propext, Classical.choice, Quot.sound",
+    "Elevator.Travel.team": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "PaperHistory": {
+   "file": "src/PaperHistory.lean",
+   "sha256": "8c56b0a3d22bc2130e92059e8940f90a55557263b98287b61de606aa150aa5d9",
+   "declarations": {
+    "Elevator.Paper.History.common": "propext, Classical.choice, Quot.sound",
+    "Elevator.Paper.History.opposed": "propext, Classical.choice, Quot.sound",
+    "Elevator.Paper.History.exact_after_press": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "PositiveConclusion": {
+   "file": "src/PositiveConclusion.lean",
+   "sha256": "3373ecb4edd8f3f5c3d051fe79e3eb8000e239a5212f8914c686d8f86ed14936",
+   "declarations": {
+    "BarrierRoundTrip.Positive.actual_count": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Positive.sent_law": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Positive.real_program": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Positive.result": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Positive.refutes_local_rule": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  },
+  "StopConclusion": {
+   "file": "src/StopConclusion.lean",
+   "sha256": "74876cb1102a12902274575c9697ada1a5bf6dd974322c0175f0ffa5742b9282",
+   "declarations": {
+    "BarrierRoundTrip.Together.side_tests": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Together.example5": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Together.fixed_target": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Together.missing": "propext, Classical.choice, Quot.sound",
+    "BarrierRoundTrip.Together.result": "propext, Classical.choice, Quot.sound"
+   },
+   "exit": 0
+  }
+ },
+ "comment_only_changes": [
+  "CoastDecoder",
+  "CoastLocal",
+  "CoastNative",
+  "CoastSound",
+  "CoastTrace",
+  "ShoreCore",
+  "ShoreOffice",
+  "ShoreProbe"
+ ]
+}

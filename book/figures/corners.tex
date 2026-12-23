@@ -1,0 +1,47 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,
+ ktype/.style={font=\sffamily\small,inner sep=1pt,align=center},
+ kt/.style={font=\sffamily\footnotesize,inner sep=1.2pt,text=soft},
+ pmark/.style={draw=sea,fill=sea!6,line width=.9pt,circle,minimum size=.70cm,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (15.4,5.74);
+\node[ktype,anchor=west] at (.10,5.47){\bi{两个缺陷的支撑}{Supports of the defects}};
+\node[ktype,anchor=west] at (6.30,5.47){\bi{两张门图留下同一份电路}{One residual circuit from two gate graphs}};
+\draw[wire,line width=.55pt] (.12,5.12)--(5.71,5.12) (6.28,5.12)--(15.32,5.12);
+\draw[draw=ink,line width=.8pt] (1.28,4.01) rectangle (4.29,1.00);
+\draw[draw=sea,line width=3.4pt,opacity=.21] (1.28,4.01)--(4.29,1);
+\draw[draw=sea,line width=.98pt] (1.28,4.01)--(4.29,1);
+\foreach \x/\y/\n in {1.28/4.01/00,4.29/1/11}
+ \node[pmark,text=sea,font=\bfseries] at (\x,\y){\n};
+\foreach \x/\y/\n/\col in {4.29/4.01/01/barrier,1.28/1/10/defense}
+ \node[rectangle,draw=\col,fill=\col!6,text=\col,minimum size=.66cm,inner sep=0pt,font=\bfseries] at (\x,\y){\n};
+\node[kt] at (1.28,4.68){\(u=0\)};
+\node[kt] at (4.29,4.68){\(u=1\)};
+\node[kt] at (.46,4.01){\(t=0\)};
+\node[kt] at (.46,1.00){\(t=1\)};
+\node[ktype,fill=white,text=sea,inner sep=3pt] at (2.79,2.50){\(u=t\)};
+\node[kt,text=barrier] at (4.29,3.31){\(E=1\)};
+\node[kt,text=defense] at (1.28,1.70){\(G=1\)};
+\node[kt,anchor=west] at (.21,.18){\bi{角点按 \((t,u)\) 编号}{Corners indexed by \((t,u)\)}};
+\foreach \y/\n/\co in {3.95/163/defense,1.58/164/self}{
+ \node[ktype,anchor=west,text=\co] at (6.35,\y+.55) {\ifnum\n=163 P163\else NP164\fi};
+ \draw[thick,draw=\co] (6.40,\y)--(10.9,\y);
+ \foreach \x in {8.25,8.64,9.03,10.07,10.46}{\fill[white] (\x,\y)circle(.095);\draw[\co,line width=.85pt] (\x,\y)circle(.095);}
+ \node[fill=white,inner sep=1pt] at (9.55,\y){\(\cdots\)};
+ \draw[\co,line width=.61pt] (8.12,\y-.22)--++(0,-.11)--++(2.47,0)--++(0,.11);
+ \node[kt,text=\co] at (9.36,\y-.63){\bi{63 个主元}{63 pivots}};}
+\draw[barrier,fill=white,line width=1pt] (7.19,1.58)++(0,.16)--++(.16,-.16)--++(-.16,-.16)--++(-.16,.16)--cycle;
+\node[kt,text=barrier] at (7.21,.99){\bi{预备门}{Prior gate}};
+\draw[defense,line width=.77pt] (8.25,4.05)--(8.25,4.54)--(8.55,4.54);
+\node[kt,text=defense,anchor=west] at (8.59,4.54){\bi{首门已计入}{First gate included}};
+\draw[defense,line width=1pt] (10.9,3.95)..controls(11.72,3.95)and(11.57,2.75)..(12.41,2.75);
+\draw[self,line width=1pt] (10.9,1.58)..controls(11.72,1.58)and(11.57,2.75)..(12.41,2.75);
+\fill[sea] (12.41,2.75)circle(2.2pt);
+\draw[sea,line width=1pt,-Stealth] (12.41,2.75)--(13.03,2.75);
+\node[ktype,text=sea] at (14.11,2.77){\(\mathbf{100}\)\\[3pt]\bi{个乘积}{products}};
+\node[kt] at (13.37,3.94){\(163-63\)};
+\node[kt] at (13.35,1.56){\(164-(1+63)\)};
+\node[kt,anchor=west] at (6.32,.18){\bi{同一根早期导线，同时给出闭合与消门条件}{One early wire enforces both closure and deletion}};
+\end{tikzpicture}
+\figcap{corners}{\bi{在同一个四角检验上选取对角线。核验图上首门已是主元，公开求解图上首门在所有主元之前。两条路径保留相同的 75 位自由参数和 64 根输出线。}{Selecting the diagonal on one four-corner test. The first gate is a pivot in the checker but precedes all pivots in the public solver. Both paths preserve the same 75 free parameter bits and 64 output wires.}}
+\end{figure}

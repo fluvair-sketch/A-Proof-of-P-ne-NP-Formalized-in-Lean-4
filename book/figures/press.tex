@@ -1,0 +1,73 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  wsHead/.style={font=\sffamily\bfseries\fontsize{10}{11}\selectfont,inner sep=1pt},
+  wsBits/.style={font=\ttfamily\fontsize{10.4}{12}\selectfont,inner sep=1.1pt},
+  wsSmall/.style={font=\sffamily\fontsize{9.5}{11}\selectfont,inner sep=1pt},
+  wsIndex/.style={font=\sffamily\bfseries\fontsize{8.7}{10}\selectfont,text=white,inner sep=.1pt}]
+\node[wsHead,anchor=west] at (.0,6.49) {\bi{四位控制空间}{Four control bits}};
+\node[wsHead,anchor=west] at (5.95,6.49) {\bi{三位置投影}{Three-position projections}};
+\node[wsHead,anchor=west] at (11.10,6.49) {\bi{反向打印}{Reverse translation}};
+\draw[wire,line width=.6pt] (0,6.16)--(5.47,6.16) (5.95,6.16)--(10.62,6.16) (11.10,6.16)--(15.12,6.16);
+% A four-variable Karnaugh map. Every indicated neighbour differs at one bit.
+\node[wsSmall] at (3.07,5.82) {\(a_2a_3\)};
+\node[wsSmall,rotate=90] at (.17,3.13) {\(a_0a_1\)};
+\foreach \u/\g in {0/00,1/01,2/11,3/10}{
+ \node[wsBits,text=soft] at (1.57+\u,5.39){\g};
+ \node[wsBits,text=soft] at (.73,4.63-\u){\g};}
+\foreach \r in {0,1,2,3}{\foreach \c in {0,1,2,3}{
+ \fill[sea!6] (1.09+\c,4.15-\r) rectangle ++(.96,.96);
+ \fill[sea] (1.57+\c,4.63-\r) circle[radius=.073];
+}}
+\foreach \x/\y/\i in {3.57/3.63/0,3.57/1.63/1,2.57/2.63/2,4.57/2.63/3}{
+ \fill[self!10] (\x-.48,\y-.48) rectangle ++(.96,.96);
+ \draw[self!65,line width=.8pt] (\x,\y)--(3.57,2.63);
+ \fill[self] (\x,\y) circle[radius=.19];
+ \node[wsIndex] at (\x,\y){\i};}
+\fill[white] (3.09,2.15) rectangle (4.05,3.11);
+\draw[barrier,line width=.93pt,dash pattern=on 2.8pt off 1.45pt] (3.11,2.17) rectangle (4.03,3.09);
+\node[wsBits,text=barrier] at (3.57,2.63){1111};
+\fill[sea] (.30,.63) circle[radius=.08];
+\node[tag,anchor=west] at (.49,.63){\bi{可延伸}{Live}};
+\fill[self] (2.02,.63) circle[radius=.15];
+\node[wsIndex] at (2.02,.63){\(i\)};
+\node[tag,anchor=west] at (2.22,.63){\bi{仅第 \(i\) 位为零}{Only bit \(i\) is zero}};
+% A separate witness for every three-position projection.
+\node[wsSmall] at (6.31,5.40){\(i\)};
+\node[wsSmall] at (7.49,5.40){\bi{请求}{Query}};
+\node[wsSmall] at (9.69,5.40){\bi{延伸}{Extension}};
+\draw[ink,line width=.65pt] (5.95,5.13)--(10.62,5.13) (5.95,1.13)--(10.62,1.13);
+\foreach \i/\query in {0/{*111},1/{1*11},2/{11*1},3/{111*}}{
+ \begin{scope}[shift={(0,4.63-\i)}]
+  \fill[self] (6.31,0) circle[radius=.19];
+  \node[wsIndex] at (6.31,0){\i};
+  \node[wsBits] at (7.49,0) {\query};
+  \draw[soft,line width=.68pt,-Stealth] (8.17,0)--(8.91,0);
+  \fill[self!14] (9.218+.236*\i,-.21) rectangle ++(.236,.42);
+  \foreach \j in {0,1,2,3}{
+   \ifnum\j=\i
+    \node[wsBits,text=self] at (9.336+.236*\j,0) {\textbf{0}};
+   \else
+    \node[wsBits] at (9.336+.236*\j,0) {1};
+   \fi}
+ \end{scope}}
+\node[tag,text=self] at (8.285,.63){\bi{四个投影均有延伸}{All four projections are live}};
+% The printer uses the complete board. Four coordinates alone would not suffice.
+\node[wsSmall] at (13.11,5.40) {\bi{六位请求}{Six-bit request}};
+\draw[ink,line width=.65pt] (11.10,5.13)--(15.12,5.13) (11.10,1.13)--(15.12,1.13);
+\foreach \y/\bit/\co in {4.63/0/sea,2.63/1/barrier}{
+ \foreach \j/\val in {0/1,1/1,2/1,3/\bit,4/0,5/0}{
+  \ifnum\j=3
+   \fill[\co] (11.63+.50*\j,\y-.25) rectangle ++(.46,.50);
+   \node[wsBits,text=white] at (11.86+.50*\j,\y){\textbf{\val}};
+  \else
+   \fill[ink!5] (11.63+.50*\j,\y-.25) rectangle ++(.46,.50);
+   \node[wsBits] at (11.86+.50*\j,\y){\val};
+  \fi}}
+\node[wsSmall,text=sea] at (13.11,3.87) {\bi{恒可延伸}{Always live}};
+\draw[wire,line width=.55pt] (11.25,3.27)--(14.97,3.27);
+\node[wsSmall,text=barrier] at (13.11,1.88) {\(\Live=[z\in\SAT]\)};
+\node[tag,text=soft] at (13.11,.63){\bi{读取完整公开板}{Full board used}};
+\end{tikzpicture}
+\figcap{press}{\bi{解空间中的压制。左图按格雷码排列控制位，蓝点 \(i\) 对应将第 \(i\) 位改为零的邻点。中图的四项检验各固定三个 \(1\)，可以分别由这四个邻点通过。右图的打印器读取完整的公开板。将请求的第四位从零改为一，便同时约束全部四个控制位。}{Suppression in solution space. The controls are in Gray order. Blue neighbour \(i\) has a zero in position \(i\) alone. Each projection fixes three ones and admits its own extension. The printer reads the full public board. Switching the fourth request bit to one imposes all four controls simultaneously.}}
+\end{figure}

@@ -1,0 +1,94 @@
+{
+ "release": "0.4.0-pre4",
+ "status": "Conditional separation, exact arithmetic results and finite examples.",
+ "compiler": "Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+ "upstream_revisions": {
+  "complexitylib-v1": "1d31cd7627ebca5290ae808c15ed74a49d227baa",
+  "cslib": "311d27ad8458b61e9b7461fc83a480e4be97aef2",
+  "mathlib": "728a93eeff833da3173895bb0575752fdc24edb0",
+  "plausible": "b7fb2b866d25bd937a2069931f9733197521cb27",
+  "LeanSearchClient": "c35806f43135ab3f254429d0c00bd13fc0123f77",
+  "importGraph": "103cd9a46972ee39d9defb2f54ae49823b1228eb",
+  "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+  "aesop": "a92ed98e694702934d40d12f24a1a449144db43e",
+  "Qq": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
+  "batteries": "950339ce0fd0cc0673a22d87036075737586aed2",
+  "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+ },
+ "local_source_files": 2998,
+ "audit_entries": [
+  "AuditCore",
+  "AuditPaper"
+ ],
+ "imports_from_upstream": 234,
+ "modules_manifest_sha256": "e6dd1a2b9de7a5d17a81e0e1b3b09688c3877ce89c67f43cd0451445aad2f9cd",
+ "pinned_manifest_sha256": "3ef30cada165bbaf521478825a4d895532a8480bf8cb91e4571cb76b9fb0ca2e",
+ "validation": "Historical audit of the earlier source manifest. The audit results, compiler, dependency revisions, last pass and theorem counts below belong to that audit. This distribution removes private provenance identifiers from comments in eight files. All non-comment Lean code and imports in those files were compared with the earlier sources and are unchanged. The current manifest records the distributed bytes. Neither the full build nor the audit was rerun for this change.",
+ "last_pass": {
+  "roots": [
+   "AuditCore",
+   "AuditPaper"
+  ],
+  "exit": 0,
+  "modules": 2998,
+  "checked": 2998,
+  "fresh": 3,
+  "reused": 2995,
+  "failures": [],
+  "date_utc": "2026-12-22"
+ },
+ "audit_scopes": {
+  "AuditCore": {
+   "audited_modules": 46,
+   "declarations": 2194,
+   "theorem_declarations_including_private_and_generated": 1219,
+   "output": [
+    "PASS AuditCore 46 source modules, 2194 declarations, 1219 theorem declarations including private and generated declarations.",
+    "Axioms used by local theorems: [Quot.sound, Classical.choice, propext]",
+    "No unconditional separation is asserted."
+   ]
+  },
+  "AuditPaper": {
+   "audited_modules": 2996,
+   "declarations": 60479,
+   "theorem_declarations_including_private_and_generated": 42145,
+   "output": [
+    "PASS AuditPaper 2996 source modules, 60479 declarations, 42145 theorem declarations including private and generated declarations.",
+    "Axioms used by local theorems: [Quot.sound, Classical.choice, propext]",
+    "No unconditional separation is asserted."
+   ]
+  }
+ },
+ "entry_axioms": {
+  "WeavingCore": [
+   "'WeavingPaper.history_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.joint_extra_bit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.joint_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "WeavingPaper": [
+   "'WeavingPaper.ten_ports' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.one_tap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.map_of_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "WeavingJointRank": [
+   "'WeavingPaper.JointRank.collective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.JointRank.surcharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.JointRank.joint_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.JointRank.joint_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'WeavingPaper.JointRank.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+ },
+ "historical_audit_release": "0.4.0-pre1",
+ "historical_modules_manifest_sha256": "c8ae4eaf545003d1210209d4cc95544d72b0e8c7af723ebfb8d7f0111e991870",
+ "updated_comments": [
+  "CoastDecoder",
+  "CoastLocal",
+  "CoastNative",
+  "CoastSound",
+  "CoastTrace",
+  "ShoreCore",
+  "ShoreOffice",
+  "ShoreProbe"
+ ]
+}

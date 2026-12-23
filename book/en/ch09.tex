@@ -1,0 +1,121 @@
+\sect[mobius]{A second Möbius strip}
+
+Three local constructions now reveal the same global shape. First, each endpoint had a solution, and retaining all previous answers required returning on the other sheet. Next, each direction admitted a legal table, but a shared position required a single value. Finally, the solver could offer one of its own gate graphs as a witness and check it on every original input. At the end of the return, which identity matters? Is it identity of the starting point, of one record above it, or of the program carrying out the round trip?
+
+\section{Cut the Möbius strip}
+Put a finger on “Problem space” at the lower left of Figure \ref{fig:cut} and follow the solid arcs up. The little circles carry Q and D, for quantification and difficulty. Above the same waist the order reverses. Follow the centre line through the first compression to P. The problem is now above and the solution below. One more compression brings the label NP back. Overlaying the two occurrences of NP would make the return look complete. Look instead at the lower right. The two solid arcs from the problem to NP have become dashed.
+
+Write a forward operation as sending a record $(x,w)$ to a public word $p$ and a reverse operation as returning $(x',w')$. Even $x'=x$ establishes only a return to the same projection fibre. The two records may be different points in it. If no subsequent test can distinguish them, identification is legitimate. If one test does separate them, we must keep its address, the instant of its use and the object it reads.
+
+The diagonal from the lower left through the first compression suggests a check. Treat the sides of the cut as two copies of a boundary. Specify what each can read. Which equality then lets us glue them back together? The figure labels this line “Contradiction”. To obtain one in the proof we must establish incompatible boundary conditions on the same object.
+
+\sub{How do you pee outside your trousers?}
+With your shirt tucked in and your belt fastened, how do you pee outside your trousers? Loosen the belt somewhere, or use an opening in the trousers. The original twist made room for one escaping fibre. A returning strand could change sides and continue along the other sheet. Now cut the strip and insist on an ordinary loop, joining each terminal to its own side. If the waist is closed, the fibre that escaped by changing sides must find an opening in the fabric itself.
+
+\includefig{cut}
+Assign a side-change bit \(e_i\) to each edge and propagate \(s_{i+1}=s_i\oplus e_i\). If \(\bigoplus_i e_i=1\), one turn changes side and two restore the starting side. Cut the seam and propagation satisfies every interior edge of the open chain. To rejoin the ends on the same side as an ordinary loop, the last original condition must be omitted or changed. The argument must record that choice. The cut acts on a signed return relation.
+
+\sub{A movable exception}
+In the two-rail model prescribe, at every positive radius \(n\), a subset \(D_n\) of the two return edges. The specified star model has a joint realization exactly when no positive radius demands both. Allowing an exchange of two sheets retains both returns. Exchanging twice restores the table, one exchange has no fixed point, and exactly one rail distinguishes the two sheets at every cut. This visible difference rules out identifying a return on the double cover with a single turn in the original space.
+
+\section{Moving a seam while preserving the return condition}
+Take three sites $v_0,v_1,v_2$ with edge bits $(0,1,0)$ in cyclic order. Starting at $v_0$ on sheet zero, the first trip reads
+\[
+       (v_0,0),\ (v_1,0),\ (v_2,1),\ (v_0,1).
+\]
+Exchange the sheet names at $v_2$. The readings become $0,0,0,1$. Every intermediate reading now agrees with the initial sheet. Only the actual return reveals the difference. Cutting off the last step and declaring the remaining three readings consistent is perfectly correct on the open chain. The mistake appears when the fourth entry is restored.
+
+Let a fixed function $g(v)$ record the change of names at each site. An edge $uv$ now carries
+\[
+                 e'_{uv}=g(u)+e_{uv}+g(v)\pmod2 .
+\]
+Summing along a closed walk counts a site's name once on entry and once on departure at each visit. Those changes add to zero. If the original parity is one, the simple cycle can place its seam anywhere but no consistent renaming can remove every seam. Allow a fresh value of $g(v_0)$ on the second visit and the difference moves into the rule itself. The rule now depends on the history.
+
+This three-site calculation anticipates Figure \ref{fig:cube}. A repeated coordinate is a fact about a projection. To detect a change of sheet after projection we must follow the strand through the net and identify both occurrences of that coordinate. If the horizontal move changes the code and the vertical move changes the test, parity on one cycle alone cannot certify compatibility of the two.
+
+\section{How a question about one gate extends around the loop}\label{sec:global-return}
+In Section \ref{d:sec:self-audit} a program could ask whether a wire could be removed. Asking this separately on each input permits a different graph at every point. An implementation that can be used at the next step first has to specify one rewritten graph $D$ and then submit it to every original input. Fix a size bound $s$ and the original domain $\Omega$. Let $R_x$ be the set of graphs of size at most $s$ that succeed at $x$. The two questions are
+\[
+ \forall x\in\Omega\ \exists D_x\in R_x,\qquad
+ \exists D,\ |D|\le s,\quad D\in\bigcap_{x\in\Omega}R_x .
+\]
+Admissible rewrites at adjacent points may overlap without a single graph surviving the whole circuit. In the second formula the existential block precedes the return and the universal block covers the whole loop. Carrying a replacement to the next point requires that the old tests still hold on the same witness.
+
+\section{Rejoining like terminals on one K15 board}
+Make the cut on a specific formula. Fix a public input $y=\langle F,1^m\rangle$ and an $m$-bit address $a$. Use two prefixes of $F$,
+\[
+       D_a=\mathtt{10100010}\,a,\qquad R_a=\mathtt{10100000}\,a .
+\]
+In the gated family below $D_a$ itself witnesses the straight route. Write $H(a)$ for extendibility of $R_a$. Bit six, counting from zero, names the route openly before we know whether the second route has a witness. Let $J$ toggle the last bit of a corner and let $Y_{ij}$ indicate extendibility of prefix $B_{ij}$. Keep the two terms separate,
+\[
+ (T_\ell r)_i=\bigvee_j\bigl(r_j\land[B_{ij}[6]=\ell]\land Y_{ij}\bigr).
+\]
+The straight and crossed routes require $j=i$ and $j=Ji$, respectively. Convolution $C_f$ by an odd filling commutes with translation on the binary group. In its square the cross terms cancel in pairs. Each repeated translation acts as the identity and an odd number survive. Hence
+\begin{equation}\label{eq:join-straight}
+ D=C_fT_1C_f=I,\qquad R=C_fT_0C_f=H(a)J,\qquad
+ JR=R^2=H(a)I .
+\end{equation}
+The two equal operators have different itineraries. In $JR$ we attach old column $Jj$ to terminal $j$, returning to the same terminal in one pass with the original witness $w$ intact. In $R^2$ the trip takes two turns. Flipping the leading address bit as well would send witnesses at $\tau h$ to $h$, where $\tau$ denotes that flip. The straight join leaves even the address in place.
+
+If $H(a)=1$ and we take the disjunction first, the map $P(r)=r\vee Jr$ satisfies $P^2=P$ and $PJ=P$. Thus $M=C_fPC_f$ has $M^2=M$ and $MJ=M$. No odd filling satisfies $Jr=r$, since the support of a fixed filling consists of pairs. In hexadecimal, the two experiments on K15 read
+\[
+ \mathtt{1A}\xrightarrow{R}\mathtt{25}\xrightarrow{R}\mathtt{1A},
+ \qquad
+ \mathtt{1A}\xrightarrow{M}\mathtt{3F}\xrightarrow{M}\mathtt{3F}.
+\]
+A second turn undoes the exchange of sides. It cannot recover a route name already lost to disjunction. This is the algebraic reason for cutting before the merge.
+
+\section{Leaving one address unpaired without knowing the answer}
+For a source string $x$ take $m=2|x|+6$. Include in $C_x$ a fallback $0^m$ and all words starting with one whose remaining bits encode a valid satisfying witness for $x$ under the fixed pairing convention. The width allows the standard short witness and padding. Let $h=\max C_x$ in lexicographic order. The constructor compiles just
+\begin{equation}\label{eq:strict-port}
+ H(a)=[a\notin C_x]\lor\exists b\in C_x\ (a<b).
+\end{equation}
+Membership in $C_x$ is directly checkable and $b$ witnesses the second term. Leave $a$ as a free prefix, write the verifier gate by gate as ternary clauses and add the route controls. This constructs $F$ without computing $h$. Noncandidates pass the first test, smaller candidates have witness $h$, and only $h$ fails. Consequently
+\[
+       h_0=1\iff x\in\Three\iff H(0^m)=1,\qquad
+       \mathcal K_y(a)=1-H(a)=[a=h].
+\]
+The last equality reads the absence bit of the designated board. Its integer sum over the addresses is one. The unpaired fibre itself has a very concrete positive record, $D_h$.
+
+\begin{example}[Two formulas of eleven clauses each]
+Reduce the address to $a=cw$ and reserve one bit $t$. Choose $\ell(u)=u$ in the first example and $\ell(u)=\neg u$ in the second. Put the following three clauses inside the same gate construction.
+\[
+ (c\vee w\vee t)\land(c\vee w\vee\ell(t))
+                 \land(\neg c\vee\neg w\vee\neg\ell(w)).
+\]
+At $00$ the first two clauses require $t\land\ell(t)$. At $11$ only $\neg\ell(1)$ from the last clause matters. Both other addresses pass automatically. The gated formulas have a straight route everywhere. Thus
+\[
+\begin{array}{cc|cccc|c}
+ \ell& a &00&01&10&11& h\\ \hline
+ u&H&1&1&1&0&11\\
+ \neg u&H&0&1&1&1&00
+\end{array}
+\]
+The source truth value moves the gap. Satisfiability of the final formula alone gives the same answer for both.
+\end{example}
+
+\section{Where the mismatch goes when the seam is closed}
+Fix one corner and count each inhabited fibre once. The two routes have $2^m$ and $2^m-1$ live addresses. For $m>0$ feed their parities into the central column, giving $Q_j=[j=0](0,1)$. This holds per corner. Adding all eight copies first would cancel the odd source. Use a same-rail join on the ladder of Section~\ref{d:sec:mobius}. Write
+\[
+ e_j(s)=v_{j-1}(s)\oplus v_j(s)\oplus r_j\oplus Q_j(s),
+ \qquad b(s)=v_n(s)\oplus v_{-n-1}(s).
+\]
+Both rails share each rung $r_j$, so every internal variable occurs twice in the sum. This gives
+\begin{equation}\label{eq:single-source}
+ b(0)\oplus b(1)\oplus
+       \bigoplus_{j=-n}^n(e_j(0)\oplus e_j(1))=1 .
+\end{equation}
+Conversely, choose the two starting values and propagate column by column with the prescribed $e_j$. Set the XOR of the rungs to $b(0)\oplus\bigoplus_j(e_j(0)\oplus Q_j(0))$. This gives the desired first boundary. Equation~\eqref{eq:single-source} then gives the second. The condition is sufficient as well.
+
+Start with a history having no interior error. Exactly one bit of $g=(b(0),b(1))$ is one. Keep all rungs and replace $v_j$ by $v_j\oplus g$ from any chosen $j_*$ onwards. The join now agrees and precisely one equation at $j_*$ fails. We can push the mismatch into the first suppression or the second translation. Which step should bear it depends on the actual submission.
+
+\section{How a correct negative changes the count}
+For the precise question \eqref{eq:strict-port}, the correct reply at $h$ is negative. A return program can submit $D_h$, using bit six to identify the route, and extensions of $R_a$ elsewhere. Skipping eight bits always recovers the address. Since $D_a$ exists everywhere, it cannot certify a negative by itself. Correctness is required of the answering program. Count this one correct negative and both reply counts become $2^m$. Zero rails and rungs now close.
+
+Return to the comparison of positive routes. Let $\Omega$ contain all addresses, $L=\Omega\setminus\{h\}$ and $M$ be the set declared open by the program. Whether $h$ belongs to $M$ or not, it contributes exactly one change. Each refused member of $L$ leaves and returns, contributing two. Thus
+\begin{equation}\label{eq:one-plus-two}
+ C=|\Omega\triangle M|+|M\triangle L|=1+2|L\setminus M|.
+\end{equation}
+Straightening the join exposes two possible times for the single change. Does it occur before the program chooses a route or after its return is verified? If we prescribe both the time of choice and the deadline for submission, can the unpaired fibre itself take part in the timing?
+
+The three local constructions now have global roles. On returning to the same projected point, the Möbius exchange identifies the sheet. Equal prefixes put both sides at the same depth so that the length does not answer the question for us. Dynamic context records the answers already accepted and thereby determines the remaining freedom to change representatives. Move the seam to the clock. If both paths claim to finish on the last step, how was that last instant determined on each path?

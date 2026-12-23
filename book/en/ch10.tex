@@ -1,0 +1,414 @@
+\sect[ink]{The alarm and the stopwatch}
+
+In the checking graph the final gate confirms a bit supplied at the start. In the public solver that bit must be obtained before the branch is taken. The values agree, but the causal order is reversed. To use the end of one computation as the beginning of the next we must ask who chose the endpoint. An alarm set to ring at an appointed instant and a stopwatch started by a key press separate these two questions.
+
+\sub{Pantheon's double Q}
+Pantheon's Q in \emph{League of Legends} can thrust or throw a spear \cite{riot}. Suppose one cast releases two spears. At the start of a cast the alarm stores a deadline. A stopwatch instead keeps subtracting the start from the current time. Both intend to wait \(0.2\) seconds.
+
+At \(2^{11}=2048\) seconds the ruler used by binary32 changes. Its spacing doubles from \(2^{-13}\) to \(2^{-12}\) seconds \cite{ieee,goldberg}. Start exactly there. A duration of \(0.2\) seconds is about \(819.2\) ticks. The nearest stored deadline is tick 819. At that tick the stopwatch reads \(819/4096=0.199951171875\) seconds, a little short. It passes the test at tick 820.
+\includefig{alarm}
+
+If the two checks dispatch independently with no shared “already fired” flag, two spears can fly. A shared single-use flag prevents the duplicate. This floating-point model illustrates a possible mismatch. The game's internal cause is unverified.
+
+\sub{One ticket and two ushers}
+Imagine the spear ready in your hand. Pressing Q gives you one ticket to release it. One usher asks, “Have we reached the appointed time?” The other asks, “Has enough time elapsed since you pressed the key?” On an ordinary watch these sound like the same question. A computer has to fit times onto a grid. One usher puts a future instant on the grid. The other compares a duration measured just now. They round at different points.
+\includefig{cast}
+
+Why do the spaces widen near a power of two? Imagine a decimal display with room for four significant digits. One step past $9.999$ it reads $10.00$. The next value is $10.01$. A digit once used for fractions is needed on the other side of the decimal point. In binary each such change doubles the spacing. Normal binary32 numbers in $[2^n,2^{n+1})$ have 24 significant bits and spacing $2^{n-23}$ seconds.
+
+Compare the questions at tick 819. Put $t_0=2048$, $\Delta=2^{-12}$, $a=\operatorname{fl}_{32}(0.2)$ and $t=t_0+819\Delta$, using round to nearest with ties to even. Then
+\[
+ \underbrace{t\ge\operatorname{fl}_{32}(t_0+a)}_{\text{alarm, true}},
+ \qquad
+ \underbrace{\operatorname{fl}_{32}(t-t_0)\ge a}_{\text{stopwatch, false}} .
+\]
+The second comparison becomes true at tick 820. A frame may span both ticks, in which case the two comparisons may first be checked in the same frame. Two releases require two dispatchers with independent permission to act and no shared permit consumed by the first event. Reaching $2^n$ alone cannot require a duplicate release.
+
+Back in the proof, a single tick can witness divergence of two readings. Two actual submissions would require two usable permissions. Conversely, a proof of incompatible outcomes under one commitment must keep track of the same ticket from the first computation to the second.
+
+\section{The light came on. Is it still on?}
+Remove rounding. Let $u(t)$ be a sequence of bits beginning at tick zero. An alarm arranged for $T$ reads the lamp at that tick, giving $u(T)$. A stopwatch records the first flash $\tau_u$, or infinity if none occurs. At the deadline it answers
+\[
+       [\tau_u\le T]=\bigvee_{t\le T}u(t).
+\]
+The two replies agree for every $T$ exactly when a lamp that has lit stays lit. Persistence suffices, and any later extinction gives a counterexample at that deadline. Latching the submitted answer of a deterministic machine therefore makes its two tests agree.
+
+Take the XOR of two persistent lamps. The first announces a straight record, the second the reply from the other side. If the arrivals are $p<q$, then
+\[
+ u(t)=[p\le t],\quad v(t)=[q\le t],\qquad
+  (u\oplus v)(t)=[p\le t<q].
+\]
+For $T\ge q$ the disagreement has occurred and has already disappeared. Latching the first discrepancy and taking the XOR of two latched signals now give opposite results. Simultaneous arrivals remove even this brief flash.
+
+Return to the two eleven-clause formulas. Counting only positive witnesses leaves the second lamp dark at $h$, so the XOR, once lit, persists. Counting complete replies allows a correct negative to light that lamp. Only $h$ distinguishes the two circuits. Given the promise of a single gap, witnesses at three addresses settle the fourth. In a scan testing one assignment per address per round, the two examples identify $11$ in round 29 and $00$ in round 13. Exhausting each list independently takes 32 rounds in either case. Early inference changes the first flash. Waiting for both replies before releasing either removes the discrepancy altogether.
+
+\section{Choosing the sampling times ourselves}
+A stopping time chosen by a search includes the work of finding $h$. Instead prescribe the start $s$, sample $t$ and end $e$. First compare the intermediate coordinates
+\[
+             R(t)=e-t,\qquad S(t)=t-s,\qquad R(t)+S(t)=e-s .
+\]
+Encode a tick by a toggle. Use the same formula as in Chapter~\ref{sec:9}, the same corner and the same mask. Put $k(a)=[a=h]$. The XOR of the two readings is $k(a)[e-s\text{ odd}]$. The residual filling vanishes away from $h$, while at $h$ each tick flips the designated readout on both sides. Starting at zero and ending at five gives the following twelve-bit words at corner $000$.
+\[
+\begin{array}{c|cc|cc|cc}
+ t&R&S&W_R&W_S&\langle\mathtt{13B},W_R\rangle&
+                        \langle\mathtt{13B},W_S\rangle\\ \hline
+ 2&3&2&\mathtt{6EA}&\mathtt{6EB}&1&0\\
+ 3&2&3&\mathtt{6EB}&\mathtt{6EA}&0&1
+\end{array}
+\]
+The inner products are over $\F$. The complete words are interconvertible. For odd total length toggle the low bit of a nonzero word and fix zero. This is an involution on the words that occur. After reduction to one bit, the zero on the stopwatch at $t=2$ can come from $h$ or an ordinary address. The alarm must answer one in the former case and zero in the latter.
+
+More precisely, a reversible bit converter selected by a report $\sigma(a)$ must be the identity or complementation. For odd total length such a converter exists exactly when $k$ factors through $\sigma$. In one direction read what the converter does to zero. In the other, use $k$ to decide whether to complement. Reading port $001$ in the same round cancels the common phase and recovers the gap bit. The second port supplies exactly the information the first lost.
+
+\section{Embedding decision in verification and sampling adjacent ticks}
+Since $\Prob\subseteq\NProb$, even the easy question on this domain can be stated as a witness request. Take the diagonal witness $b=a$, then ask whether we can move strictly forward. Write
+\[
+ D(x,a)=[a\in C_x],\qquad
+ U(x,a)=[a\in C_x]\land\exists b\in C_x\ (b>a).
+\]
+We can check $D$ directly. For each $x$, $U$ omits precisely $h$ from $D$. The all-zero address is always eligible, so $U(x,0^m)$ expresses satisfiability of the source. This is proper containment of languages, which can also occur inside one class. We need the difference to arise from two orders of one operation.
+
+Give candidate $b$ the endpoint $b0$ and sample at neighbouring instants $a0,a1$. These are binary labels with one bit appended. Comparing them takes only $m+1$ bits. Define
+\[
+ E_b(t)=[b\in C_x,\ t\le b0],\qquad
+ \Delta_a E_b=E_b(a0)\oplus E_b(a1).
+\]
+For $C=\{00,01,11\}$ each entry below records the two samples together.
+\[
+ \begin{array}{c|cccc}
+ &a=00&01&10&11\\\hline
+ E_{00}&10&00&00&00\\
+ E_{01}&11&10&00&00\\
+ E_{11}&11&11&11&10\\ \hline
+ \bigvee_b E_b&11&11&11&10\\
+ \exists b\,\Delta_a E_b&1&1&0&1\\
+ \Delta_a(\exists b\,E_b)&0&0&0&1
+ \end{array}
+\]
+Each row changes only at its own endpoint. The last row of candidates alone supplies the entire union. Thus for every $x$,
+\begin{equation}\label{eq:clock-exists}
+ \exists b\,\Delta_a E_b=[a\in C_x],\qquad
+ \Delta_a(\exists b\,E_b)=[a=h].
+\end{equation}
+Their XOR is precisely $U(x,a)$. The location of disagreement matters. At the exceptional fibre $h$ both readings are one. Noncommutation occurs at the smaller eligible candidates whose falling edges it conceals.
+
+\begin{proposition}[Preserving the answer at every instant]
+Among subsets of $C_x$, the unique one preserving the existential projection at every instant and making the operations in \eqref{eq:clock-exists} commute everywhere is $\{h\}$. If only $z=0^m$ may change and commutation is required only at $z$, then $z$ must be kept exactly for unsatisfiable sources.
+\end{proposition}
+\begin{proof}
+Only $h$ preserves the reading at $h0$. Keeping any smaller candidate hides its falling edge again. For $z$ alone, a larger candidate covers its whole trajectory. Removing $z$ then removes the first conflict at no cost to projection. Without a larger candidate, removing it loses even the initial reading.
+\end{proof}
+
+How much conflict remains after the easy inputs are handled? Fix a sound polynomial-time test $D_0\subseteq\Three$ and remove $z$ only on $D_0$. The unresolved set is precisely $U_{D_0}=\Three\setminus D_0$. It belongs to NP and, whenever nonempty, is still NP-complete. Fix $v$ in it. Send $x\in D_0$ to $v$ and all other inputs to themselves. This reduces $\Three$ uniformly to $U_{D_0}$. One rule was fixed throughout, so one constant $v$ suffices.
+
+\section{What must hold between simultaneous starts and stops?}
+The readings three and two at tick two measure distances to the end and from the start. Can opposite results survive on the same fibre when both clocks start and stop together? Remove even the program's first submission time from the definition. Set the alarm duration to $A=e-s$ and evolve the stopwatch independently by
+\[
+ S(0)=0,\qquad S(t+1)=S(t)+[s\le t<e],\qquad B=S(e).
+\]
+Induction gives $S(t)=\max(0,\min(t,e)-s)$. A submission at tick two can be stored while the clock runs to tick five. The countdown now reads zero, while the preset and measured durations are both five. Send both totals through the origin at the same $h$. Both words are $\mathtt{6EA}$ and both read one under mask $\mathtt{13B}$.
+
+A separate question remains. Count only positive fibres. With arbitrary durations $A,B$ at the ends, can the interior equations of Chapter~\ref{sec:9} be satisfied? Charge one tick to each live fibre and write $\pi(t)=t\bmod2$. The two accumulated parities are
+\[
+ \Lambda(t)=\bigl(\pi(2^m t),\pi((2^m-1)t)\bigr)=(0,\pi(t)).
+\]
+Let the exceptional fibre contribute $\Lambda(1)$ once, at the centre, with a shared rung in each column. Write $\mathrm{Fit}(A,B)$ for solvability of
+\[
+ v_{-n-1}=\Lambda(A),\quad v_n=\Lambda(B),\qquad
+ v_{j-1}\oplus v_j\oplus(r_j,r_j)=[j=0]\Lambda(1).
+\]
+\begin{proposition}\label{prop:clock-fit}
+ \(\mathrm{Fit}(A,B)\ \Longleftrightarrow\ \pi(A)\ne\pi(B).\)
+\end{proposition}
+\begin{proof}
+Add all equations on both rails. Every internal edge and every rung occurs twice, giving $\pi(A)\oplus\pi(B)=1$. Conversely, set all rungs to zero, put $\Lambda(A)$ on the edges before the centre and $\Lambda(B)$ from the centre onwards. The only jump is $(0,1)$ at the centre.
+\end{proof}
+
+Five fits four, while five cannot fit five. Locate the obstruction by using physical ticks as columns and choosing $k$ to $k+1$ as the crossing. Both clocks see the exceptional fibre at every tick. The combined edge value and the equation residual are
+\[
+ v_t=\Lambda(e-t)\oplus\Lambda(t-s)=\Lambda(e-s),\qquad
+ E_t=(r_t,r_t)\oplus [t=k](0,1).
+\]
+Take $k=2$ and zero rungs. On each of the five steps the countdown and stopwatch each change by $01$, so the combined change is always $00$. Only the step $2\to3$ demands $01$, leaving the lower rail short by one. Setting that rung to one moves the mismatch to the upper rail. Simultaneous stopping localizes the contradiction to the equation requiring lossless internal pairing at each step.
+
+\section{Why should the exceptional address lack a witness?}
+Return to the earlier record that allowed a correct negative. Who required a negative at the exceptional address? We are constructing the NP question. Maximality excludes only a strictly larger candidate. Admit equality in the verifier and the maximum itself becomes evidence. Give both sides the very same external question,
+\begin{equation}\label{eq:inclusive-Q}
+ Q(x,a)\iff |a|=m\ \land\ \exists b\in C_x\ (a\le b).
+\end{equation}
+At $h$, the witness $b=h$ immediately refutes a negative. Even for an unsatisfiable source the fallback $0^m$ witnesses itself, without yielding a satisfying assignment of the source. To read the source at an address chosen in advance use $10^{m-1}$. A candidate reaches that threshold exactly for satisfiable sources. Hence $Q$ remains NP-complete.
+
+\subsection{Making the positive witness carry the mismatch}
+Can a single unmatched record survive positive replies on both sides? Index the sides by $s=0,1$ and give each side labels $t=0,1$. For the same external witness $b$, the routes $00,01,10$ test $b\ge a$ and only $11$ also demands $b>a$. All four verify $b\in C_x$. A K15 bit of one records absence of the route.
+\[
+ \begin{array}{c|ccc|cc}
+  &Q&\{st:\exists b\}&\mathcal K_{00,01,10,11}&s=0&s=1\\\hline
+  a<h&1&00,\ 01,\ 10,\ 11&0000&2&2\\
+  a=h&1&00,\ 01,\ 10&0001&2&1\\
+  a>h&0&\varnothing&1111&0&0
+ \end{array}
+\]
+Count each address and label only once, by existence. For $a<h$ the same $b=h$ supports all four routes. At $h$ only the last disappears. The XOR of the four absence bits is still $[a=h]$. With $N_+$ positive addresses the counts are $2N_+$ and $2N_+-1$. Substituting these into $\Lambda$ still gives $(0,\pi(t))$. Thus the simultaneous-stop mismatch survives even when a submission is possible on every positive input.
+
+A program free to select one path could always take $t=0$ on both sides. To force the extra record into the actual submission, require every label supported by the chosen $b$, in order,
+\[
+ W(a,b)=
+ \begin{cases}
+ \langle b,00,01,10\rangle & b=a,\\
+ \langle b,00,01,10,11\rangle & b>a .
+ \end{cases}
+\]
+Verify $b$ first and then its list. Every legal submission at $h$ now contains the extra $01$ as well as the right-hand $10$. Yet a machine that simply copies the input address and appends the first three labels submits on time for every $a=h$. It received the address. It did not have to find it.
+
+A further quantifier matters. If $a<h$ is eligible, submitting $b=a$ with three labels still passes even though a different candidate supports $11$. Checking all labels of this witness is easy. Checking coverage of all candidates requires ruling out an omitted witness. This lies in $\mathrm{coNP}$. At $a=b=0^m$ the three labels exhaust all possibilities exactly for unsatisfiable sources, proving $\mathrm{coNP}$-completeness.
+
+\section{Twenty against nineteen}
+Reduce $C_x$ to $\{0000,1001\}$. A single formula with twenty-seven clauses selects either of two internal wirings. The ten addresses from zero through nine are positive. The first nine supply eighteen labels on either side. At the tenth the strict wiring adds two and one, while allowing equality adds two on both sides. We obtain a controlled comparison at the same address.
+\[
+ \begin{array}{c|cc|c|c}
+ 11 &s=0&s=1&\mathcal K(h)&Q(x,h)\\\hline
+ b>a&20&19&0001&1\\
+ b\ge a&20&20&0000&1
+ \end{array}
+\]
+Sixteen addresses, two wirings and four labels give 128 designated entrances. At $h$ the two wirings admit seven entrances between them, all with external witness $1001$. We can even require both implementations to print the same $W$ and add only an internal verification path to the second. First verify $W$ and only then select the internal route. Each has $t=0$, so the external acceptance relations agree on every input and every output string. The extra internal path cannot add a fourth label to the printed record.
+
+The relation we need to preserve has become specific. A single external truth bit identifies twenty against nineteen with twenty against twenty. Even a complete answer sheet can conceal different wirings. For the single fibre to matter in computation, we have to follow the coordinate used by the same candidate on each leg and determine its cost. This brings us back to the arithmetic approach with which we began.
+
+\section{The forty-eight saved on the outward leg}
+Separate two addresses. We tested positive witnesses at $h=1001$. To expose a program that only copies addresses, fix the probe $a_\star=0100$ in advance. It is ineligible but has witness $1001$. The two programs agree at $h$ and part company at the probe. This four-bit probe also serves a different purpose from the threshold $10^{m-1}$ used in the general reduction.
+
+Why is the identity matrix the starting point? Contract an accepted eight-row table one row at a time. Each row name $u$ occurs once. Reading the same row at three ports gives the integer contraction
+\begin{equation}\label{eq:row-diagonal}
+       \sum_{u\in\mathbb F_2^3}[u=i][u=j][u=k]=[i=j=k].
+\end{equation}
+Wire the last two ports to the same name and multiply across $m$ independent positions. The resulting entry is $\prod_{\nu=1}^m[i_\nu=j_\nu]$. Three bits per name give order $2^{3m}$. This is the contraction sought after translation in Chapter~\ref{sec:1}. Here the common index comes from a verified row. Three independently accepted tables would not by themselves justify this multiplication.
+
+Give $f$ only $(x,a_\star)$ and reserve $b$ for the verifier. Put $E=3m$, $N=2^E$, $q=4E$. Place the three equal-length words on one diagonal,
+\[
+ \mathcal S=\{a_\star b a_\star:b\in C_x,\ b\ge a_\star,\
+                     f(x,a_\star)\text{ \bi{未交出合格记录}{fails verification}}\},
+ \qquad k=|\mathcal S|.
+\]
+The middle block recovers $b$, counting each missed candidate once. Let $D$ project onto $\mathcal S$, start with zero history and use the same replacement $D$ in both translations. Then
+\[
+ M_1=I_N-D=U_{\bar{\mathcal S}}U_{\bar{\mathcal S}}^{\mathsf T},
+ \qquad M_2=D=U_{\mathcal S}U_{\mathcal S}^{\mathsf T},
+\]
+Here $U_A$ collects the indicated coordinate vectors. Both factorizations have zero denominator height and zero error. Charging $(q+d)w$ for width $w$ and height $d$ gives
+\begin{equation}\label{eq:clock-split}
+                q(N-k)+qk=qN.
+\end{equation}
+For the copying program the four-bit example gives the single coordinate $0100\,1001\,0100$. Here $N=4096$ and $q=48$. A correct submission using the known maximum costs $196608$ and zero. When copying fails the first bill falls to $196560$ and the second rises to $48$. A whole column has been saved on the outward leg. Rejoin that same coordinate and the total is restored.
+
+\subsection{What does one missing channel cost in denominator height?}
+A second idea is to allow just nineteen channels. To compare widths at the same precision, write for $d$ independent coordinates
+\begin{equation}\label{eq:clock-price}
+ \begin{gathered}
+ I_d=\sum_i C_i+G+L,\qquad 2^{b_i}C_i\in\Z^{d\times d},
+ \qquad G\in2^q\Z^{d\times d},\quad |L_{uv}|\le2^{-q},\\
+ r_i=\rk C_i,\qquad W=\sum_i(q+b_i)r_i,\qquad b_i\in\N.
+ \end{gathered}
+\end{equation}
+For $d=20$ copy the first eighteen coordinates. Use one outer product for the last two. With $Q_0=2^q$ this reads
+\[
+ I_2=
+ \begin{pmatrix}1\\Q_0\end{pmatrix}\begin{pmatrix}1&Q_0^{-1}\end{pmatrix}
+ +\begin{pmatrix}0&0\\-Q_0&0\end{pmatrix}
+ +\begin{pmatrix}0&-Q_0^{-1}\\0&0\end{pmatrix}.
+\]
+The last two matrices enter $G,L$ respectively. Channel nineteen has height $q$, so $18q+2q=20q$. At $q=48$ this is $864+96=960$. One channel has been exchanged for exactly one unit of full precision.
+
+\begin{proposition}[Rigidity of height at equal cost]
+In \eqref{eq:clock-price}, if $q>0$, $\sum_i r_i=d-1$ and $W\le qd$, exactly one nonzero matrix has positive height. It has rank one and height $q$.
+\end{proposition}
+\begin{proof}
+If all nonzero terms had $b_i<q$, the integer matrix $2^{q-1}L$ would have entries of magnitude at most $1/2$, hence vanish. Then $\sum C_i=I_d-G$ would have odd determinant and real rank $d$, contradicting the rank sum. Some nonzero term has $b_i\ge q$, while $\sum b_i r_i\le q$, proving the claim.
+\end{proof}
+
+Drop the slot names and repeat $k$ times. Recovery using $b$ extra bits is possible exactly when $20^k\le19^k2^b$. An injection gives necessity. For sufficiency divide the base-twenty integer by $19^k$, store the remainder in $k$ base-nineteen digits and the quotient separately. Thus $\lceil k\log_2(20/19)\rceil$ bits suffice. Renumbering preserves the word but relinquishes the internal relation that each slot keeps its place.
+
+\section{An arithmetic tensor! An arithmetic tensor?}
+We first turned to arithmetic tensors to combine the content retained by quantifier translation with the internal relations. Adding the two translation costs has just cancelled the intermediate replacement. At what step did we lose it? Keep the third port open. Let three independent inputs control the last slot of the twenty-against-nineteen experiment.
+
+Give the ports $u,v,w\in\{0,1\}^n$. Let $J_b$ assert the existence of a position $i$ with $u_i=v_i=w_i=b$, and put $p=[x\in\Three]$. Allow a certificate waiving strictness at label $11$. The waiver and the remaining deficit are
+\[
+        H=J_1\lor(p\land J_0),\qquad S_x(u,v,w)=1-[H].
+\]
+The constructor never enters the truth bit $p$. One certificate supplies an all-one position. The other supplies an all-zero position and a satisfying assignment for $x$. With no request the original path remains available. Selector bits and successive splits of long disjunctions cost $O(|x|+n)$ clauses. Counting the slots after gating yields
+\[
+ S_x(u,v,w)=\begin{cases}
+ \prod_i(1-u_i v_i w_i)&p=0,\\
+ \prod_i \operatorname{NAE}(u_i,v_i,w_i)&p=1,
+ \end{cases}
+\]
+Here $\operatorname{NAE}$ is one when the three bits are not all equal. The support sizes are $7^n$ and $6^n$. Fix $w=1^n$ and the two tensors nevertheless give identical slices,
+\[
+ B=B_1^{\otimes n},\qquad B_1=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+ \qquad B_1^{-1}=\begin{pmatrix}0&1\\1&-1\end{pmatrix}.
+\]
+
+\begin{theorem}[Exact rank with the third port retained]\label{thm:third-cp}
+Over the rationals or the reals, for $n\ge1$ the minimum number of terms $\sum_j f_j(u)g_j(v)h_j(w)$ representing $S_x$ is $2^n$ for $p=0$ and $3\cdot2^{n-1}$ for $p=1$.
+\end{theorem}
+\begin{proof}
+Set $N=2^n$. The invertible slice $B$ gives a lower bound $N$. For $p=0$, expanding the product over subsets gives exactly $N$ terms. Now take $p=1$ and a second slice
+\[
+ A=S_x(:,:,01^{n-1})=A_0\otimes B_1^{\otimes(n-1)},\quad
+ A_0=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\]
+Take $\alpha=(1+\sqrt{-3})/2$. Since $\det(A_0-zB_1)=-(z^2-z+1)$, the nonzero matrix $A_0-\alpha B_1$ has complex rank one. Thus $\rk(A-\alpha B)=N/2$.
+
+From any real decomposition with $r$ terms discard those absent from both slices, leaving $s\le r$. Write $A=X\operatorname{diag}(a)Y^\top$ and $B=X\operatorname{diag}(b)Y^\top$. Each of $X,Y$ has $s$ columns and rank $N$ by invertibility of $B$. Every $a_j-\alpha b_j$ is nonzero since the real coefficients do not vanish together. The image of $Y^\top$ therefore retains dimension $N$ under the diagonal map and loses at most $s-N$ dimensions under $X$. Consequently
+\[
+             N/2\ge N-(s-N),\qquad r\ge s\ge 3N/2 .
+\]
+
+For a matching rational decomposition put $\delta=\alpha-\bar\alpha$. Then $(\alpha^t-\bar\alpha^t)/\delta$ takes the successive values $0,1,1,0$ for $t=0,1,2,3$. Substitute $t=u_i+v_i+w_i$ and expand the product of $n$ differences. Pair the terms with all signs reversed, choosing the representative $\epsilon\in\{+,-\}^n$ beginning with a plus. Set $z_+=\alpha,z_-=\bar\alpha$ and
+\[
+ c=\frac{(-1)^{\#\{i:\epsilon_i=-\}}}{\delta^n},\quad
+ X=\prod_i z_{\epsilon_i}^{u_i},\quad
+ Y=\prod_i z_{\epsilon_i}^{v_i},\quad Z=\prod_i z_{\epsilon_i}^{w_i}.
+\]
+The pair contributes $\operatorname{Tr}(cXYZ)$, where $\operatorname{Tr}(v)=v+\bar v$. Write $X=x_0+x_1\alpha$ and $Y=y_0+y_1\alpha$. By $\alpha^2=\alpha-1$ this contribution equals
+\[
+ \begin{aligned}
+ &x_0y_0\operatorname{Tr}(c(1-\alpha)Z)
+ -x_1y_1\operatorname{Tr}(cZ)\\
+ &\qquad +(x_0+x_1)(y_0+y_1)\operatorname{Tr}(c\alpha Z).
+ \end{aligned}
+\]
+These are three rational separated terms per pair. There are $2^{n-1}$ pairs, matching the real lower bound.
+\end{proof}
+
+\subsection{Closing the third port again}
+At $n=3$ the identical eight-dimensional slices conceal three-way ranks eight and twelve. Send the common slice back into the two translations with targets $B+F-\widehat Z$ and $\widehat Z-F$. Adding gives $B=\sum_i C_i+G+L$, subject only to the aggregate error restrictions of \eqref{eq:clock-price}. Both branches have minimum joint cost $q2^n$ for $q\ge4n$.
+
+To see this, multiply on the left by the integral inverse $U=(B_1^{-1})^{\otimes n}$. This preserves ranks, denominator bounds and divisibility. The absolute entry sum of one inverse block is three, so
+\[
+ \sum_{i,j}|(UL)_{ij}|\le 2^n3^n2^{-q}\le(3/8)^n<1/2.
+\]
+With $s_i$ the absolute row sums, expansion by rows gives
+\[
+ |\det(I-UL)-1|\le\prod_i(1+s_i)-1\le\exp(\textstyle\sum_i s_i)-1<1 .
+\]
+Expand the same determinant in rows of $UG$ and $UC_i$. Each nonzero term takes $k_i\le r_i$ rows from $UC_i$ and the rest from $UG$. After denominators, its net power of two is at least $qN-\sum_i(q+b_i)k_i$. Cost below $qN$ would make every term an even integer, contradicting the estimate. Set $F=\widehat Z=0$ and pay for the integral slice $B$ on the first leg to attain equality. The identity source gives optimality in \eqref{eq:clock-split} by the same argument. In dimension twenty the error sum becomes $400\cdot2^{-q}$, for which $q\ge11$ suffices.
+
+\subsection{Embedding the exchange back in dimension sixty-four}
+A separate calibration isolates the exchange. Let $c$ count triggering candidates with multiplicity. Place the two changing entries on the same pair of coordinates of the nineteen-dimensional calibration and pad each slice with forty-five identity positions. The readings below use $q=24$. The last line additionally requires each error separately to vanish modulo $2^q$ on $z=(1,3,2,0,\ldots,0)$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+ & $c=0$ & $0<c<2^{23}$\\\midrule
+Real CP rank of the calibration tensor &19&20\\
+Joint price for that tensor &456&480\\
+Joint price in the original 64 dimensions &1536&1536\\
+Separate tests on the additional vector $z$ &1536&1537\\
+\bottomrule\end{tabular}
+\end{center}
+Earlier, twenty and nineteen counted address-label pairs. Here nineteen and twenty are ranks of a different tensor. We have $456=19\cdot24$ and $480=20\cdot24$. After embedding, the original aggregate condition lets the two errors cancel, attaining $64\cdot24$ in either case. Separate tests on one vector cost the extra unit. Even that signal vanishes when $2^q\mid2c$. What remains is the question of order. If each leg changed and the total returned to its starting value, might the path of that return retain a full twist?
+
+\section{A trefoil? The Borromean rings?}
+Forty-eight disappears on the outward leg and reappears on the way back. On a drawing of a round trip, the return already runs in the opposite direction. Could a minus and a plus on paper correspond to two turns in the same direction along the path? Set the arithmetic signs aside and ask what the endpoints tell us.
+
+\subsection{Trying two strands}
+Write $\sigma$ for a positive crossing. Both $\sigma^2$ and $\sigma\sigma^{-1}$ return the rails to their own terminals. The former closes to a Hopf link. The latter cancels to two unlinked circles. Draw the first suppression, middle reading and second suppression as half twists. Of eight sign assignments, two give $\sigma^{\pm3}$, closing to mirror trefoils. The remaining six reduce to $\sigma^{\pm1}$. All eight exchange the endpoints, contrary to the one-turn same-rail return.
+
+This can be checked by hand. Give the cut two colours $u,v\in\mathbb F_3$. A positive Fox crossing acts by $(2u-v,u)$ and preserves $u-v$. After exponent $e$, both colours have increased by $e(u-v)$. There are nine closed colourings when $3\mid e$ and three otherwise. Both a trefoil and two unlinked circles have nine. The number of components still matters.
+
+Return to \eqref{eq:one-plus-two}. For a sound intermediate gate $M\subseteq L$ put $r=|L\setminus M|$. Count refusal positively and restoration negatively. The signed totals on the two legs are $(1+r,-r)$. For $r=0,1,2,3$ the unsigned counts $C$ are $1,3,5,7$ while their signed sum stays one. Reading $C=3$ as three positive crossings has already reversed a sign on the second leg. The record does not prescribe that choice.
+
+\subsection{Taking the middle reading around a third strand}
+The two-strand braid group has one generator. Addition erases the order entirely. Keep two base points and let the middle reading point move between them. In Artin notation\cite{artin} take $a=\sigma_1,b=\sigma_2$. Use $X=a^2$ around the left point and $Y=b^2$ around the right. Both return to their own terminals. Subtract the unit already present in K15, carry the reading point through a connector $F$ to the return leg and finally undo the connector. The resulting pure braid is
+\begin{equation}\label{eq:price-braid}
+ X^{1+r}X^{-1}F X^{-r}F^{-1}=[X^r,F].
+\end{equation}
+With $F=1$ the two legs still cancel. With $F=Y$, deleting the moving strand leaves the two base circles. Deleting either base leaves just one kind of turn, making the commutator trivial. Thus every pair separates. What happens to all three together?
+
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{ccc}
+\resizebox{.268\linewidth}{!}{\includefig{braid-flat}}&
+\resizebox{.268\linewidth}{!}{\includefig{braid-six}}&
+\resizebox{.268\linewidth}{!}{\includefig{braid-ten}}\\[4pt]
+$r=0,\ C=1$&$r=1,\ C=3$&$r=2,\ C=5$
+\end{tabular}
+\figcap{pricebraid}{The connector is fixed at $Y$. Each colour follows a single component. White interruptions mark underpasses. Every pair in the middle diagram separates, although all three together do not.}
+\end{figure}
+
+For $r>0$ write $A=a,B=b^{-1}$. From $aba=bab$ obtain $ab^2a^{-1}=b^{-1}a^2b$ and $(ab)a^{-k}=b^{-k}(ab)$. In $a^{2r}b^2a^{-2r}b^{-2}$ replace the central $ab^2a^{-1}$ and then move $a^{-(2r-1)}$ past $ab$. This yields
+\[
+             [X^r,Y]=A^{2r-1}BA B^{2r-1}AB .
+\]
+At $r=1$ this is $(ab^{-1})^3$, the six-crossing braid for the Borromean rings. At $r=0$ equation \eqref{eq:price-braid} reduces directly to the identity. An integer distinguishes the first closure from the second.
+
+\section{Measuring the twist on the same return}
+In this section $q$ is a formal variable. The reduced Burau representation on three strands and the Jones closure formula\cite{birman} give, for exponent sum zero,
+\[
+ \rho(a)=\begin{pmatrix}-q&1\\0&1\end{pmatrix},\qquad
+ \rho(b)=\begin{pmatrix}1&0\\q&-q\end{pmatrix},\qquad
+ V_{\widehat\beta}=q+q^{-1}+\operatorname{tr}\rho(\beta).
+\]
+Scaling each full turn by $q^{-1}$ leaves their commutator unchanged. Set $U=q^{-1}\rho(a)^2$, $V=q^{-1}\rho(b)^2$ and $z=q+q^{-1}-2$. These determinant-one matrices satisfy
+\[
+ \operatorname{tr}U=\operatorname{tr}V=\operatorname{tr}(UV)=z+2 .
+\]
+For determinant-one matrices $U,H$ of order two write $u,v,w$ for the traces of $U,H,UH$. Replacing each inverse by its trace times the identity minus the matrix gives
+\[
+ D(U,H)=\operatorname{tr}[U,H]-2
+ =-\det(UH-HU)=u^2+v^2+w^2-uvw-4 .
+\]
+Hence $D(U,V)=-z^2(z+3)$. Induction using $U^2=(z+2)U-I$ gives $U^rV-VU^r=S_r(UV-VU)$, where
+\[
+ S_0=0,\qquad S_1=1,\qquad S_{r+2}=(z+2)S_{r+1}-S_r .
+\]
+Taking the two-dimensional determinant squares the factor, giving
+\begin{equation}\label{eq:clock-jones}
+ V_{\widehat{[X^r,Y]}}(q)=z+4-S_r(z)^2z^2(z+3).
+\end{equation}
+At $q=-1$ we have $z=-4$ and $S_r(-4)=(-1)^{r-1}r$ for $r>0$. Thus
+\[
+        |V(-1)|=16r^2=4(C-1)^2 .
+\]
+The three-circle baseline $z+4$ vanishes here. The middle and right diagrams read sixteen and sixty-four. For $r>0$, $S_r$ has degree $r-1$. The highest degree in $z$ in \eqref{eq:clock-jones} is $2r+1=C$, giving span $2C$ in $q$. For these nonsplit closures the span bounds the crossing number below\cite{kauffman}, and the alternating word above uses exactly $4r+2$ crossings. The split diagram on the left has baseline span two but needs no crossing.
+
+\subsection{Changing the connector at fixed cost}
+At $q=-1$, $X,Y$ correspond to the shears $\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)$. If the lower left entry for $F$ is $c$, the same determinant gives $V(-1)=(2rc)^2$. At fixed $r=1$,
+\[
+ \begin{array}{c|ccc}
+ F&1&Y&[X,Y]\\\hline
+ c&0&-2&8\\
+ V(-1)&0&16&256
+ \end{array}
+\]
+The last connector has winding sum zero around each base point, yet the order is detected. Changing the comparison unit from $X$ to $X^2$ would multiply the reading by four again. The solver's two charges specify neither a connector nor an overpass. The same history can indeed be used to construct and distinguish these closures. Which action of the original computation already binds all three strands?
+
+\subsection{Which number still changes after the fallback is removed?}
+Recount the version with positive orientation so that a twist imposed by the construction is not counted as a gain. Suppose the source is satisfiable, hence $h\ne0^m$. Among refusals by the original sound gate retain only nonfallback candidates in the designated positive orientation. Such a candidate must be eligible and coincide with the canonical re-encoding of its payload at the original width. The list contains $h$ since a sound gate cannot pass it without a successor. Let $r_+$ count the remaining listed candidates, all of which have successors. Subtracting the list size $1+r_+$ from the actual K15 weight gives
+\[
+                      \iota=1-(1+r_+)=-r_+ .
+\]
+The adjusted gate refuses the fallback in addition to precisely this list. The fallback is live here, so its refusal adds two changes. By \eqref{eq:one-plus-two},
+\[
+           C_{\rm adj}=3+2r_+,\qquad C_{\rm orig}\ge1+2r_+ .
+\]
+Sending $X^\iota$ through connector $Y$ gives the empty reduced braid word for $r_+=0$. For $r_+>0$ the shear calculation gives $16r_+^2$. Both readings therefore recover the positive records already refused by the original gate. The two extra changes of the adjusted gate cannot be charged to the original one.
+
+\section{Which clock governs the product?}\label{sec:clock-index}
+Follow the middle strand back into computation. If $D_{ij}$ records a change from $i$ to $j$, the return uses
+\[
+                (D^2)_{ii}=\sum_jD_{ij}D_{ji}.
+\]
+Both factors must recognize the same $j$. Simultaneous stopping does not supply that index, and an identical algebraic index supplies no handoff time. Two independent selectors could each change representative once and evade the prescribed $j$.
+
+Give that freedom its fullest scope. A test chooses its next query from earlier replies, inspects only replies and stops after finitely many steps against an ideal correct responder. Run it with that responder. Collect every query and every source the test finally nominates. Tabulate the correct replies at all addresses of these finitely many sources. Elsewhere copy and package an eligible input address, returning the empty string otherwise. This fixed program has polynomial lookup and verification time and never fabricates a positive. Induction on the queries shows that the test follows the very same path until it stops. Moreover, every maximum given to the program outside the table still gets a valid submission.
+
+Thus a finite table can follow a fibre to the end, return all its positive labels and even carry a detectable twist back on time. Turn now across the fibres. When many equal-length prefixes are waiting at once, what information already paid for can carry the right direction to the point of choice? We first fix depth to examine that cross-section, then allow the context to evolve.
+
+In the lift picture, the exceptional fibre is a lift whose position can change. Following it upwards may already put somebody on the fourth floor. The transverse question is stronger. Treat the entire fourth floor as an information cut. Allow the lift to move, but require every history completing the task to deliver the necessary information across that floor.
+
+Let $\gamma$ be an actual computational history, $O_{\le t}(\gamma)$ the complete record the decision maker has received by time $t$, and $A(\gamma)$ the actions still legal there. At any possible common record $c$, a deterministic choice must satisfy
+\[
+     f(c)\ \in\!
+       \bigcap_{\gamma:\,O_{\le t}(\gamma)=c} A(\gamma).
+\]
+Chapter~\ref{sec:7} moved the quantifier on a given report. Here the report itself must be recovered from motion. Two people may both have visited the fourth floor. How many more journeys must they make before someone in the lobby knows which lift to take?

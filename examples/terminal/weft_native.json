@@ -1,0 +1,18 @@
+{
+  "projection": {
+    "even_masks": 128,
+    "ambiguous_before": [
+      0,
+      16
+    ],
+    "ambiguous_after": [
+      0,
+      0
+    ]
+  },
+  "three_extra_rows": {
+    "common": 159,
+    "fork_immediate": 80,
+    "fork_after_shared_row": 16
+  }
+}

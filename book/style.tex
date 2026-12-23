@@ -1,0 +1,165 @@
+% Shared typography for XeLaTeX, UTF-8. Distributed TeX Live fonts only.
+\usepackage[a4paper,top=24mm,bottom=25mm,left=26mm,right=26mm,headheight=17pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,fontspec,xeCJK,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold]
+\setmonofont{lmmono10-regular.otf}[Scale=0.89,BoldFont=lmmonolt10-bold.otf]
+\setmathfont{LibertinusMath-Regular.otf}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{booktabs,array,tabularx,multicol,enumitem,needspace,fancyhdr,titlesec}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathmorphing}
+\usepackage[font=small,labelfont=bf,labelsep=quad,justification=raggedright,singlelinecheck=false]{caption}
+
+\usepackage[unicode,bookmarksnumbered,linktoc=all]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{142A39}
+\definecolor{sea}{HTML}{056B70}
+\definecolor{mist}{HTML}{E7F3F2}
+\definecolor{soft}{HTML}{52636D}
+\definecolor{wire}{HTML}{A8BCC0}
+\definecolor{barrier}{HTML}{A12B3C}
+\definecolor{self}{HTML}{215AA2}
+\definecolor{mobius}{HTML}{14754F}
+\definecolor{defense}{HTML}{704098}
+\definecolor{amber}{HTML}{985309}
+\colorlet{chapterink}{ink}
+\newcommand{\bi}[2]{\ifzh#1\else#2\fi}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={Chang Liu},pdfsubject={\bi{正交编织、压制与转译}{Orthogonal weaving, suppression and translation}},colorlinks,linkcolor=ink,urlcolor=sea,citecolor=sea}
+\ifzh
+ \renewcommand{\figurename}{图}\renewcommand{\tablename}{表}\renewcommand{\bibname}{参考文献}
+ \renewcommand{\proofname}{证明}\linespread{1.19}\setlength{\parindent}{2em}
+\else
+ \linespread{1.095}\setlength{\parindent}{1.35em}
+\fi
+\setlength{\parskip}{1.5pt plus .7pt minus .3pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\topfraction}{0.90}\renewcommand{\bottomfraction}{0.80}\renewcommand{\textfraction}{0.10}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlength{\columnsep}{7mm}
+\widowpenalty=7000\clubpenalty=7000\displaywidowpenalty=7000
+\allowdisplaybreaks[2]\raggedbottom
+
+\newcommand{\sect}[2][ink]{\clearpage\colorlet{chapterink}{#1}\chapter{#2}\label{sec:\thechapter}}
+\newcommand{\sub}[1]{\Needspace{4\baselineskip}\section{#1}}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textsf{\bfseries\color{sea}#1}\quad}
+\newcommand{\bridge}[1]{\par\smallskip\noindent\textsf{\bfseries\color{amber}#1}\quad}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\st}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\redlabel}[1]{\textbf{\sffamily\color{barrier}#1}}
+\newcommand{\inline}[1]{\textsf{\color{ink}\bfseries #1}}
+\newcommand{\bluelabel}[1]{\textcolor{self}{\sffamily\bfseries #1}}
+\newcommand{\purplelabel}[1]{\textcolor{defense}{\sffamily\bfseries #1}}
+\newcommand{\greenlabel}[1]{\textcolor{mobius}{\sffamily\bfseries #1}}
+\newcommand{\notehead}[1]{\par\noindent{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\Prob}{\mathsf P}
+\newcommand{\NProb}{\mathsf{NP}}
+\newcommand{\FP}{\mathsf{FP}}
+\newcommand{\sepP}{\Prob\ne\NProb}
+\newcommand{\eqP}{\Prob=\NProb}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SAT}{\mathsf{SAT}}
+\newcommand{\Three}{\mathsf{3SAT}}
+\newcommand{\Live}{\operatorname{Live}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Sig}{\sigma}
+\newcommand{\Rone}{\mathsf{R1}}
+\newcommand{\Supply}{\mathsf{Supply}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Cost}{\operatorname{cost}}
+\newcommand{\br}[1]{[\,#1\,]}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\fix}{\hspace{0pt}}
+\newcommand{\mcol}[1]{\multicolumn{1}{l}{#1}}
+\newtheoremstyle{result}{6pt}{4pt}{\normalfont}{}{\color{ink}\sffamily\bfseries}{\quad}{0pt}{\thmname{#1}\,\thmnumber{#2}\thmnote{\enspace #3}}
+\theoremstyle{result}
+\newtheorem{theorem}{\bi{定理}{Theorem}}[chapter]
+\newtheorem{lemma}[theorem]{\bi{引理}{Lemma}}
+\newtheorem{proposition}[theorem]{\bi{命题}{Proposition}}
+\newtheorem{corollary}[theorem]{\bi{推论}{Corollary}}
+\newtheorem{example}[theorem]{\bi{例}{Example}}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{.55em}{.55em}}}
+\newcommand{\yesmark}{\mathord{\hbox{\tikz[baseline=-.3pt]{\draw[line width=.85pt,sea] (0,.08)--(.08,0)--(.25,.215);}}}}
+\newcommand{\includefig}[1]{\input{figures/#1.tex}}
+\newcommand{\figcap}[2]{\caption{#2}\label{fig:#1}}
+\newcommand{\figref}[1]{\bi{图}{Fig.~}\ref{fig:#1}}
+\tikzset{>={Stealth[length=2mm]},every node/.style={font=\fontsize{10}{12}\selectfont\sffamily,text=ink},
+base/.style={draw=wire,rounded corners=2pt,fill=white,line width=.7pt,align=center,inner sep=5pt},
+cold/.style={base,draw=sea,fill=mist},hot/.style={base,draw=barrier,fill=barrier!4},
+edge/.style={draw=ink,line width=.8pt,-Stealth},link/.style={draw=sea,line width=1pt,-Stealth},
+tag/.style={font=\fontsize{9}{11}\selectfont\sffamily,text=soft,align=center},dot/.style={circle,fill=sea,inner sep=1.55pt},
+cut/.style={densely dashed,draw=barrier,line width=.9pt}}
+\AtBeginDocument{\color{ink}}
+
+
+
+% Publication typography. One colour assignment for a heading and its entry.
+\newcommand{\entryhue}[1]{\color{#1}\hypersetup{linkcolor=#1}}
+\newcommand{\runninghue}[1]{\colorlet{chapterink}{#1}\addtocontents{toc}{\protect\entryhue{#1}}}
+\newcommand{\chaptercolour}{ink}
+\renewcommand{\sect}[2][ink]{\clearpage\def\chaptercolour{#1}\runninghue{#1}\chapter{#2}\label{sec:\thechapter}}
+\newcommand{\huedsection}[2]{\runninghue{#1}\section{#2}\expandafter\runninghue\expandafter{\chaptercolour}}
+\definecolor{marine}{HTML}{214D84}
+\definecolor{copper}{HTML}{AB451A}
+\definecolor{teal}{HTML}{006D69}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+\fancyhead[L]{\small\color{soft}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.28pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{front}{\fancyhf{}\fancyfoot[C]{\small\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\chapter}[display]{\bfseries\raggedright\color{chapterink}}{\sffamily\small\bfseries\bi{第\enspace\thechapter\enspace 章}{CHAPTER\enspace\thechapter}}{5pt}{\fontsize{21}{26}\selectfont}
+\titleformat{name=\chapter,numberless}[block]{\bfseries\color{ink}\LARGE}{}{0em}{}
+\titlespacing*{\chapter}{0pt}{-8pt}{16pt}
+\titleformat{\section}{\bfseries\raggedright\color{chapterink}\fontsize{14}{18}\selectfont}{\thesection}{.75em}{}
+\titlespacing*{\section}{0pt}{14pt plus 4pt minus 2pt}{5pt}
+\titleformat{\subsection}{\bfseries\raggedright\color{ink}\fontsize{12.3}{15}\selectfont}{\thesubsection}{.7em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newcommand{\cover}{\thispagestyle{empty}\begin{center}\noindent
+ {\fontsize{22.8}{26}\selectfont\bfseries Toward a Proof of \(\mathbf{P}\ne\mathbf{NP}\) in Lean 4\par}
+ \vspace{6pt}
+ {\small\sffamily\bfseries\color{barrier}\bi{研究预发布版 0.4.0-pre4\quad 分离问题仍未解决}{Research preprint 0.4.0-pre4\quad The separation remains open}\par}
+ \vspace{7pt}
+ {\large\bi{刘畅\quad Chang Liu}{Chang Liu\quad 刘畅}\par}
+ {\small\href{mailto:fluvair@gmail.com}{fluvair@gmail.com}\par}
+ \end{center}
+ \vspace{8pt}
+ \begin{flushright}\color{soft}\itshape
+ \bi{时间为尊？空间为王？命运既出，因果称皇！}{Is time supreme? Is space king? Once fate is cast, causality reigns!}
+ \end{flushright}\medskip
+ \begin{center}\noindent\bfseries\bi{摘要}{Abstract}\end{center}\smallskip}
+\newcommand{\keyline}[1]{\par\bigskip\noindent{\small\textbf{\bi{关键词}{Keywords}}\quad #1\par}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.65em}{3.45em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.7em}{4.15em}}
+\makeatother
+\newcommand{\NPtoP}{\texorpdfstring{\ensuremath{\mathsf{NP}\rightarrow\mathsf{P}}}{NP → P}}
+\newcommand{\PtoNP}{\texorpdfstring{\ensuremath{\mathsf{P}\rightarrow\mathsf{NP}}}{P → NP}}
+\newtheorem{definition}[theorem]{\bi{定义}{Definition}}
+\newtheorem{remark}[theorem]{\bi{注}{Remark}}
+\ifzh\renewcommand{\contentsname}{目录}\renewcommand{\chaptername}{章}\fi
+\hypersetup{bookmarksdepth=2}
+\raggedbottom
+
+
+\pdfstringdefDisableCommands{\def\quad{ }\def\enspace{ }}
+\ifzh\else\renewcommand{\bibname}{References}\fi

@@ -1,0 +1,12 @@
+256 distinct symbols; odd = 0x466; exact-one = 0x6EB
+192 contain 000 or 111; of the rest, 49 are majority-closed and
+15 contain a full weight-1 or weight-2 layer and fail all four tests.
+Closure totals (meet, join, majority, ternary XOR): (122, 122, 166, 52)
+Walsh identity and singleton-block recovery passed, including u = 0.
+Majority and its complement: Z(b,0) = 4 for all b; full responses differ.
+Disjoint vs shared: odd always 16; exact-one at zero twist 9 vs 10.
+All two-port exact-one coefficients correctly detect shared indices.
+Both switches passed for all 256 functions; count difference = #SAT.
+Signed seam formula: 26406 ordered profile and translation cases.
+Both kernel conventions, the readout masks and three incidence lists verified.
+All checks passed.

@@ -1,0 +1,6 @@
+Matchings: 95 without edge 12, 10 with it; 4096 signature tables checked.
+Tail: 32 states x 8 labels; three colors; 20240 matching checks.
+Slices: T = h and Y = [u = 111]; all linear pairs and joint OR pass.
+Affine: 4096 linear parts x 8 translations; 2080 pass none, 672 per pair, none pass all three (counts per linear part).
+Bounds: 33537 and 54397 < 65536; 1/64 < 1/32; 17288 < 32768; 127/256 < 1/2.
+All finite checks passed.

@@ -1,0 +1,8 @@
+Receipt = whole-input graph; J at q=0 OK. X cone: 100 -> 93; removed (2, 3, 33, 34, 35, 38, 39)
+Exact ANFs: X = D(y) for q = A_msb y; scalar = J(t + X_0 (1,1,0,1,0,1,0,...,0)).
+First 30 columns vanish under tests (not deletions); U V = I63; weights (98, 146)
+Binary factorization: 34 outputs through 34 channels.
+Binary factorization: 8 outputs through 8 channels.
+Same F and Zhat; paid widths 1+7, heights 0, lattice error divisible by 4096, small error 0.
+Actual charge = 12*(1+7) = 96. No strict discount.
+PASS: frozen core, attained price 96.

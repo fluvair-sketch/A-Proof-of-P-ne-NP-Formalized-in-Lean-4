@@ -1,0 +1,10 @@
+Chapter 7, length 78: 00 01 10 11; one 1026-coordinate report, truths 1010.
+Representative replay, root empty : first lost pair 00 11 at depth 2
+Representative replay, root 0 : first lost pair 00 01 at depth 2
+Actual first dead step 4 : positive/negative 0001 0000 ; equal level 2, distinct raw marks.
+Actual first dead step 2 : positive/negative 00 01 ; equal level 2, distinct raw marks.
+Same-width tautology: singleton deletion loses all at depth 2; one representative succeeds.
+Three-bit audits: 1275 representative runs, 331 losses, all with mixed pairs.
+Successful replay marks retained by refined singleton search: 944
+Verified-path survival checks across both searches: 10240
+PASS: finite actual-loss extraction. No claim of failure at every level.

@@ -1,8 +1,9 @@
-* text=auto eol=lf
+* -text
 *.pdf binary
 *.zip binary
 *.png binary
+*.bin binary
 *.tsr binary
 *.tsq binary
 *.ots binary
-*.bin binary
+*.lean linguist-language=Lean

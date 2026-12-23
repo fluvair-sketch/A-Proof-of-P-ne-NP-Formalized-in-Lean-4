@@ -1,0 +1,429 @@
+\sect{Early constructions for intersection, recovery and cost}
+\section{Guaranteed intersection and finite certificates}
+
+A deterministic computation ends with a single bit at its root. Must a certificate for that bit recount the entire computation? The initial idea was to draw two regions. The constraints of the computation determine the first. The second consists of explanations that fit a given budget. If the regions must intersect, a point in the intersection might supply the explanation. Two questions have been put together here. What must an intersection point preserve to imply the original root value? Why should one be able to present it with finitely many symbols?
+
+Fix the input and the decoder. If a word of at most \(B\) bits has to name the point directly, at most \(2^{B+1}-1\) points can be named. They form a discrete subspace of a Hausdorff space. A continuous choice of such an explanation on a connected interval is therefore constant. Proving existence is a different matter. A finite derivation may quantify over real vectors and deliver just the rational identities needed to establish the root value.
+
+\subsection{Number of rows and length of a certificate}
+
+Consider \(M\) rational inequalities \(a_i\cdot z\le b_i\) in \(z\in\mathbb R^d\), with \(d\ge1\). Numerators and denominators have at most \(L\) bits. There may be many rows. The input and a row index must suffice to regenerate the entire row.
+
+\begin{proposition}[Rational certificates of infeasibility]\label{hist:rational}
+For an infeasible system there are \(k\le d+1\) row indices and nonnegative rational numbers \(\lambda_j\) satisfying
+\[
+ \sum_{j=1}^k\lambda_j a_{i_j}=0,\qquad
+ \sum_{j=1}^k\lambda_j b_{i_j}=-1 .
+\]
+The indices and multipliers together take \(O(d\log(M+1)+d^3L+d^2\log(d+1))\) bits.
+\end{proposition}
+\begin{proof}
+By Farkas' lemma there is a combination with strictly negative right-hand side, which we normalize. Put \(v_i=(a_i,b_i)\) and \(e=(0,\ldots,0,-1)\). Among the nonnegative representations of \(e\) take one with minimum support. If the selected columns are dependent, choose a nonzero relation \(\gamma\), changing its sign if needed to give it a positive entry. Set
+\[
+ t=\min_{\gamma_j>0}\frac{\lambda_j}{\gamma_j},
+ \qquad \lambda'_j=\lambda_j-t\gamma_j .
+\]
+The new coefficients remain nonnegative and still represent \(e\), with at least one fewer column. Thus the columns are independent.
+
+Let \(D_j\) be the product of the denominators in selected column \(j\). Replace that column by \(D_jv_{i_j}\) and its coefficient by \(\lambda_j/D_j\). Entries of the integer columns take \(O(dL)\) bits. Choose a nonsingular minor of order \(k\) and apply Cramer's rule. By Hadamard's inequality the determinants take \(O(kdL+k\log(k+1))\) bits. Multiply back by \(D_j\), sum the lengths over all \(k\) coefficients and include the indices. Verification adds up the specified inequalities to obtain \(0\le-1\).
+\end{proof}
+
+The bound allows exponentially many rows provided \(d,L,\log(M+1)\) and the time to generate one row have uniform polynomial bounds in the input length. With one coordinate per gate, \(d\) can itself be the gate count. Even when the input fixes a unique run, one cannot replace \(d\) in the formula by the intrinsic dimension zero of a singleton.
+
+Consider the copy chain \(x_0=1,\ x_j=x_{j-1}\ (1\le j\le m)\) and impose \(x_m=0\). If a certificate makes no use of link \(j\), assign one before it and zero from \(x_j\) onwards. Every chosen row is satisfied. A row-by-row contradiction therefore needs at least \(m\) links, although a single inductive assertion covers all prefixes. On the Boolean domain \(\{0,1\}^d\) take the constraints \(x\ne a\) for every \(a\) in the domain. No row can be omitted, yet to identify a violated row on input \(x\) one need only specify \(a=x\).
+
+This gives a first reason to change the order of the quantifiers. Choosing rows in advance to exclude all candidates and identifying a failed row once a candidate has been supplied differ both in length and in the permitted dependence of the certificate.
+
+\subsection{Recovering one explanation from a convex combination}
+
+Continuous parameters in both regions can make their intersection misleading. Suppose that the only correct records are \((-1,1)\) and \((1,-1)\). Their mean is zero, of cost zero in any norm. Mixing coordinates independently even admits \((1,1)\). Each coordinate is legal, yet the squared distance to either original record is \(4\).
+
+Let \(G\) consist of complete correct encodings of one input. Each encoding has \(b\) sign functions with values in \(\{\pm1\}\) on a finite address space with uniform probability. In the orthogonal sum of \(b\) copies of \(L^2\), each \(g\in G\) has \(\|g\|^2=b\).
+
+\begin{lemma}[Joint recovery]\label{hist:joint}
+Let \(h=\sum_g\lambda_g g\) be a convex combination and \(\Delta=b-\|h\|^2\). A single \(g\) satisfies \(\|g_j-h_j\|_2^2\le\Delta\) for every coordinate. If distinct encodings have squared distance at least \(d_0>0\), then after combining weights of identical encodings,
+\[
+                        \max_g\lambda_g\ge1-2\Delta/d_0.
+\]
+\end{lemma}
+\begin{proof}
+Expanding the inner products in two ways gives
+\[
+ \sum_g\lambda_g\|g-h\|^2=\Delta
+ =\tfrac12\sum_{g,g'}\lambda_g\lambda_{g'}\|g-g'\|^2 .
+\]
+On the left some positive-weight point has squared distance at most the mean, which also bounds each coordinate distance. The right side is at least \(d_0(1-\sum_g\lambda_g^2)/2\). Now use \(\sum_g\lambda_g^2\le\max_g\lambda_g\).
+\end{proof}
+
+If distinct encodings differ on at least \(63/64\) of the addresses, each difference contributes at least \(4\), so \(d_0=63/16\) is valid. Requiring \(\Delta\le 1/(512b)\) forces one record to have weight at least \(1-1/(1008b)\). It holds an absolute majority at every address of every bit. The hope was to mix first and recover later. This sufficient condition already forces the mixture very nearly to select a particular record. Its short description remains to be found.
+
+\section{Two representations of one truth word}
+
+There is another way to change what an intersection point has to do. If several local pieces together recover a record exactly, no single piece need carry the whole meaning of the original question. Before choosing local representations we need to know that they offer a genuine trade. Two families of truth words exhibit this trade in opposite directions.
+
+At \(r\)-bit addresses take atoms \(\mathbf 1_A(-1)^q\), where \(A\) is an affine subspace and \(q\) is a Boolean polynomial of degree at most two. Let \(\alpha(h)\) be the minimum sum of absolute coefficients in a real linear combination of atoms representing \(h\). Put
+\[
+ M_\varepsilon(g)=\min_{\|g-h\|_2\le\varepsilon}\alpha(h).
+\]
+The other representation expands the addresses in lexicographic order and describes the truth word by a straight-line grammar. Apart from two literal rules, each rule concatenates two previously defined words. A rule can be used more than once.
+
+\subsection{A cubic phase and ten concatenation rules}
+
+Take \(r=3k\) and let
+\[
+ g_k(x)=(-1)^{\sum_{i=1}^k x_{3i-2}x_{3i-1}x_{3i}}.
+\]
+Starting from the letters \(P_0=+\) and \(N_0=-\), form
+\[
+ P_j=P_{j-1}^{\,7}N_{j-1},\qquad N_j=N_{j-1}^{\,7}P_{j-1}.
+\]
+The first three-bit block changes the sign only at \(\mathtt{111}\). Thus \(P_k\) is the required word and \(N_k\) its negative. Seven repetitions of \(X\) are obtained by the four binary concatenations forming \(X^2,X^4,X^6,X^7\). Four rules for each sign and two for the new words give \(10k+2\) rules in all, described in \(O(k\log(k+2))\) bits. Printing the entire word still takes \(8^k\) letters.
+
+\begin{proposition}[Cost in quadratic atoms]\label{hist:cubic}
+For \(0\le\varepsilon<1\),
+\[
+ M_\varepsilon(g_k)\ge(1-\varepsilon)(32/11)^{k/8}.
+\]
+\end{proposition}
+\begin{proof}
+For \(A=a+V\),
+\[
+ \mathbf 1_A(x)=|V^\perp|^{-1}
+             \sum_{\xi\in V^\perp}(-1)^{\xi\cdot(a+x)} .
+\]
+It therefore suffices to bound correlation with full quadratic phases. For real \(f\) write \(\Delta_h f(x)=f(x)f(x+h)\). Starting with \((\mathbb E_x f(x))^2=\mathbb E_{x,h}\Delta_h f(x)\) and applying Cauchy--Schwarz successively in the directions already chosen gives
+\[
+ |\mathbb E f|^8\le
+     \mathbb E_{x,h_1,h_2,h_3}\Delta_{h_3}\Delta_{h_2}\Delta_{h_1}f(x).
+\]
+Take \(f=g_k(-1)^q\). The third difference removes the quadratic phase, including every term coupling different blocks. Within one three-bit block the cubic monomial leaves just the six terms using each direction once. Their sum over \(\mathbb F_2\) is the determinant of the matrix of directions. Choosing independent columns in succession gives probability
+\[
+ (7/8)(3/4)(1/2)=21/64
+\]
+for determinant one. The sign has mean \(1-2(21/64)=11/32\) on one block. Independence across blocks bounds the absolute correlation of every atom with \(g_k\) by \((11/32)^{k/8}\). If \(\|g_k-h\|_2\le\varepsilon\), then
+\[
+ 1-\varepsilon\le\langle g_k,h\rangle
+             \le\alpha(h)(11/32)^{k/8}.
+\]
+Minimizing proves the assertion.
+\end{proof}
+
+\subsection{One affine relation and exponentially many gaps}
+
+In the other direction put \(m=2^k\), \(k\ge1\). The linear involution \(\pi\) keeps the low bit \(x_0\) and replaces every other bit by \(x_j\oplus x_0\). In numerical order,
+\[
+ \pi(2s)=2s,\qquad \pi(2s+1)=m-1-2s .
+\]
+Put \(F(x,y)=[y=\pi(x)]\) and \(g=2F-1\). The graph is a linear subspace and constant one is also an atom, so \(\alpha(g)\le3\). Write the word of \(F\) in increasing row and column order. Each row contains one set bit. Between the set bits of an even row and the following odd row the run of zeros has length
+\[
+ \ell_s=m+\pi(2s+1)-\pi(2s)-1=2m-2-4s,\quad 0\le s<m/2 .
+\]
+These are \(m/2\) distinct positive lengths. Expand any straight-line grammar and take the lowest common ancestor of the leaves for two consecutive ones. If the rule there is \(A\to BC\), the gap is the number of trailing zeros of \(B\) plus the number of leading zeros of \(C\). Reusing a rule cannot change this number. At least \(2^{k-1}\) concatenation rules are necessary. Conversely, building and reusing the runs of zeros in order, then assembling the rows, takes \(O(m)\) rules.
+
+\subsection{Choosing for the word or for its parts}
+
+Use addresses of length \(r=6t\) and a bit \(b\) selecting two equal halves. Put the cubic phase first and the affine graph second, both as sign words. A quadratic-atom approximation of the whole word with root mean square error at most \(\varepsilon\) has error at most \(\sqrt2\,\varepsilon\) on the first half. Restricting any atom to \(b=0\) gives an atom of the same kind or zero. Thus the whole word \(G\) satisfies
+\[
+ M_\varepsilon(G)\ge(1-\sqrt2\,\varepsilon)(32/11)^{r/24},
+ \qquad 0\le\varepsilon<1/\sqrt2 .
+\]
+The internal gaps of the second half survive any preceding word, so an exact straight-line grammar still requires at least \(2^{r/2-1}\) concatenations. With a piecewise representation it suffices to supply the grammar for the first half, the linear equations for the second and the selector. Lengths of concatenated words locate any requested letter by descent, and the linear equations can be evaluated directly. Both representations recover the actual sign at the requested address.
+
+The tolerances of the two lower bounds cannot be exchanged. Keeping the affine half and setting the first half to zero costs at most three in atomic norm and gives error exactly \(1/\sqrt2\). Conversely, keep the exact grammar on the first half and make the second entirely negative. Only a fraction \(2^{-r/2}\) of the latter signs are positive, giving error \(2^{1/2-r/4}\) on the whole word. Once exactness is dropped, this example no longer excludes both short representations.
+
+\section{When a branch may be forgotten}
+
+Once representations are local, the selector bit takes on a new role. Suppose one segment of a computation permits \(A(X,Y)\) between its input \(X\) and output \(Y\), and the next permits \(B(Y,Z)\). Their composition is
+\[
+                  \exists Y\,[A(X,Y)\land B(Y,Z)] .
+\]
+Rename the private variables of the segments separately and keep the same name for the seam \(Y\). Require \(y=s\) in the first segment and \(y\ne s\) in the second. A single \(s\) throughout gives no solution. Forget \(s\) separately in each segment and every \(y\) passes. The last constraint that uses a variable determines where the variable can be quantified away.
+
+\subsection{Projection of binary constraints and union of two branches}
+
+Describe a relation in conjunctive normal form with at most two literals per clause, allowing unit and empty clauses. To eliminate \(y\), retain clauses not involving it and replace all pairs \(y\vee L\), \(\neg y\vee K\) by their resolvents \(L\vee K\). Each of \(L,K\) contains at most one literal. After the other variables are fixed, a resolvent is false exactly when two clauses force opposite values of \(y\). The projection is exact and the width does not increase. For adjacent templates with ports of width \(w\), deduplication leaves \(O((w+1)^2)\) such clauses on the three sets of ports.
+
+Let \(F_0,F_1\) be two binary formulas on the same \(w\)-bit boundary and let \(R\) be the union of their solution sets. A partial assignment \(p\) is forbidden if it has no extension in \(R\). It is minimally forbidden if releasing any specified coordinate allows an extension. Different releases may use different extensions.
+
+\begin{theorem}[Four-coordinate bound after forgetting a binary selector]\label{hist:four}
+Every minimally forbidden pattern specifies at most four coordinates. The union \(R\) has a binary description exactly when every minimally forbidden pattern specifies at most two. For nonempty \(R\), the relation is affine exactly when every projection onto at most four coordinates is affine.
+\end{theorem}
+\begin{proof}
+Project both branches onto the coordinates of \(p\). The projected formulas are binary and \(p\) violates both. Choose one violated clause in each, obtaining subpatterns \(p_0,p_1\) of size at most two. An empty branch allows the empty pattern. The union already excludes both branches, so minimality gives \(p=p_0\cup p_1\). If it has more than two coordinates, each subpattern extends on its own, necessarily in the opposite branch.
+
+A binary description gives the two-coordinate bound by the same projection argument. Conversely, write a clause excluding each forbidden pattern of size at most two. These clauses suffice because every nonmember contains a minimally forbidden pattern. Likewise the four-coordinate bound gives
+\[
+ R=\bigcap_{|S|\le4}\pi_S^{-1}(\pi_S R).
+\]
+An affine space has affine projections. Conversely pull back all local affine equations to their original coordinates and intersect. The displayed identity recovers \(R\).
+\end{proof}
+
+Odd parity on four bits has two branches. In the first branch the first pair agrees and the second pair differs. The other branch interchanges these requirements. The four-bit disjunction also has two branches, requiring a one in the first pair or a one in the second. All projections of size three or less are full in both examples. The all-zero word is minimally forbidden in each. Odd parity nevertheless takes one XOR equation, whereas the disjunction has fifteen solutions and cannot be affine. The same certificate of failure of a binary description does not determine a replacement.
+
+\subsection{How many binary branches does one register need?}
+
+A one-bit register starts at zero, takes the XOR with each of \(2k\) successive bits and must end at zero. Eliminating the intermediate states leaves the even-parity relation \(E\).
+
+\begin{proposition}[Exact branch count]\label{hist:paritybranches}
+For \(k\ge1\), the minimum number of solution sets of binary CNFs whose union is \(E\) is \(2^{k-1}\). Allowing private existential variables in each branch leaves the minimum unchanged.
+\end{proposition}
+\begin{proof}
+Solutions of a binary formula are closed under coordinatewise majority of three. If the majority violates a binary clause, each literal is false in at least two assignments, hence both are false in one of them. Taking the majority of the private witnesses as well and then projecting preserves closure.
+
+Translate a nonempty branch by one of its points \(a\), obtaining \(S\). Translation flips a fixed set of coordinates and commutes with majority. Thus \(0\in S\subseteq E\), and for \(u,v\in S\) we have \(\operatorname{maj}(0,u,v)=u\land v\in E\). Consequently \(u\cdot v=0\pmod2\). Put \(W=\operatorname{span} S\). Since \(W\subseteq W^\perp\) and the standard dot product is nondegenerate, \(\dim W\le k\). Each branch has at most \(2^k\) assignments, whereas \(|E|=2^{2k-1}\).
+
+Partition the coordinates into \(k\) pairs and prescribe equality or inequality on each pair. There are \(2^{k-1}\) even-weight vectors of pair parities. Each pair takes two binary clauses, and these branches cover \(E\) exactly.
+\end{proof}
+
+Retaining the register's XOR relation combines the constraints in a single equation. Explicitly listing binary branches takes exponentially many in \(k\). A short program can generate that list, so the length of the list cannot be charged directly as program length.
+
+\section{The cost of translation and the answer preserved}
+
+If a translation changes \(n\) free bits to \(n'\), put \(\rho=n'/n\). Suppose the subsequent step costs \(2^{(1-\delta)n'}K\) at the new scale, including its size-dependent factor \(K\). That step falls below \(2^{n-s}\) precisely when
+\[
+                  \rho(1-\delta)+\frac{\log_2 K}{n}<1-\frac{s}{n}.
+\]
+If construction and recovery are excluded, they must be added to the total. Expanding \(k\) bits into \(2^k\) branches and paying exponentially in the remaining bits on each gives \(2^k2^{n-k}=2^n\). The smaller number of free bits alone has saved nothing overall.
+
+\begin{lemma}[Accuracy of a single count]\label{hist:precision}
+Suppose the source count takes all values \(0,\ldots,2^n\). The translated report consists of a single count on \(n'\) input bits, with a fixed decoder for the original count. If the report can be a real approximation with absolute error up to \(2^{n'-n-1}\), exact recovery cannot be guaranteed for every permitted approximation.
+\end{lemma}
+\begin{proof}
+Choose one instance for every original count. Their translated counts are distinct and lie in \([0,2^{n'}]\). Among the \(2^n\) consecutive gaps in sorted order at least one is at most \(2^{n'-n}\). The midpoint of that pair is an admissible report in both cases, and the decoder can give only one answer.
+\end{proof}
+
+Normalized by \(2^{n'}\), the error threshold is \(2^{-n-1}\), independently of \(n'\). The hypothesis limits what the decoder sees. Supplying the original instance, several correlated readings or a recovery identity requires a separate analysis. For an existence question all positive counts can be identified with one answer. What remains to specify is which relations are still readable after that identification.
+
+\section{Two readings of a common kernel}
+
+To compare two translations we must first specify the ring in which they represent the same object. For the Cauchy kernel, expansions in opposite ratios give
+\[
+ \frac1{z-w}
+   =\frac1z\sum_{j\ge0}(w/z)^j,\qquad
+ \frac1{z-w}
+   =-\frac1w\sum_{j\ge0}(z/w)^j.
+\]
+Each identity holds in its own ring of formal series. If \(v_2(w/z)>0\), sufficiently high powers in the first geometric series vanish at a prescribed precision. For nonzero \(w\) the inverse ratio has negative valuation, so this truncation argument no longer applies. At \(w=0\) the second expression is undefined. To use both readings one must show separately that after the relevant poles have been cleared, both sets of data come from a single finite object.
+
+\subsection{Varying the number of channels and total weight together}
+
+Let labels have nonnegative integer weights. Write \(A(E)\) for the number of labels of weight at most \(E\), and assume
+\[
+             \log_2 A(E)=(c+o(1))E^\alpha,\qquad
+                 0<\alpha<1,\quad c>0.
+\]
+Use \(q\) labelled channels, choosing one label independently on each with total weight at most \(P\). Let \(N_q(P)\) be the number of choices. For now every combination meeting the weight constraint is allowed.
+
+\begin{proposition}[Critical exponent for the full family]\label{hist:exponent}
+If \(P/q\to\infty\), then even for growing \(q\),
+\[
+              \log_2 N_q(P)=(c+o(1))q^{1-\alpha}P^\alpha .
+\]
+\end{proposition}
+\begin{proof}
+Choosing labels of weight at most \(\lfloor P/q\rfloor\) independently on each channel gives the lower bound. In the opposite direction enumerate at most \(\binom{\lfloor P\rfloor+q}{q}\) weight allocations. Given \(\epsilon>0\), take \(C_\epsilon\) so that at every weight
+\[
+                 \log_2 A(E)\le(c+\epsilon)E^\alpha+C_\epsilon.
+\]
+For every allocation, concavity gives \(\sum_i E_i^\alpha\le q(P/q)^\alpha\). The logarithm of the number of allocations is \(O(q\log(1+P/q))\). This term and \(qC_\epsilon\) are negligible compared with \(q(P/q)^\alpha\). Finally let \(\epsilon\) tend to zero.
+\end{proof}
+
+Change \((q,P)\) to \((q/a,aP)\) for fixed \(a>0\) with integral channel counts. The ratio of leading terms is \(a^{2\alpha-1}\). Invariance under even one nontrivial fixed rescaling requires \(\alpha=1/2\). From the other side, if two cuts of the same object have weights \(2h+s\) and \(2h-s\), then for \(|s|\le2h\),
+\[
+               (2h+s)^\alpha+(2h-s)^\alpha\le 2(2h)^\alpha .
+\]
+Relative to \(4h^\alpha\), the ratio is at most \(2^{\alpha-1}\), giving \(1/\sqrt2\) in the square-root case. The first calculation cancels a change of scale. The second bounds the sum for complementary cuts. If the wiring permits only some combinations, the full count supplies just an upper bound.
+
+\subsection{Precision at every level determines a single linear conversion}
+
+Fix \(R=\mathbb Z/2^P\mathbb Z\). Write the nonzero Smith entries of a matrix \(B\) as units times \(2^{s_i}\), with \(s_i=\infty\) for zero entries. Define
+\[
+                    n_B(t)=\#\{i:s_i<t\},\qquad 1\le t\le P.
+\]
+Allow one use of \(B\) between two \(R\)-linear maps, with no path from input to output bypassing \(B\).
+
+\begin{proposition}[Levelwise criterion]\label{hist:channels}
+For matrices of compatible dimensions,
+\[
+ (\exists X,Y\quad A=XBY)\quad\Longleftrightarrow\quad
+          \forall t\in\{1,\ldots,P\},\quad n_A(t)\le n_B(t).
+\]
+\end{proposition}
+\begin{proof}
+After reduction modulo \(2^t\), the image of \(A\) is a quotient of a submodule of the image of \(B\). By cyclic decomposition the minimum number of generators of a finite abelian \(2\)-group \(G\) equals both \(\dim_{\mathbb F_2}(G/2G)\) and \(\dim_{\mathbb F_2}G[2]\). The first expression cannot increase under quotients, the second cannot increase under subgroups. In Smith form the number for the reduced image of \(B\) is exactly \(n_B(t)\). This proves necessity.
+
+Sort the finite valuations of the two matrices in increasing order as \(a_i,b_i\). The test at \(t=P\) provides enough nonzero entries of \(B\). At \(t=a_i+1\) we get \(b_i\le a_i\). Select the corresponding entry, multiply by \(2^{a_i-b_i}\), and absorb the units and invertible changes of basis into \(X,Y\).
+\end{proof}
+
+There are \(n_B(P)\) channels at full precision. Naming one, when present, takes at most \(\lceil\log_2 n_B(P)\rceil\) bits. Distinguishing every possible output requires
+\[
+       \log_2|\operatorname{im}B|
+        =\sum_{s_i<P}(P-s_i)=\sum_{t=1}^P n_B(t)
+\]
+bits in a fixed-length message. The three counts refer to the same matrix and answer three distinct questions.
+
+\section{Shared controls and bases of actual joint values}
+
+When two passes use the same control word, keeping the two image spaces separately loses the essential relation. Take a single control \(u\). Let the passes return the scalars \(u\) and \(1-u\). Each image contains one and the tensor product of their separate spans is nonzero. Yet the product on the same \(u\) always vanishes.
+
+Read each bit of a \(k\)-bit control word \(u\) once per pass in each of two prescribed orders. At each step the current bit selects a \(D\times D\) binary matrix. Write the products in their actual orders as \(P_1(u),P_2(u)\). Consider
+\[
+        \mathcal V=\operatorname{span}_{\mathbb F_2}
+             \{P_1(u)\otimes P_2(u):u\in\{0,1\}^k\}.
+\]
+
+\begin{proposition}[Common witnesses for equal and reversed orders]\label{hist:jointbasis}
+For equal or reversed orders, at every depth at most \(D^4\) actual joint products and their control prefixes suffice to span the joint space at that stage.
+\end{proposition}
+\begin{proof}
+Start with two identity matrices. For equal orders and a new bit \(b\), multiply the two matrices on the left by \(A_b,B_b\) respectively. The update is
+\[
+           U\otimes V\longmapsto A_bU\otimes B_bV .
+\]
+For reversed orders grow the second product from its other end and use \(A_bU\otimes VB_b\). For fixed \(b\), each update is linear on the tensor space. Independence of the new bit allows either extension of any old prefix. Extend every old basis element both ways and take a maximal independent subset of the resulting actual products. Each selected vector carries its own prefix. The ambient dimension is at most \(D^4\), and no pair of matrix factors has been commuted.
+\end{proof}
+
+For a given initial state \(s\), the final vector only requires \(P_1(u)s\otimes P_2(u)\), reducing the dimension to \(D^3\). The readout \(v\otimes B\mapsto Bv\) is linear on the tensor product. A linear functional nonzero on the joint space is nonzero at some retained actual control word. This recovers a witness for a linear reading. The basis records no multiplicities of the products.
+
+\section{Relations required of a Boolean spectral point}
+
+A joint basis works because both updates respect the same choice. If a single number is to capture such structure, under which operations should it be compatible? For Boolean functions on disjoint blocks of variables put
+\[
+ (f\otimes g)(x,y)=f(x)\land g(y).
+\]
+Here \(\otimes\) denotes conjunction on disjoint blocks. Write \(s(f)\) for the minimum number of gates computing \(f\) over the basis of all binary Boolean operations, with constants free. Joining two circuits by an AND gives
+\[
+ s(f\otimes g)\le s(f)+s(g)+1,\qquad
+ s(f^{\otimes k})+1\le k(s(f)+1).
+\]
+The initial proposal places three demands on a real-valued functional \(\psi\). Its readings should add under disjoint conjunction. Circuit size should control its value on every function. Its values on the length slices of a designated language should outgrow every polynomial. Denote the additivity requirement by \(\mathrm{A1}\) and first examine its interaction with the size bound.
+
+\subsection{Replication, the diagonal and absorption}
+
+Suppose \(\psi(g)\le h(s(g)+1)\) with \(h\) nondecreasing and \(h(m)=o(m)\). Additivity gives
+\[
+                \psi(f)\le\frac{h(k(s(f)+1))}{k}\longrightarrow0 .
+\]
+No positive reading admits such a uniform sublinear bound. Now put \(Dg(x)=g(x,x)\). Requiring \(\psi(Dg)=\psi(g)\) and using \(D(f\otimes f)=f\) gives \(\psi(f)=2\psi(f)\). Likewise, if all constant-zero functions are identified as one absorbing element, \(\psi(0)=\psi(0\otimes g)=\psi(0)+\psi(g)\). Either equality forces the reading to vanish.
+
+\begin{remark}[Arity of constants]
+The absorption argument uses the convention that adding or removing dummy variables preserves the reading. With arity retained, the identity is \(\psi(0_{m+n})=\psi(0_m)+\psi(g_n)\), which by itself forces only equality of values at each fixed arity. Identifying variables gives just \(s(Dg)\le s(g)\) for circuit size. Demanding invariance in both directions erases the distinction made by replication.
+\end{remark}
+
+\subsection{From a fixed partition to unique factorization}
+
+Restrict to nonconstant functions, remove inessential variables and identify renamings. Fix a partition \(X\sqcup Y\). If \(f(x,y)=g(x)\land h(y)\) with both factors nonconstant, then \(g(x)=\bigvee_y f(x,y)\), and similarly for the other factor. Both are recovered from the original function. Passing from uniqueness at a fixed partition to unique complete factorization also requires handling crossing partitions.
+
+\begin{lemma}[Common refinement of partitions]\label{hist:partition}
+Let \(S=f^{-1}(1)\ne\varnothing\). If \(S\) is the product of its block projections for two partitions \(\mathcal P,\mathcal Q\), the same is true for the partition into nonempty intersections \(P\cap Q\).
+\end{lemma}
+\begin{proof}
+Project the product over \(\mathcal Q\) onto any \(P\in\mathcal P\). The \(Q\)-blocks are chosen independently, so
+\[
+              \pi_P S=\prod_{Q\in\mathcal Q,\ P\cap Q\ne\varnothing}
+                                  \pi_{P\cap Q}S .
+\]
+Substitute these identities into \(S=\prod_{P\in\mathcal P}\pi_P S\).
+\end{proof}
+
+There are only finitely many partitions. Repeated refinement gives a unique finest one. Each factor is nonconstant since inessential variables have been removed. A further decomposition of any factor would contradict fineness. Thus every reading satisfying \(\mathrm{A1}\) is a sum of weights of indecomposable factors,
+\[
+               f=\bigotimes_i f_i,\qquad \psi(f)=\sum_i w(f_i).
+\]
+Conversely, summing over the finest factorization gives additivity. Fixing all other blocks at accepting assignments gives \(s(f_i)\le s(f)\). Suppose each indecomposable factor satisfies \(w(g)\le p(m)(s(g)+1)\), with \(m\) its arity and \(p\) a nonnegative nondecreasing polynomial. For an \(n\)-variable function,
+\[
+                  \psi(f)\le n\,p(n)(s(f)+1).
+\]
+There are at most \(n\) factors. For the total to exceed every polynomial, even the largest factor reading must exceed polynomial bounds. Factorization identifies an object on which growth still has to be established independently.
+
+\subsection{What stabilization preserves}
+
+Relax additivity to subadditivity and assume \(\psi\ge0\). For fixed \(f\) put \(a_k=\psi(f^{\otimes k})\). Since \(a_{k+\ell}\le a_k+a_\ell\),
+\[
+ \psi_\infty(f)=\lim_{k\to\infty}\frac{a_k}{k}
+   =\inf_{k\ge1}\frac{a_k}{k}\le\psi(f),
+ \qquad \psi_\infty(f^{\otimes m})=m\psi_\infty(f).
+\]
+Indeed, fix \(r\) and write \(k=qr+j\), \(0\le j<r\). Set \(a_0=0\). Then \(a_k\le q a_r+a_j\). Divide by \(k\), take the upper limit and then the infimum over \(r\) to obtain the first identity. Taking the limit along multiples of \(m\) gives the second.
+
+One might expect a positive stabilized reading to require a function already known to be hard. Equality of two-bit words is a counterexample. Fix the left and right groups of inputs and take the base-two logarithm of the minimum number of all-one rectangles covering the ones. Taking products of covers proves subadditivity. The matrix for \(k\) copies of equality is the identity of order \(4^k\). An all-one rectangle containing two distinct diagonal entries would also contain a zero at a crossed position. Exactly \(4^k\) rectangles are necessary, the stabilized reading is \(2\), and blockwise comparison has linear size. This rules out the inference from positive stabilization to hardness.
+
+\section{Boolean values and formal polynomials}
+
+A translation of a Boolean table into algebra must distinguish two notions of equality. On Boolean inputs \(x^2=x\), whereas \(x^2-x\) is nonzero in the polynomial ring. For \(f:\{0,1\}^n\to\mathbb F_2\) write its unique multilinear representative as
+\[
+        P_f(x)=\sum_{S\subseteq[n]}a_S\prod_{i\in S}x_i .
+\]
+Represent the restrictions at \(x_n=0,1\) by \(P_0,P_1\). Induction gives the required representative as \(P_0+x_n(P_0+P_1)\). Substituting the indicator \(1_T\) of \(T\) yields \(f(1_T)=\sum_{S\subseteq T}a_S\). Solving by increasing cardinality proves uniqueness. Sum over \(T\subseteq U\). Each \(a_S\) with \(S\subseteq U\) occurs \(2^{|U|-|S|}\) times, giving
+\[
+          a_U=\bigoplus_{T\subseteq U} f(1_T),\qquad
+          a_{[n]}=\bigoplus_{z\in\{0,1\}^n} f(z).
+\]
+
+\begin{proposition}[Consequence of a uniform translation]\label{hist:anf}
+Suppose a polynomial-time algorithm takes any Boolean circuit \(C\) to a polynomial-size arithmetic circuit computing \(P_C\) exactly as a formal polynomial over \(\mathbb F_2\). Then \(\oplus\mathsf P\subseteq\mathsf P\).
+\end{proposition}
+\begin{proof}
+Set every input variable to \(t\). The resulting \(Q(t)=P_C(t,\ldots,t)\) has degree at most \(n\), and its coefficient of \(t^n\) is exactly \(a_{[n]}\). Take the smallest positive integer \(k\) with \(2^k>n\). Evaluate at \(n+1\) distinct elements of \(\mathbb F_{2^k}\) and interpolate to obtain the parity of the number of ones in the truth table. Since \(k=O(\log(n+1))\), even enumerating monic polynomials of degree \(k\) and testing lower-degree factors by trial division constructs the field with polynomial bit cost. For any language defined by parity of the witness count, unroll its fixed polynomial-time verifier at the given input into a circuit whose variables are the witness bits. Apply the procedure to this circuit.
+\end{proof}
+
+Agreement on Boolean points alone gives no degree bound after diagonal substitution. The proof also calls a conversion procedure with \(C\) as its input. Merely choosing a small representation separately for each \(C\) has yet to explain how to obtain it from \(C\). Treating those circuit-specific descriptions directly as one advice string depending only on length would also exchange quantifiers. The proposition establishes a conditional implication in the direction stated.
+
+\section{Restrictions, subfunctions and the limit of counting}
+
+To measure the benefit of a restriction by gates removed, first fix the starting count. Let \(G\) be the gate set and \(G_o\) the gates that can reach the output along directed paths. Removing \(G\setminus G_o\) and its wiring leaves the output unchanged. There is such a removable part both before and after a restriction. Crediting the restriction with the entire difference in raw gate counts includes the difference between the two removable parts. This confound led to withdrawal of the reported factor of \(2.7\) on randomly wired circuits. Trimming to the output cone left only about four to seven gates on average, comparable with the number of restriction steps. These samples give no asymptotic rate.
+
+\subsection{The subfunction count of the ninety-third stage}
+
+Let \(\operatorname{sub}(f)\) count distinct functions obtained by fixing any subset of the inputs to constants. The original circuit count keeps the input names so that all restrictions can be compared within one class of \(n\)-input circuits. Each restricted function has a realization with at most \(s=s(f)\) gates. The proposed reading is \(\log_2\operatorname{sub}(f)\).
+
+\begin{remark}[Counting convention and correction]
+The draft used \(2^n\) as an upper bound on partial assignments and gave the reading \(n\) for parity. The number \(2^n\) counts total assignments. Leaving each coordinate free or fixing it to zero or one gives \(3^n\) partial assignments. With all variables fixed, parity leaves only two constant functions. If the set of fixed variables can also change and the names of the coordinates are retained, every proper subset \(S\subsetneq[n]\) gives both
+\[
+         \bigoplus_{i\in S}x_i,\qquad
+         1\oplus\bigoplus_{i\in S}x_i .
+\]
+The essential variables distinguish different sets \(S\). With \(S=[n]\) only the original function occurs. Thus under this convention the exact count is \(2(2^n-1)+1=2^{n+1}-1\). If just one fixed free-variable set is allowed, one cannot sum over other sets. Under neither convention can one identify the number of restrictions with the number of functions.
+\end{remark}
+
+\begin{proposition}[Ceiling of the circuit-description count]\label{hist:count}
+Put \(N=n+s+2\). With input names retained and both constants available,
+\[
+        \operatorname{sub}(f)\le
+           \min\bigl\{3^n,\ N(16N^2)^s\bigr\}.
+\]
+\end{proposition}
+\begin{proof}
+The first bound counts all restrictions. For the second, pad to \(s\) gates, allowing unused gates. In topological order each gate chooses two ordered earlier inputs, with at most \(N\) choices each, and one of sixteen binary truth tables. There are at most \(N\) choices for the output wire. A restriction merely connects some original inputs to constants, so every resulting function occurs among the circuits counted.
+\end{proof}
+
+\begin{remark}[Direction of the bound]
+The original count was \((n+s+16)^{2s}\). The truth table is a separate choice at each gate, and the output must be selected even at \(s=0\). Keeping both choices and rearranging yields
+\[
+          s\ \ge\ \frac{\log_2\operatorname{sub}(f)-\log_2 N}
+                              {4+2\log_2 N}.
+\]
+Using \(\operatorname{sub}(f)\le3^n\) bounds the right-hand side itself by \(O(n/\log(n+2))\). Replacing the actual reading in the numerator by an upper bound cannot establish a lower bound of this order for every function. For parity, the exact exponential count above and the chain of XOR gates giving \(s\le n-1\) do yield \(\Omega(n/\log(n+2))\) by this method. The proposed order of magnitude thus survives as a ceiling on what the counting argument delivers.
+\end{remark}
+
+\subsection{The two hypotheses used by the conditional transfer}
+
+Allow a polynomial factor in the size bound for the spectral functional. Fix a language \(L\) and let \(f_n\) be its characteristic function at length \(n\).
+
+\begin{theorem}[Conditional transfer from a reading to a nonuniform lower bound]\label{hist:transfer}
+Suppose a single functional \(\psi\) and a nonnegative polynomial \(p\) satisfy
+\[
+\begin{aligned}
+ \mathrm{A2}'\quad &\forall n\ \forall g:\{0,1\}^n\to\{0,1\},\quad
+                \psi(g)\le p(n)(s(g)+1),\\
+ \mathrm{A3}\quad &\exists L\in\mathsf{NP}\ \forall c\in\mathbb N\
+       \exists n_0\ \forall n\ge n_0,\quad \psi(f_n)> n^c ,
+\end{aligned}
+\]
+where all slices \(f_n\) in the second line come from the same \(L\). Then \(\mathsf{NP}\not\subseteq\mathsf P/\mathrm{poly}\), and consequently \(\mathsf P\ne\mathsf{NP}\).
+\end{theorem}
+\begin{proof}
+If \(\mathsf{NP}\subseteq\mathsf P/\mathrm{poly}\), a fixed \(d\) gives \(s(f_n)\le n^d\) for all sufficiently large lengths of this language. Substitution in the first bound yields \(\psi(f_n)\le p(n)(n^d+1)\), contradicting the second. Finally use \(\mathsf P\subseteq\mathsf P/\mathrm{poly}\).
+\end{proof}
+
+The order in which the hypotheses are used matters. The proof never invokes \(\mathrm{A1}\). Additivity supplies structure when searching for the functional. Choosing a different reading on each input, or proving a size bound only for one convenient implementation, would invalidate the substitution. The first bound must cover a minimum implementation of the same function. The second must apply across lengths of one language. The earlier question about one certificate meeting two requirements has become a question about one reading that both respects computational relations and distinguishes the target functions.
